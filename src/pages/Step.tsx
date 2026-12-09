@@ -64,6 +64,7 @@ function Snapshot({ group, commitIndex }: { group: GroupResult; commitIndex: num
             <TreeFlow
               tree={tree}
               shas={group.children}
+              selectedNodeId={selected?.id}
               onClickNode={setSelected}
             />
           ) : (

@@ -7,7 +7,7 @@ import {
 import type { Tree } from "../types/tree";
 
 export type TreeNode = Node<
-  Omit<Tree, "children">,
+  Omit<Tree, "children"> & { changedInSection: boolean },
   "tree"
 >;
 
@@ -41,9 +41,8 @@ export function treeToFlow(
     nodes.push({
       id: tree.id,
       type: "tree",
-      data,
+      data: { ...data, changedInSection: shas.some((sha) => data.shas.includes(sha)) },
       position: { x: 0, y: 0 },
-      selected: shas.some(sha => data.shas.includes(sha)),
     });
 
     graph.setNode(tree.id, {

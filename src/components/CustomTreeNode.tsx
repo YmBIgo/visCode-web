@@ -11,6 +11,12 @@ export default function CustomTreeNode({
   sourcePosition = Position.Bottom,
   targetPosition = Position.Top,
 }: NodeProps<TreeNode>) {
+  const colors = selected
+    ? { border: "2px solid #dc2626", background: "#fee2e2" }
+    : data.changedInSection
+      ? { border: "2px solid #2563eb", background: "#e0f2fe" }
+      : { border: "1px solid #ccc", background: "#fff" };
+
   return (
     <div
       style={{
@@ -18,11 +24,8 @@ export default function CustomTreeNode({
         height: 120,
         boxSizing: "border-box",
         padding: 12,
-        border: selected
-          ? "2px solid #2563eb"
-          : "1px solid #ccc",
+        ...colors,
         borderRadius: 8,
-        background: selected ? "#e0f2fe" : "#fff",
         color: "#222",
         display: "flex",
         flexDirection: "column",
