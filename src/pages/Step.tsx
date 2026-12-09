@@ -1,156 +1,208 @@
-import { Link, useNavigate, useParams } from "react-router";
-
-import { type GroupResult } from "../types/group"
-import { Box, Button } from "@mui/material";
+import { Alert, Box, Button, CircularProgress, Stack, Typography } from "@mui/material";
 import { useEffect, useState } from "react";
-import { convertToTree, type Tree } from "../types/tree";
+import { Link, useParams } from "react-router";
 import TreeFlow from "../components/TreeFlow";
+import type { GroupResult } from "../types/group";
+import { convertToTree, type Tree } from "../types/tree";
 
 type Props = {
   groups: GroupResult[];
-}
+};
 
-const Step: React.FC<Props> = ({
-  groups
-}) => {
-  const {stepId} = useParams<{ stepId: string }>();
+const panel = {
+  minWidth: 0,
+  border: "1px solid #dce3ed",
+  borderRadius: 3,
+  bgcolor: "#fff",
+  overflow: "hidden",
+};
+
+function Snapshot({ group, commitIndex }: { group: GroupResult; commitIndex: number }) {
   const [tree, setTree] = useState<Tree | null>(null);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [isStart, setIsStart] = useState<boolean>(true);
-  const [detailInfo, setDetailInfo] = useState<string>("");
-  const [detailName, setDetailName] = useState<string>("");
-  const [shas, setShas] = useState<string[]>([]);
-  const navigate = useNavigate();
-  const currentGroup = groups.find((_,index) => index.toString() === stepId);
+  const [failed, setFailed] = useState(false);
+  const [selected, setSelected] = useState<Omit<Tree, "children"> | null>(null);
+
   useEffect(() => {
-    async function fetchData() {
-      // Your async code here
-      setDetailInfo("");
-      setShas([]);
-      setDetailName("");
-      setTree(null);
-      const stepNumber = parseInt(stepId || "0");
-      if (isNaN(stepNumber)) {
-        alert("Failed to fetch function graph");
-        navigate("/steps")
-      } 
-      if (stepNumber < 0 || ( groups.length && stepNumber >= groups.length)) {
-        alert("Failed to fetch function graph" + stepNumber);
-        navigate("/steps");
-        return;
-      }
+    const controller = new AbortController();
+
+    async function loadTree() {
       try {
-        if (!currentGroup) {
-          throw new Error("Current group not found");
-        }
-        const detailId = isStart ? currentGroup.startIndex : currentGroup.endIndex;
-        setLoading(true);
-        const res = await fetch(`/mysqljs/functionGraph_${detailId}.json`);
-        if (!res.ok) {
-          throw new Error(`HTTP error! status: ${res.status}`);
-        }
-        const data = await res.json();
-        console.log("Fetched function graph data:", data);
-        const treeData = convertToTree(data);
-        setTree(treeData);
-      } catch (error) {
-        console.error("Failed to fetch function graph:", error);
-      } finally {
-        setLoading(false);
+        const response = await fetch(`/mysqljs/functionGraph_${commitIndex}.json`, {
+          signal: controller.signal,
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const graph = convertToTree(await response.json());
+        if (!controller.signal.aborted) setTree(graph);
+      } catch {
+        if (!controller.signal.aborted) setFailed(true);
       }
     }
-    fetchData();
-  }, [currentGroup, isStart]);
+
+    void loadTree();
+    return () => controller.abort();
+  }, [commitIndex]);
+
+  const relatedCommits = selected?.shas.filter((sha) => group.children.includes(sha)) ?? [];
+
   return (
-    <Box>
-      {loading && <p>Loading...</p>}
-      <Box sx={{
-        display: "flex",
-        justifyContent: "space-between",
-        padding: "16px 16px 4px"
-      }}>
-        <Link to={`/steps/${parseInt(stepId || "0") - 1}`}>
-          <Button variant="contained">
-          ＜ Previous Section
-          </Button>
-        </Link>
-        <Link to={`/steps/${parseInt(stepId || "0") + 1}`}>
-          <Button variant="contained">
-          Next Section ＞
-          </Button>
-        </Link>
-      </Box>
-      <hr/>
-      <Box sx={{
-        display: "grid",
-        gridTemplateColumns: "1fr 2fr",
-        gap: "16px",
-        padding: "4px 16px 4px",
-        textAlign: "left",
-      }}>
-        <Box>
+    <Box sx={{ display: "grid", gap: 2, gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "minmax(0, 1fr) minmax(270px, 320px)" } }}>
+      <Box component="section" aria-labelledby="tree-heading" sx={panel}>
+        <Stack direction="row" sx={{ flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 1, px: 2.5, py: 1.75, borderBottom: "1px solid #dce3ed" }}>
+          <Typography component="h3" id="tree-heading" sx={{ fontWeight: 700 }}>
+            機能状態木
+          </Typography>
+          <Typography variant="body2" sx={{ color: "#455a75" }}>
+            <Box component="span" sx={{ color: "#2563eb", mr: 0.75 }} aria-hidden="true">●</Box>
+            区間内で変更された機能
+          </Typography>
+        </Stack>
         <Box sx={{
-          backgroundColor: "#cbf4e1",
-          padding: "4px 16px 4px",
-          borderRadius: "8px"
+          bgcolor: "#f8faff",
+          "& > div:first-of-type": { minHeight: 320, maxHeight: { xs: "55vh", md: "65vh" } },
         }}>
-          <h3>{isStart ? "Start" : "End"} コミット番号 : 
-            {isStart ? currentGroup?.startIndex : currentGroup?.endIndex}
-            {"　"}
-            <Button onClick={() => setIsStart(true)} variant="contained" color="success" size="small">Start</Button>
-            {"　"}
-            <Button onClick={() => setIsStart(false)} variant="contained" color="success" size="small">End</Button>
-          </h3>
-          <h3>Name : {currentGroup?.name}</h3>
-          <h3>Description</h3>
-          <p>{currentGroup?.description}</p>
-        </Box>
-          { currentGroup &&
-            <Box sx={{
-              backgroundColor: "#e0f2fe",
-              color: "blue",
-              padding: "0px 10px 10px",
-              borderRadius: "8px"
-            }}>
-              <h3 style={{paddingTop: "10px"}}>Detail Name : {detailName ?? "No detail name available"}</h3>
-              <h3 style={{paddingTop: "3px"}}>Detail Info</h3>
-              <p>{detailInfo ?? "No detail info available"}</p>
-              <hr/>
-              <p>Related Commits</p>
-              {shas.length === 0 && <p>No related commits</p>}
-              {shas.map((s) => (
-                <>
-                <a href={`https://github.com/mysqljs/mysql/commit/${s}`} target="_blank" rel="noopener noreferrer" key={s}>{s}</a>
-                <br/>
-                </>
-              ))}
-            </Box>
-          }
-        </Box>
-        {tree &&
-          <Box sx={{
-            border: "1px solid #ccc",
-            borderRadius: "8px",
-            padding: "16px",
-            background: "#fff"
-          }}>
+          {tree ? (
             <TreeFlow
               tree={tree}
-              shas={currentGroup?.children || []}
-              onClickNode={(data) => {
-                console.log("Node clicked:", data);
-                setDetailInfo(data.description);
-                setDetailName(data.name);
-                setShas(data.shas.filter((d: string) => {
-                  return currentGroup?.children.some((child) => child === d)
-                }));
-              }}
+              shas={group.children}
+              onClickNode={setSelected}
             />
-          </Box>
-        }
+          ) : (
+            <Stack spacing={2} sx={{ alignItems: "center", justifyContent: "center", height: { xs: "55vh", md: "65vh" }, boxSizing: "border-box", p: 2 }}>
+              {failed ? (
+                <Alert severity="error">コミット #{commitIndex} の機能状態木を読み込めませんでした。</Alert>
+              ) : (
+                <>
+                  <CircularProgress size={24} aria-label="読み込み中" />
+                  <Typography variant="body2" role="status">機能状態木を読み込み中…</Typography>
+                </>
+              )}
+            </Stack>
+          )}
+        </Box>
+      </Box>
+
+      <Box component="aside" aria-labelledby="detail-heading" sx={{ ...panel, alignSelf: "start", p: 2.5 }}>
+        <Typography component="h3" id="detail-heading" sx={{ fontWeight: 700, mb: 2 }}>
+          機能の詳細
+        </Typography>
+        {selected ? (
+          <Stack spacing={2} sx={{ overflowWrap: "anywhere" }}>
+            <Typography component="h4" sx={{ fontWeight: 700 }}>{selected.name}</Typography>
+            <Typography variant="body2" sx={{ color: "#455a75", lineHeight: 1.8 }}>{selected.description}</Typography>
+            <Box sx={{ borderTop: "1px solid #dce3ed", pt: 2 }}>
+              <Typography component="h5" variant="body2" sx={{ fontWeight: 700, mb: 1 }}>
+                区間内の関連コミット
+              </Typography>
+              {relatedCommits.length === 0 ? (
+                <Typography variant="body2" sx={{ color: "#455a75" }}>関連コミットはありません。</Typography>
+              ) : (
+                <Stack component="ul" spacing={0.75} sx={{ listStyle: "none", p: 0, m: 0 }}>
+                  {relatedCommits.map((sha) => (
+                    <Box component="li" key={sha}>
+                      <Box component="a" href={`https://github.com/mysqljs/mysql/commit/${sha}`} target="_blank" rel="noopener noreferrer" aria-label={`コミット ${sha}`} sx={{ color: "#1d4ed8", fontFamily: "monospace", fontSize: "0.9rem" }}>
+                        {sha.slice(0, 12)} ↗
+                      </Box>
+                    </Box>
+                  ))}
+                </Stack>
+              )}
+            </Box>
+          </Stack>
+        ) : (
+          <Typography variant="body2" sx={{ color: "#455a75", lineHeight: 1.8 }}>
+            機能状態木のノードを選ぶと、説明と関連コミットが表示されます。
+          </Typography>
+        )}
       </Box>
     </Box>
-  )
+  );
 }
 
-export default Step;
+export default function Step({ groups }: Props) {
+  const { stepId } = useParams<{ stepId: string }>();
+  const index = stepId && /^\d+$/.test(stepId) ? Number(stepId) : -1;
+  const group = groups[index];
+  const [isStart, setIsStart] = useState(true);
+
+  return (
+    <Box component="main" sx={{ bgcolor: "#eef2f7", color: "#15243b", colorScheme: "light", minHeight: "85vh", textAlign: "left", p: { xs: 2, sm: 3 } }}>
+      <Stack spacing={2} sx={{ maxWidth: 1560, mx: "auto" }}>
+        <Stack component="nav" aria-label="開発区間の移動" direction="row" sx={{ flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 1 }}>
+          {group && index > 0 ? (
+            <Button component={Link} to={`/steps/${index - 1}`}>‹ Previous Section</Button>
+          ) : (
+            <Button disabled>‹ Previous Section</Button>
+          )}
+          {group && (
+            <Typography variant="body2" sx={{ color: "#455a75", fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>
+              区間 {index + 1} / {groups.length}
+            </Typography>
+          )}
+          {group && index < groups.length - 1 ? (
+            <Button component={Link} to={`/steps/${index + 1}`}>Next Section ›</Button>
+          ) : (
+            <Button disabled>Next Section ›</Button>
+          )}
+        </Stack>
+
+        {group ? (
+          <>
+            <Box component="section" aria-labelledby="section-heading" sx={{
+              borderRadius: 3,
+              p: { xs: 2.5, sm: 3.5 },
+              bgcolor: "#132641",
+              color: "#fff",
+              display: "flex",
+              flexDirection: { xs: "column", lg: "row" },
+              justifyContent: "space-between",
+              alignItems: { lg: "center" },
+              gap: 2.5,
+            }}>
+              <Stack spacing={1} sx={{ maxWidth: "75ch" }}>
+                <Typography variant="body2" sx={{ color: "#bfdbfe", fontFamily: "monospace" }}>mysqljs/mysql</Typography>
+                <Typography component="h2" id="section-heading" sx={{ color: "inherit", fontWeight: 750, fontSize: { xs: "1.35rem", md: "1.75rem" } }}>
+                  {group.name}
+                </Typography>
+                <Typography variant="body2" sx={{ color: "#d8e5f4", lineHeight: 1.8 }}>{group.description}</Typography>
+              </Stack>
+              <Stack direction="row" sx={{ flexWrap: "wrap", gap: 0.75 }} role="group" aria-label="表示するコミット">
+                {[
+                  { start: true, label: "Start", commit: group.startIndex },
+                  { start: false, label: "End", commit: group.endIndex },
+                ].map(({ start, label, commit }) => (
+                  <Button
+                    key={label}
+                    aria-pressed={isStart === start}
+                    onClick={() => setIsStart(start)}
+                    sx={{
+                      px: 2,
+                      border: "1px solid #8197b4",
+                      textTransform: "none",
+                      fontWeight: 700,
+                      color: isStart === start ? "#132641" : "#fff",
+                      bgcolor: isStart === start ? "#dbeafe" : "transparent",
+                      "&:hover": { bgcolor: isStart === start ? "#bfdbfe" : "#294461" },
+                    }}
+                  >
+                    {label} · #{commit}
+                  </Button>
+                ))}
+              </Stack>
+            </Box>
+            <Snapshot
+              key={`${index}-${isStart}`}
+              group={group}
+              commitIndex={isStart ? group.startIndex : group.endIndex}
+            />
+          </>
+        ) : groups.length === 0 ? (
+          <Alert severity="info" role="status">開発区間を読み込み中…</Alert>
+        ) : (
+          <Alert severity="warning" action={<Button component={Link} to="/steps/0">最初の区間へ</Button>}>
+            指定した開発区間が見つかりません。
+          </Alert>
+        )}
+      </Stack>
+    </Box>
+  );
+}

@@ -1,4 +1,4 @@
-import { Route, Routes } from "react-router"
+import { Link, Route, Routes } from "react-router"
 import Step from "./pages/Step"
 import Steps from "./pages/Steps"
 import { useEffect, useState } from "react"
@@ -28,7 +28,14 @@ function App() {
         textAlign: "center",
         borderBottom: "1px solid #ccc",
         margin: 0
-      }}>VisCodeBase</h1>
+      }}>
+        <Link
+          to="/steps"
+          style={{ color: "inherit", textDecoration: "none" }}
+        >
+          mysqljs/mysqlのgitログの分析
+        </Link>
+      </h1>
       <Routes>
         <Route path="/steps" element={
           <Steps groups={groups} />
