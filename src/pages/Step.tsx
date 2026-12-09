@@ -17,7 +17,11 @@ const panel = {
   overflow: "hidden",
 };
 
-function Snapshot({ group, commitIndex }: { group: GroupResult; commitIndex: number }) {
+function Snapshot({ group, commitIndex, commitOrder }: {
+  group: GroupResult;
+  commitIndex: number;
+  commitOrder: ReadonlyMap<string, number>;
+}) {
   const [tree, setTree] = useState<Tree | null>(null);
   const [failed, setFailed] = useState(false);
   const [selected, setSelected] = useState<Omit<Tree, "children"> | null>(null);
@@ -42,7 +46,10 @@ function Snapshot({ group, commitIndex }: { group: GroupResult; commitIndex: num
     return () => controller.abort();
   }, [commitIndex]);
 
-  const relatedCommits = selected?.shas.filter((sha) => group.children.includes(sha)) ?? [];
+  const relatedCommits = [...new Set(group.children)]
+    .filter((sha) => selected?.shas.includes(sha))
+    .map((sha) => ({ sha, index: commitOrder.get(sha) }))
+    .sort((a, b) => (a.index ?? Number.MAX_SAFE_INTEGER) - (b.index ?? Number.MAX_SAFE_INTEGER));
 
   return (
     <Box sx={{ display: "grid", gap: 2, gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "minmax(0, 1fr) minmax(270px, 320px)" } }}>
@@ -92,20 +99,41 @@ function Snapshot({ group, commitIndex }: { group: GroupResult; commitIndex: num
             <Typography variant="body2" sx={{ color: "#455a75", lineHeight: 1.8 }}>{selected.description}</Typography>
             <Box sx={{ borderTop: "1px solid #dce3ed", pt: 2 }}>
               <Typography component="h5" variant="body2" sx={{ fontWeight: 700, mb: 1 }}>
-                区間内の関連コミット
+                区間内の関連コミットの流れ
               </Typography>
               {relatedCommits.length === 0 ? (
                 <Typography variant="body2" sx={{ color: "#455a75" }}>関連コミットはありません。</Typography>
               ) : (
-                <Stack component="ul" spacing={0.75} sx={{ listStyle: "none", p: 0, m: 0 }}>
-                  {relatedCommits.map((sha) => (
-                    <Box component="li" key={sha}>
-                      <Box component="a" href={`https://github.com/mysqljs/mysql/commit/${sha}`} target="_blank" rel="noopener noreferrer" aria-label={`コミット ${sha}`} sx={{ color: "#1d4ed8", fontFamily: "monospace", fontSize: "0.9rem" }}>
+                <Box component="ol" sx={{ listStyle: "none", p: 0, m: 0, ml: 0.5 }}>
+                  {relatedCommits.map(({ sha, index }) => (
+                    <Box component="li" key={sha} sx={{
+                      position: "relative",
+                      borderLeft: "2px solid #dce3ed",
+                      pl: 2,
+                      pb: 1.5,
+                      "&:last-child": { borderColor: "transparent", pb: 0 },
+                      "&::before": {
+                        content: '""',
+                        position: "absolute",
+                        left: -5,
+                        top: 7,
+                        width: 8,
+                        height: 8,
+                        borderRadius: "50%",
+                        bgcolor: "#2563eb",
+                      },
+                    }}>
+                      {index !== undefined && (
+                        <Typography variant="caption" component="div" sx={{ color: "#455a75", fontVariantNumeric: "tabular-nums" }}>
+                          コミット #{index}
+                        </Typography>
+                      )}
+                      <Box component="a" href={`https://github.com/mysqljs/mysql/commit/${sha}`} target="_blank" rel="noopener noreferrer" aria-label={`GitHub でコミット ${sha} を開く`} sx={{ color: "#1d4ed8", fontFamily: "monospace", fontSize: "0.9rem" }}>
                         {sha.slice(0, 12)} ↗
                       </Box>
                     </Box>
                   ))}
-                </Stack>
+                </Box>
               )}
             </Box>
           </Stack>
@@ -124,6 +152,29 @@ export default function Step({ groups }: Props) {
   const index = stepId && /^\d+$/.test(stepId) ? Number(stepId) : -1;
   const group = groups[index];
   const [isStart, setIsStart] = useState(true);
+  const [commitOrder, setCommitOrder] = useState<ReadonlyMap<string, number>>(() => new Map());
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadCommitOrder() {
+      try {
+        const response = await fetch("/mysqljs/commits.json", { signal: controller.signal });
+        if (!response.ok) return;
+        const data: unknown = await response.json();
+        if (!Array.isArray(data) || !data.every((sha): sha is string => typeof sha === "string")) return;
+        if (!controller.signal.aborted) {
+          setCommitOrder(new Map(data.map((sha, index) => [sha, index])));
+        }
+      } catch {
+        // The commit links remain available in group order.
+      }
+    }
+
+    void loadCommitOrder();
+    return () => controller.abort();
+  }, []);
+
 
   return (
     <Box component="main" sx={{ bgcolor: "#eef2f7", color: "#15243b", colorScheme: "light", minHeight: "85vh", textAlign: "left", p: { xs: 2, sm: 3 } }}>
@@ -193,6 +244,7 @@ export default function Step({ groups }: Props) {
             <Snapshot
               key={`${index}-${isStart}`}
               group={group}
+              commitOrder={commitOrder}
               commitIndex={isStart ? group.startIndex : group.endIndex}
             />
           </>
