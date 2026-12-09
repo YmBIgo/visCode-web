@@ -1,4 +1,5 @@
-import { Box, Button, Stack, Typography } from "@mui/material";
+import { Box, Button, Stack, TextField, Typography } from "@mui/material";
+import { useState } from "react";
 import { Link } from "react-router";
 import type { GroupResult } from "../types/group";
 
@@ -7,6 +8,15 @@ type Props = {
 };
 
 export default function Steps({ groups }: Props) {
+  const [query, setQuery] = useState("");
+  const terms = query.normalize("NFKC").toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const matchingGroups = groups
+    .map((group, index) => ({ group, index }))
+    .filter(({ group }) => {
+      const searchableText = `${group.name} ${group.description}`.normalize("NFKC").toLowerCase();
+      return terms.every((term) => searchableText.includes(term));
+    });
+
   const firstCommit = Math.min(...groups.map(({ startIndex }) => startIndex));
   const lastCommit = Math.max(...groups.map(({ endIndex }) => endIndex));
   const historyLength = lastCommit - firstCommit + 1;
@@ -47,13 +57,38 @@ export default function Steps({ groups }: Props) {
           </Stack>
         </Box>
 
-        {groups.length > 0 ? (
+        {groups.length > 0 && (
+          <Stack role="search" aria-label="開発区間" spacing={1} sx={{ bgcolor: "#fff", border: "1px solid #dce3ed", borderRadius: 3, p: 2 }}>
+            <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+              <TextField
+                label="区間名・説明で検索"
+                type="search"
+                size="small"
+                fullWidth
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+              />
+              {query && (
+                <Button onClick={() => setQuery("")} sx={{ flexShrink: 0 }}>クリア</Button>
+              )}
+            </Stack>
+            {terms.length > 0 && (
+              <Typography variant="body2" role="status" sx={{ color: "#455a75" }}>
+                {matchingGroups.length === 0
+                  ? "検索条件に一致する区間がありません。"
+                  : `${groups.length} 区間中 ${matchingGroups.length} 区間が一致`}
+              </Typography>
+            )}
+          </Stack>
+        )}
+
+        {matchingGroups.length > 0 && (
           <Box sx={{
             display: "grid",
             gridTemplateColumns: { xs: "minmax(0, 1fr)", sm: "repeat(2, minmax(0, 1fr))", lg: "repeat(3, minmax(0, 1fr))" },
             gap: 2,
           }}>
-            {groups.map((group, index) => {
+            {matchingGroups.map(({ group, index }) => {
               const start = 100 * (group.startIndex - firstCommit) / historyLength;
               const width = 100 * (group.endIndex - group.startIndex + 1) / historyLength;
 
@@ -104,7 +139,8 @@ export default function Steps({ groups }: Props) {
               );
             })}
           </Box>
-        ) : (
+        )}
+        {groups.length === 0 && (
           <Typography role="status" sx={{ p: 2, color: "#455a75" }}>表示できる開発区間がありません。</Typography>
         )}
       </Stack>
