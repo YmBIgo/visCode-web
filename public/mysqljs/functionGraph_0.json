@@ -1,5 +1,5 @@
 {
-  "id": "5de2c088-5979-4030-af9c-75568f516555",
+  "id": "e9daf728-c233-445f-85b4-5930f54e8609",
   "name": "mysqlの機能状態木",
   "description": "mysqlの機能状態木",
   "files": [],
@@ -8,18 +8,18 @@
   ],
   "children": [
     {
-      "id": "7444089a-969f-4a77-8e14-4ddb5d594b02",
-      "name": "MySQL接続",
-      "description": "MySQL接続オブジェクトの生成とTCP接続を扱う機能。",
+      "id": "1d4a938e-0ba1-4e96-9c3c-8f79f0ca1c42",
+      "name": "MySQL接続とプロトコル処理",
+      "description": "MySQL接続の生成、接続設定の適用、および接続で受信したデータのプロトコル解析に関する機能。",
       "files": [],
       "shas": [
         "61b94ee0ab689327e25c8febf94cbae09a9ec3ce"
       ],
       "children": [
         {
-          "id": "48122db7-123b-4322-a19f-a818d52dcc2a",
-          "name": "設定を受け取るMySQL接続オブジェクトの生成",
-          "description": "公開APIのcreateConnection(config)から接続オブジェクトを生成できる。設定ではhostの既定値をlocalhost、portの既定値を3306とし、userとpasswordも保持する。接続オブジェクトはTCP接続を開始し、受信データをプロトコルパーサーへ渡す。ただし、connectに渡したコールバックは呼び出されず、SQLを実行するquery機能も実装されていない。",
+          "id": "2fc8de6b-5f8a-4a89-8ed4-69a8c071a269",
+          "name": "MySQL接続オブジェクトの生成とTCP接続",
+          "description": "公開モジュールのcreateConnection(config)から接続オブジェクトを生成できる。設定のhostとportを使ってTCP接続を開始し、受信データをプロトコルパーサーへ渡す。socketを外部から渡した場合はそれを再利用する。接続時のコールバック、認証、クエリ実行の処理は実装されていない。",
           "files": [
             "index.js",
             "lib/MysqlConfig.js",
@@ -28,47 +28,72 @@
           "shas": [
             "61b94ee0ab689327e25c8febf94cbae09a9ec3ce"
           ],
-          "children": []
+          "children": [
+            {
+              "id": "7f01a8b0-f8b4-43a0-8405-e604fd3c4d2b",
+              "name": "MySQL接続設定の既定値適用",
+              "description": "接続設定のhostが未指定または空の場合はlocalhost、portが未指定または空の場合は3306を使用する。userとpasswordは設定値を保持し、値が未指定または空の場合はundefinedとなる。",
+              "files": [
+                "lib/MysqlConfig.js"
+              ],
+              "shas": [
+                "61b94ee0ab689327e25c8febf94cbae09a9ec3ce"
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "3acff7d5-98cb-45ce-af1c-53657c6d9aa3",
+          "name": "MySQLプロトコル解析",
+          "description": "接続から渡された受信データについて、パケットヘッダーや長さ付き文字列の解析と、MySQLフィールド型コードの参照を行う。",
+          "files": [],
+          "shas": [
+            "61b94ee0ab689327e25c8febf94cbae09a9ec3ce"
+          ],
+          "children": [
+            {
+              "id": "65ec521c-cf56-4c4c-a994-6d982b342b82",
+              "name": "受信データのパケットヘッダーおよび長さ付き文字列の解析",
+              "description": "受信バッファを蓄積し、4バイトのパケットヘッダー（3バイトの長さと1バイトの番号）を読み取る。パケット本体から長さ付き文字列を2つ読み出し、分割して届いたデータも後続のwrite呼び出しで処理できる。長さ表現は0〜250および251（NULL）、252に続く2バイトに対応する。パケット内容全般の解析や結果の通知は実装されておらず、その他の長さ表現も未対応である。",
+              "files": [
+                "lib/MysqlConnection.js",
+                "lib/protocol/PacketHeader.js",
+                "lib/protocol/Parser.js"
+              ],
+              "shas": [
+                "61b94ee0ab689327e25c8febf94cbae09a9ec3ce"
+              ],
+              "children": []
+            },
+            {
+              "id": "a89993e2-ce34-47cd-ae45-8bf757a3b087",
+              "name": "MySQLフィールド型コードの参照",
+              "description": "ParserにMySQLのフィールド型を表す定数を追加し、DECIMAL、整数、浮動小数点、日付時刻、文字列、Blobなどの型コードを参照できる。",
+              "files": [
+                "lib/protocol/Parser.js"
+              ],
+              "shas": [
+                "61b94ee0ab689327e25c8febf94cbae09a9ec3ce"
+              ],
+              "children": []
+            }
+          ]
         }
       ]
     },
     {
-      "id": "55c8cdd0-689b-4f23-980f-5f70ff51d00c",
-      "name": "MySQLプロトコル処理",
-      "description": "MySQLプロトコルパケットの読み取りと、その処理性能の検証を扱う機能。",
-      "files": [],
+      "id": "10514aa6-c7de-4a08-bf3c-42c329de05d7",
+      "name": "行データのプロトコル形式バッファ生成と解析ベンチマーク",
+      "description": "指定した行データをMySQL形式の長さ付き値とパケットヘッダーに変換し、指定行数を指定サイズのバッファ群にまとめるベンチマーク用機能を追加した。生成したバッファをParserに繰り返し入力し、行数およびデータ量に基づく処理時間・速度を表示する。ベンチマーク用の機能であり、クライアントのクエリ結果を処理する機能ではない。",
+      "files": [
+        "benchmark/row-parsing/BufferCreator.js",
+        "benchmark/row-parsing/run.js"
+      ],
       "shas": [
         "61b94ee0ab689327e25c8febf94cbae09a9ec3ce"
       ],
-      "children": [
-        {
-          "id": "304ba0be-598b-47ea-9347-20138a3a92eb",
-          "name": "受信したMySQLパケットのバッファリングと一部フィールド値の読み取り",
-          "description": "受信データを蓄積し、複数回に分割されたデータから4バイトのパケットヘッダーとペイロードを読み取る。ペイロードについては、長さ符号化された文字列を最大250バイトの長さ形式と252マーカーの2バイト長形式で読み取り、2つの値を取り出す処理が追加された。また、MySQLのフィールド型を示す定数が定義されている。ただし、読み取った値を呼び出し元へ通知する処理や、一般的なクエリ結果の全体を解析する処理は実装されていない。",
-          "files": [
-            "lib/MysqlConnection.js",
-            "lib/protocol/PacketHeader.js",
-            "lib/protocol/Parser.js"
-          ],
-          "shas": [
-            "61b94ee0ab689327e25c8febf94cbae09a9ec3ce"
-          ],
-          "children": []
-        },
-        {
-          "id": "e90e9e69-5bdc-4290-83f9-9905eaa8e179",
-          "name": "行パケット生成とパーサー処理速度のベンチマーク",
-          "description": "指定行数の行データをMySQL形式のパケットとしてバッファーに生成し、そのバッファーをParserへ繰り返し渡して、処理時間、行あたりの処理頻度、データスループットを表示するベンチマーク。アプリケーションの接続・クエリ機能ではなく、パーサー性能を測定するための実行用コードである。",
-          "files": [
-            "benchmark/row-parsing/BufferCreator.js",
-            "benchmark/row-parsing/run.js"
-          ],
-          "shas": [
-            "61b94ee0ab689327e25c8febf94cbae09a9ec3ce"
-          ],
-          "children": []
-        }
-      ]
+      "children": []
     }
   ]
 }

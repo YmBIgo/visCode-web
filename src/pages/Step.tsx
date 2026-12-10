@@ -17,10 +17,11 @@ const panel = {
   overflow: "hidden",
 };
 
-function Snapshot({ group, commitIndex, commitOrder }: {
+function Snapshot({ group, commitIndex, commitOrder, isStart }: {
   group: GroupResult;
   commitIndex: number;
   commitOrder: ReadonlyMap<string, number>;
+  isStart: boolean;
 }) {
   const [tree, setTree] = useState<Tree | null>(null);
   const [failed, setFailed] = useState(false);
@@ -47,7 +48,9 @@ function Snapshot({ group, commitIndex, commitOrder }: {
   }, [commitIndex]);
 
   const relatedCommits = [...new Set(group.children)]
-    .filter((sha) => selected?.shas.includes(sha))
+    .filter((sha) => {
+      return selected?.shas.includes(sha)}
+    )
     .map((sha) => ({ sha, index: commitOrder.get(sha) }))
     .sort((a, b) => (a.index ?? Number.MAX_SAFE_INTEGER) - (b.index ?? Number.MAX_SAFE_INTEGER));
 
@@ -70,7 +73,7 @@ function Snapshot({ group, commitIndex, commitOrder }: {
           {tree ? (
             <TreeFlow
               tree={tree}
-              shas={group.children}
+              shas={isStart ? group.children.slice(0, 1) : group.children}
               selectedNodeId={selected?.id}
               onClickNode={setSelected}
             />
@@ -246,6 +249,7 @@ export default function Step({ groups }: Props) {
               group={group}
               commitOrder={commitOrder}
               commitIndex={isStart ? group.startIndex : group.endIndex}
+              isStart={isStart}
             />
           </>
         ) : groups.length === 0 ? (
