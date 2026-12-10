@@ -1,5 +1,5 @@
 {
-  "id": "e9daf728-c233-445f-85b4-5930f54e8609",
+  "id": "d750262f-7243-4dda-8d6a-c94a8666dcd5",
   "name": "mysqlの機能状態木",
   "description": "mysqlの機能状態木",
   "files": [],
@@ -23,9 +23,9 @@
   ],
   "children": [
     {
-      "id": "1d4a938e-0ba1-4e96-9c3c-8f79f0ca1c42",
-      "name": "MySQL接続とプロトコル処理",
-      "description": "MySQL接続の生成や設定の適用、接続時のハンドシェイク、SQLクエリの送信と結果取得、受信プロトコルパケットの解析、およびプロトコルパケットの組み立てに関する機能。",
+      "id": "9f6a3b26-6b4a-4b75-9a3b-2e7d2e9c1a01",
+      "name": "MySQL接続管理",
+      "description": "MySQLサーバーへの接続に関する機能を管理する。",
       "files": [],
       "shas": [
         "61b94ee0ab689327e25c8febf94cbae09a9ec3ce",
@@ -34,17 +34,17 @@
         "ee2b032016d5c8824c257a7f9f5e8f04eb68977b",
         "c507147eddbdbc37f86d1ed85c1d93c6db7e1a42",
         "096c3d8feb34b9de8c18527a504bcaf91f371af5",
-        "d65565153160399c41f60090339424ad0ae20e89",
+        "90e5a051e5e6c280a46ddde75d2f20d144df141a",
         "e44d0fd452a6f38f172c5819b66871057a4f8cd5",
-        "b251b2ffe99a5baed50b917afca9b6b5f95e9a77"
+        "a1153cd5aac9f5e86ce2ff339047866c2a096b93",
+        "2c8442b8aebd507ac265ea5cf05bf1e6c50a944a"
       ],
       "children": [
         {
-          "id": "2fc8de6b-5f8a-4a89-8ed4-69a8c071a269",
-          "name": "MySQL接続オブジェクトの生成とTCP接続",
-          "description": "公開モジュールのcreateConnection(config)から接続オブジェクトを生成できる。設定のhostとportを使ってTCP接続を開始し、socketを外部から渡した場合はそれを再利用する。受信データをProtocolへ渡し、接続時に設定を使ったハンドシェイクを開始する。また、接続オブジェクトからSQL文を送信するquery(sql, cb)と、保持しているソケットを破棄して接続を終了するend()を利用できる。",
+          "id": "9f6a3b26-6b4a-4b75-9a3b-2e7d2e9c1a02",
+          "name": "MySQL接続設定の既定値適用",
+          "description": "接続設定のhost、user、password、port、databaseを保持する。未指定または空値の場合はhostにlocalhost、portに3306を設定し、userとpasswordの既定値はundefinedとなる。また、最大パケットサイズ、UTF-8の照合順序番号、クライアント機能フラグを固定値で設定する。",
           "files": [
-            "index.js",
             "lib/Config.js",
             "lib/Connection.js",
             "lib/MysqlConfig.js",
@@ -55,111 +55,157 @@
             "66a39cfccd03821ede537a33aacb81eb4cc5e8fa",
             "6fba3418f36c51483107b3a81d16857cf213dff0",
             "ee2b032016d5c8824c257a7f9f5e8f04eb68977b",
+            "e44d0fd452a6f38f172c5819b66871057a4f8cd5"
+          ],
+          "children": []
+        },
+        {
+          "id": "9f6a3b26-6b4a-4b75-9a3b-2e7d2e9c1a03",
+          "name": "TCP接続の確立と受信データのプロトコル処理への転送",
+          "description": "接続設定に基づいてMySQLサーバーへのTCP接続を作成し、既存のソケットが指定されている場合はそれを利用する。ソケットから受信したデータをプロトコル層へ渡し、プロトコル層からの送信データをソケットへ書き込む。また、接続時にハンドシェイクを開始する。",
+          "files": [
+            "index.js",
+            "lib/Connection.js",
+            "lib/MysqlConnection.js"
+          ],
+          "shas": [
+            "61b94ee0ab689327e25c8febf94cbae09a9ec3ce",
+            "66a39cfccd03821ede537a33aacb81eb4cc5e8fa",
+            "6fba3418f36c51483107b3a81d16857cf213dff0",
+            "ee2b032016d5c8824c257a7f9f5e8f04eb68977b",
+            "e44d0fd452a6f38f172c5819b66871057a4f8cd5"
+          ],
+          "children": []
+        },
+        {
+          "id": "3c2c7e0a-8e61-4e7c-b1a9-3f46d2b7c801",
+          "name": "SQL文をサーバーへ送信するクエリ機能",
+          "description": "MysqlConnection.query(sql, cb)からSQL文を受け取り、COM_QUERYコマンドとしてUTF-8で符号化してMySQLサーバーへ送信する。受信したRowDataPacketを配列に蓄積し、クエリ完了時に結果行の配列をコールバックへ渡す。OkPacketを受信するとエラーなしでコールバックを呼び出し、ErrorPacketを受信するとメッセージを持つErrorをコールバックへ渡す。",
+          "files": [
+            "lib/Connection.js",
+            "lib/MysqlConnection.js",
+            "lib/protocol/PacketWriter.js",
+            "lib/protocol/Protocol.js",
+            "lib/protocol/packets/ComQueryPacket.js",
+            "lib/protocol/packets/EofPacket.js",
+            "lib/protocol/packets/FieldPacket.js",
+            "lib/protocol/packets/RowDataPacket.js",
+            "lib/protocol/sequences/Query.js"
+          ],
+          "shas": [
+            "6fba3418f36c51483107b3a81d16857cf213dff0",
+            "ee2b032016d5c8824c257a7f9f5e8f04eb68977b",
             "c507147eddbdbc37f86d1ed85c1d93c6db7e1a42",
             "096c3d8feb34b9de8c18527a504bcaf91f371af5",
-            "e44d0fd452a6f38f172c5819b66871057a4f8cd5"
+            "90e5a051e5e6c280a46ddde75d2f20d144df141a",
+            "e44d0fd452a6f38f172c5819b66871057a4f8cd5",
+            "a1153cd5aac9f5e86ce2ff339047866c2a096b93",
+            "2c8442b8aebd507ac265ea5cf05bf1e6c50a944a"
           ],
           "children": [
             {
-              "id": "7f01a8b0-f8b4-43a0-8405-e604fd3c4d2b",
-              "name": "MySQL接続設定の既定値適用",
-              "description": "接続設定のhostが未指定または空の場合はlocalhost、portが未指定または空の場合は3306を使用する。userとpasswordは設定値を保持し、値が未指定または空の場合はundefinedとなる。databaseを保持し、最大パケットサイズ、文字セット番号、および接続フラグを設定する。",
+              "id": "4aef72bc-8f14-4b52-b6cc-a68c0b5a12f1",
+              "name": "クエリ成功応答のコールバック通知",
+              "description": "クエリ処理中にOkPacketを受信した場合、エラーなしの結果としてコールバックを呼び出す。",
               "files": [
-                "lib/Config.js",
-                "lib/Constants.js",
-                "lib/MysqlConfig.js"
+                "lib/protocol/sequences/Query.js"
               ],
               "shas": [
-                "61b94ee0ab689327e25c8febf94cbae09a9ec3ce",
-                "66a39cfccd03821ede537a33aacb81eb4cc5e8fa",
-                "e44d0fd452a6f38f172c5819b66871057a4f8cd5"
+                "c507147eddbdbc37f86d1ed85c1d93c6db7e1a42",
+                "096c3d8feb34b9de8c18527a504bcaf91f371af5"
               ],
               "children": []
             },
             {
-              "id": "d80e1b0a-7c02-49f6-9c79-271938b13a69",
-              "name": "MySQL接続ハンドシェイク",
-              "description": "Protocolが受信パケットを判別・解析してハンドシェイクシーケンスへ渡す。サーバーの初期ハンドシェイクパケットを受け取ると、接続設定と認証トークンを含むクライアント認証パケットを生成して送信する。続いてOKパケットを受け取ると、接続完了コールバックにnullを渡す。",
+              "id": "4aef72bc-8f14-4b52-b6cc-a68c0b5a12f2",
+              "name": "サーバーのエラーパケット解析とクエリエラー通知",
+              "description": "サーバーから受信したエラーパケットからエラー番号、SQLSTATE、メッセージを読み取り、クエリーのコールバックにメッセージを持つErrorを渡す。",
               "files": [
-                "lib/Connection.js",
-                "lib/MysqlConnection.js",
-                "lib/protocol/Protocol.js",
-                "lib/protocol/packets/ClientAuthenticationPacket.js",
-                "lib/protocol/packets/HandshakeInitializationPacket.js",
-                "lib/protocol/packets/OkPacket.js",
-                "lib/protocol/packets/index.js",
-                "lib/protocol/sequences/Handshake.js",
-                "lib/protocol/sequences/index.js",
-                "package.json"
-              ],
-              "shas": [
-                "66a39cfccd03821ede537a33aacb81eb4cc5e8fa",
-                "6fba3418f36c51483107b3a81d16857cf213dff0",
-                "ee2b032016d5c8824c257a7f9f5e8f04eb68977b",
-                "096c3d8feb34b9de8c18527a504bcaf91f371af5",
-                "e44d0fd452a6f38f172c5819b66871057a4f8cd5"
-              ],
-              "children": [
-                {
-                  "id": "7a47fa4a-1300-4b69-9459-e2631a25fa05",
-                  "name": "MySQL認証用チャレンジレスポンスの計算",
-                  "description": "SHA-1を使った認証トークンの生成に加え、旧形式パスワードのハッシュおよびscramble計算を提供する。新形式の認証トークン計算はハンドシェイクで使用される。",
-                  "files": [
-                    "lib/protocol/Auth.js",
-                    "lib/protocol/sequences/Handshake.js"
-                  ],
-                  "shas": [
-                    "66a39cfccd03821ede537a33aacb81eb4cc5e8fa",
-                    "6fba3418f36c51483107b3a81d16857cf213dff0",
-                    "ee2b032016d5c8824c257a7f9f5e8f04eb68977b"
-                  ],
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "a0f07a47-1574-4a08-84c1-777c1bf66b03",
-              "name": "SQL文の送信とクエリ結果セットの取得",
-              "description": "接続にquery(sql, cb)を追加し、SQL文をコマンド番号0x03のCOM_QUERYパケットとしてMySQLサーバーへ送信する。SQL文はUTF-8文字列としてパケットに書き込まれる。クエリ応答から列定義を収集し、受信した行データをRowDataPacketの配列に蓄積して、2つ目のEOFパケットを受け取った時点でコールバックに返す。OKパケットを受け取ると成功としてコールバックを呼び出し、Errorパケットを受け取るとそのメッセージを持つErrorをコールバックへ渡す。",
-              "files": [
-                "lib/Connection.js",
-                "lib/MysqlConnection.js",
-                "lib/protocol/PacketWriter.js",
-                "lib/protocol/Protocol.js",
-                "lib/protocol/packets/ComQueryPacket.js",
                 "lib/protocol/packets/ErrorPacket.js",
                 "lib/protocol/sequences/Query.js"
               ],
               "shas": [
-                "6fba3418f36c51483107b3a81d16857cf213dff0",
-                "ee2b032016d5c8824c257a7f9f5e8f04eb68977b",
                 "c507147eddbdbc37f86d1ed85c1d93c6db7e1a42",
-                "096c3d8feb34b9de8c18527a504bcaf91f371af5",
-                "e44d0fd452a6f38f172c5819b66871057a4f8cd5"
+                "096c3d8feb34b9de8c18527a504bcaf91f371af5"
               ],
               "children": []
             },
             {
-              "id": "ec929216-475e-41ce-a2e1-e49a8f4a911a",
-              "name": "MySQL接続の明示的な終了",
-              "description": "接続オブジェクトのend()を呼び出すと、保持しているソケットを破棄して接続を終了する。",
+              "id": "4aef72bc-8f14-4b52-b6cc-a68c0b5a12f3",
+              "name": "SELECT行数のスループットを計測するベンチマーク",
+              "description": "MySQL接続でnode_mysql_testデータベースを選択し、SELECT * FROM postsを繰り返し実行する。結果配列のlengthを取得行数として加算し、一定行数に達した時点で経過時間から速度を整数のHzとして算出する。各測定結果を単位表記なしの数値として標準出力へ出力し、測定開始時の案内を標準エラー出力へ出力する。測定終了後は待機せず次の計測を開始する。",
               "files": [
-                "lib/Connection.js",
-                "lib/MysqlConnection.js"
+                "benchmark/select-100k-blog-rows.js",
+                "benchmark/select.js"
               ],
               "shas": [
-                "ee2b032016d5c8824c257a7f9f5e8f04eb68977b",
-                "e44d0fd452a6f38f172c5819b66871057a4f8cd5"
+                "c507147eddbdbc37f86d1ed85c1d93c6db7e1a42",
+                "90e5a051e5e6c280a46ddde75d2f20d144df141a",
+                "a1153cd5aac9f5e86ce2ff339047866c2a096b93",
+                "2c8442b8aebd507ac265ea5cf05bf1e6c50a944a"
+              ],
+              "children": []
+            },
+            {
+              "id": "a2bf58df-8182-4e46-8d56-6e2be283a0a1",
+              "name": "クエリ結果行の返却",
+              "description": "クエリ処理で受信したRowDataPacketを配列に蓄積し、完了時にコールバックへ結果行の配列を渡す。",
+              "files": [
+                "lib/protocol/sequences/Query.js"
+              ],
+              "shas": [
+                "096c3d8feb34b9de8c18527a504bcaf91f371af5"
               ],
               "children": []
             }
           ]
         },
         {
-          "id": "3acff7d5-98cb-45ce-af1c-53657c6d9aa3",
-          "name": "MySQLプロトコル処理",
-          "description": "受信したMySQLプロトコルパケットの判別と解析、プロトコル定数の参照、および送信パケットの組み立てに関する機能。",
-          "files": [],
+          "id": "c97ab8a1-785b-4e89-8ad6-9f49ad1829b1",
+          "name": "接続ソケットの終了",
+          "description": "接続に対してendを呼び出すと、内部ソケットを破棄して接続を終了する。",
+          "files": [
+            "lib/Connection.js",
+            "lib/MysqlConnection.js"
+          ],
+          "shas": [
+            "ee2b032016d5c8824c257a7f9f5e8f04eb68977b",
+            "e44d0fd452a6f38f172c5819b66871057a4f8cd5"
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "9f6a3b26-6b4a-4b75-9a3b-2e7d2e9c1a04",
+      "name": "MySQLプロトコル処理",
+      "description": "MySQLプロトコルの受信パケット解析、送信パケット生成、およびその処理性能の計測に関する機能を管理する。",
+      "files": [],
+      "shas": [
+        "61b94ee0ab689327e25c8febf94cbae09a9ec3ce",
+        "66a39cfccd03821ede537a33aacb81eb4cc5e8fa",
+        "6fba3418f36c51483107b3a81d16857cf213dff0",
+        "ee2b032016d5c8824c257a7f9f5e8f04eb68977b",
+        "c507147eddbdbc37f86d1ed85c1d93c6db7e1a42",
+        "096c3d8feb34b9de8c18527a504bcaf91f371af5",
+        "ffce4248eeffa2b865ef8b15a22d2fd294f3b28e",
+        "7363abde91399de3ee523ae8e170411e54791df2",
+        "90e5a051e5e6c280a46ddde75d2f20d144df141a",
+        "d65565153160399c41f60090339424ad0ae20e89",
+        "e44d0fd452a6f38f172c5819b66871057a4f8cd5",
+        "b251b2ffe99a5baed50b917afca9b6b5f95e9a77",
+        "a1153cd5aac9f5e86ce2ff339047866c2a096b93",
+        "2c8442b8aebd507ac265ea5cf05bf1e6c50a944a"
+      ],
+      "children": [
+        {
+          "id": "9f6a3b26-6b4a-4b75-9a3b-2e7d2e9c1a05",
+          "name": "受信パケットのフレーミングと構造解析",
+          "description": "分割して到着する受信データを蓄積し、4バイトのパケットヘッダーを読み取る。パケット全体がそろうと登録されたコールバックへ処理を渡す。Protocolがパケット型を選択して各パケットの解析を呼び出し、Parserは現在のパケット終端位置を管理し、長さ付き数値・文字列、パケット終端までの文字列、バッファ、フィラー、終端付きデータを読み取る。長さ付き文字列では、長さ付き数値がNULLを示す場合にnullを返す。",
+          "files": [
+            "lib/protocol/PacketHeader.js",
+            "lib/protocol/Parser.js"
+          ],
           "shas": [
             "61b94ee0ab689327e25c8febf94cbae09a9ec3ce",
             "66a39cfccd03821ede537a33aacb81eb4cc5e8fa",
@@ -168,200 +214,28 @@
             "c507147eddbdbc37f86d1ed85c1d93c6db7e1a42",
             "096c3d8feb34b9de8c18527a504bcaf91f371af5",
             "d65565153160399c41f60090339424ad0ae20e89",
-            "e44d0fd452a6f38f172c5819b66871057a4f8cd5",
             "b251b2ffe99a5baed50b917afca9b6b5f95e9a77"
-          ],
-          "children": [
-            {
-              "id": "65ec521c-cf56-4c4c-a994-6d982b342b82",
-              "name": "受信プロトコルパケットの解析と通知",
-              "description": "受信バッファを蓄積し、4バイトのパケットヘッダーを読み取る。パケット全体が揃うと登録されたコールバックへヘッダーを通知し、パケット型ごとの解析処理がParserの解析操作を利用できる。パケットの終端位置を保持して処理後に次のパケット位置へ進み、現在位置の1バイト参照やパケット終端までの文字列取得、終端到達判定を提供する。数値、長さ付き文字列・数値、バッファ、埋め草、NULL終端データを解析する操作も提供する。長さ付き文字列の長さがNULLを示す場合はnullを返す。エンコーディングを指定しないNULL終端データの解析では、終端直前の1バイトも結果から除外される。",
-              "files": [
-                "lib/Connection.js",
-                "lib/MysqlConnection.js",
-                "lib/protocol/PacketHeader.js",
-                "lib/protocol/Parser.js",
-                "lib/protocol/Protocol.js",
-                "lib/protocol/packets/HandshakeInitializationPacket.js"
-              ],
-              "shas": [
-                "61b94ee0ab689327e25c8febf94cbae09a9ec3ce",
-                "66a39cfccd03821ede537a33aacb81eb4cc5e8fa",
-                "6fba3418f36c51483107b3a81d16857cf213dff0",
-                "ee2b032016d5c8824c257a7f9f5e8f04eb68977b",
-                "c507147eddbdbc37f86d1ed85c1d93c6db7e1a42",
-                "096c3d8feb34b9de8c18527a504bcaf91f371af5",
-                "d65565153160399c41f60090339424ad0ae20e89",
-                "e44d0fd452a6f38f172c5819b66871057a4f8cd5",
-                "b251b2ffe99a5baed50b917afca9b6b5f95e9a77"
-              ],
-              "children": []
-            },
-            {
-              "id": "4d85b7e1-fcb8-4f76-b8c4-057a935a1b66",
-              "name": "MySQLプロトコル定数の参照",
-              "description": "接続フラグ、コマンド、照合順序・文字セット、およびサーバーエラー番号を数値定数として提供し、プロトコル処理から名前付きで参照できる。",
-              "files": [
-                "lib/Constants.js"
-              ],
-              "shas": [
-                "66a39cfccd03821ede537a33aacb81eb4cc5e8fa"
-              ],
-              "children": []
-            },
-            {
-              "id": "2d27953a-4700-40e1-ad2c-8d3726ca194c",
-              "name": "MySQLプロトコルパケットの組み立て",
-              "description": "パケットヘッダーとペイロードを構成し、数値、固定長の埋め草、NULL終端文字列、UTF-8文字列、長さ付き数値・バッファを書き込む。長さ付き数値では値に応じた形式で出力位置を進めて符号化し、長さ付きバッファや文字列を連続したデータとして書き込める。",
-              "files": [
-                "lib/protocol/PacketWriter.js",
-                "lib/protocol/packets/ClientAuthenticationPacket.js",
-                "lib/protocol/packets/ComQueryPacket.js"
-              ],
-              "shas": [
-                "66a39cfccd03821ede537a33aacb81eb4cc5e8fa",
-                "6fba3418f36c51483107b3a81d16857cf213dff0",
-                "ee2b032016d5c8824c257a7f9f5e8f04eb68977b",
-                "096c3d8feb34b9de8c18527a504bcaf91f371af5"
-              ],
-              "children": [
-                {
-                  "id": "b92c4c0b-1d8a-49e9-b691-44bdba71ced1",
-                  "name": "長さ付き文字列のプロトコル符号化",
-                  "description": "文字列をUTF-8のバイト長と内容の組として書き込む。nullは長さ付き数値のnull表現として書き込み、undefinedや数値などは文字列に変換してから符号化する。",
-                  "files": [
-                    "lib/protocol/PacketWriter.js"
-                  ],
-                  "shas": [
-                    "096c3d8feb34b9de8c18527a504bcaf91f371af5"
-                  ],
-                  "children": []
-                },
-                {
-                  "id": "c77e5a4a-9e20-44af-8ba9-92fbd7d53dad",
-                  "name": "結果セット構成パケットのプロトコル書き出し",
-                  "description": "結果セットヘッダー、フィールド定義、EOFパケットを、それぞれの項目を使ってプロトコル形式で書き出す機能。",
-                  "files": [],
-                  "shas": [
-                    "096c3d8feb34b9de8c18527a504bcaf91f371af5"
-                  ],
-                  "children": [
-                    {
-                      "id": "16559dbc-bb69-466d-87f3-e9ad469ab754",
-                      "name": "EOFパケットのプロトコル書き出し",
-                      "description": "EOFパケットのマーカー、警告数、ステータスフラグを書き出す。コンストラクターではwarningCountとstatusFlagsを初期値として指定でき、書き出し時のステータスフラグは1バイトで出力される。",
-                      "files": [
-                        "lib/protocol/packets/EofPacket.js"
-                      ],
-                      "shas": [
-                        "096c3d8feb34b9de8c18527a504bcaf91f371af5"
-                      ],
-                      "children": []
-                    },
-                    {
-                      "id": "286da38b-bfd6-4f45-96a8-4464a75f09fd",
-                      "name": "フィールド定義パケットのプロトコル書き出し",
-                      "description": "カタログ、データベース、テーブル、カラム名、文字セット、型、フラグなどのフィールド定義を書き出す。コンストラクターには各項目を初期値として渡せる。フィールド長はfieldLengthを参照し、未設定の場合は0を書き出す。",
-                      "files": [
-                        "lib/protocol/packets/FieldPacket.js"
-                      ],
-                      "shas": [
-                        "096c3d8feb34b9de8c18527a504bcaf91f371af5"
-                      ],
-                      "children": []
-                    },
-                    {
-                      "id": "3492f789-0859-4c1f-ae29-61f0c21567d4",
-                      "name": "結果セットヘッダーパケットのプロトコル書き出し",
-                      "description": "fieldCountと、指定されている場合はextraを長さ付き数値として書き出す。コンストラクターには両項目を初期値として渡せる。",
-                      "files": [
-                        "lib/protocol/packets/ResultSetHeaderPacket.js"
-                      ],
-                      "shas": [
-                        "096c3d8feb34b9de8c18527a504bcaf91f371af5"
-                      ],
-                      "children": []
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "id": "b6e9c946-4f63-47c4-9815-e323bc7e79cc",
-              "name": "SQL応答の基本パケット判別と解析",
-              "description": "受信パケットの先頭バイトなどに基づいてOK、Error、結果セットヘッダーなどのパケットを判別し、対応するパーサーで解析する。OKパケットから影響行数、挿入ID、サーバーステータス、警告数、メッセージを取得し、Errorパケットからエラー番号、SQLSTATEマーカー、SQLSTATE、メッセージを取得する。結果セットヘッダーからフィールド数を取得し、パケット末尾に追加データがある場合はextraも解析する。結果セットの列定義・行データ・EOFパケットは、子機能で解析する。",
-              "files": [
-                "lib/protocol/Protocol.js",
-                "lib/protocol/packets/ErrorPacket.js",
-                "lib/protocol/packets/OkPacket.js",
-                "lib/protocol/packets/ResultSetHeaderPacket.js",
-                "lib/protocol/sequences/Query.js"
-              ],
-              "shas": [
-                "6fba3418f36c51483107b3a81d16857cf213dff0",
-                "ee2b032016d5c8824c257a7f9f5e8f04eb68977b",
-                "c507147eddbdbc37f86d1ed85c1d93c6db7e1a42",
-                "096c3d8feb34b9de8c18527a504bcaf91f371af5"
-              ],
-              "children": [
-                {
-                  "id": "c8963ee5-93de-4240-8f7c-42080e7df356",
-                  "name": "結果セットの列定義・行データ・終端パケット解析",
-                  "description": "結果セットの列定義をFieldPacketとして解析し、パケット末尾に追加データが残っている場合はdefault値を読み取る。EOFパケットからフィールド数、警告数、ステータスフラグを取得する。列定義に対応する行データは、各列名をキーとして長さ付き文字列の値を割り当てたオブジェクトとして解析する。Protocolは列定義の受信状態に応じてFieldPacketとRowDataPacketを判別し、行データの解析に列定義を渡す。",
-                  "files": [
-                    "lib/protocol/Protocol.js",
-                    "lib/protocol/packets/EofPacket.js",
-                    "lib/protocol/packets/FieldPacket.js",
-                    "lib/protocol/packets/RowDataPacket.js"
-                  ],
-                  "shas": [
-                    "ee2b032016d5c8824c257a7f9f5e8f04eb68977b",
-                    "c507147eddbdbc37f86d1ed85c1d93c6db7e1a42",
-                    "096c3d8feb34b9de8c18527a504bcaf91f371af5"
-                  ],
-                  "children": []
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "d92a59c3-bde8-40a5-8239-124d37157d00",
-      "name": "ベンチマーク機能",
-      "description": "MySQLプロトコルデータの解析処理やSELECT処理の性能を測定するベンチマーク機能。",
-      "files": [],
-      "shas": [
-        "c507147eddbdbc37f86d1ed85c1d93c6db7e1a42",
-        "ffce4248eeffa2b865ef8b15a22d2fd294f3b28e",
-        "7363abde91399de3ee523ae8e170411e54791df2",
-        "90e5a051e5e6c280a46ddde75d2f20d144df141a",
-        "a1153cd5aac9f5e86ce2ff339047866c2a096b93",
-        "2c8442b8aebd507ac265ea5cf05bf1e6c50a944a",
-        "6554111a95225f96f70ff485135dae6071695997"
-      ],
-      "children": [
-        {
-          "id": "430c6146-d295-498e-b12d-611d8a1da80f",
-          "name": "SELECT行数のスループット計測",
-          "description": "`node_mysql_test`データベースの`posts`テーブルを繰り返しSELECTし、結果配列のlengthを行数として集計する。計測区間で取得した行数と経過時間から毎秒処理行数を整数として算出し、各計測区間の結果を単位表記なしで標準出力へ出力する。計測案内は標準エラー出力へ送り、計測ごとに行数と開始時刻をリセットして次の計測を開始する。",
-          "files": [
-            "benchmark/select-100k-blog-rows.js",
-            "benchmark/select.js"
-          ],
-          "shas": [
-            "c507147eddbdbc37f86d1ed85c1d93c6db7e1a42",
-            "90e5a051e5e6c280a46ddde75d2f20d144df141a",
-            "a1153cd5aac9f5e86ce2ff339047866c2a096b93",
-            "2c8442b8aebd507ac265ea5cf05bf1e6c50a944a"
           ],
           "children": []
         },
         {
-          "id": "c52681c7-3048-4a1f-8232-67fa6b50bb67",
-          "name": "大規模な結果セットのプロトコル解析ベンチマーク",
-          "description": "100,000行の合成MySQL結果セットをプロトコルパケットとして生成し、バッファをまとめてProtocolに入力して解析処理を実行する。設定やバッファ生成に関する診断は標準エラー出力へ送り、各実行の毎秒処理行数を単位表記なしの数値として標準出力へ出力する。最良実行時間による結果の抑制は行わない。",
+          "id": "9f6a3b26-6b4a-4b75-9a3b-2e7d2e9c1a06",
+          "name": "合成行パケット生成とパーサー処理性能の計測",
+          "description": "このベンチマーク機能は削除され、指定行数・バッファサイズに合わせた合成行データの生成と、Parserへの繰り返し入力による行解析性能の計測は現在できない。Parser自体の行解析機能が削除されたことを示すものではない。",
+          "files": [
+            "benchmark/row-parsing/BufferCreator.js",
+            "benchmark/row-parsing/run.js"
+          ],
+          "shas": [
+            "61b94ee0ab689327e25c8febf94cbae09a9ec3ce",
+            "7363abde91399de3ee523ae8e170411e54791df2"
+          ],
+          "children": []
+        },
+        {
+          "id": "f8488bb7-2f12-43d1-8c36-21d6a7b3e901",
+          "name": "大量行のMySQLプロトコル受信処理を測定するベンチマーク",
+          "description": "10万行の結果セットに相当するMySQLプロトコルパケットを生成し、複数のパケットをまとめたバッファとしてProtocolに順次入力する。処理時間から行あたりの処理速度を算出し、各測定結果を単位表記なしの数値として標準出力へ出力する。設定値やバッファ生成状況などの診断情報は標準エラー出力へ出力する。",
           "files": [
             "benchmark/parse-100k-blog-rows.js",
             "benchmark/parser/100k-blog-rows.js"
@@ -375,24 +249,200 @@
           "children": []
         },
         {
-          "id": "6f25a429-4b12-42e3-9d4e-4f70bc6412f8",
-          "name": "ベンチマーク出力の継続収集と統計表示",
-          "description": "引数で指定したスクリプトを子プロセスとして実行し、標準出力から改行区切りの数値を収集する。収集値の最大・最小・中央位置の値を計算し、標準偏差は結果がない場合にundefinedを返し、結果がある場合は平方根を計算した時点で整数に丸める。これらの統計値を実行回数と結果数とともに1秒ごとに表示する。最大値と最小値のどちらも更新されない結果が連続すると、子プロセスを終了してスクリプトを再実行する。",
+          "id": "e96db5c7-56c9-4d2a-8c31-7f48c9e58001",
+          "name": "MySQLプロトコル定数の参照",
+          "description": "接続フラグ、コマンド、照合順序、およびサーバーエラー番号を名前付き定数として参照できる。",
           "files": [
-            "benchmark/analyze.js"
+            "lib/Constants.js"
           ],
           "shas": [
-            "2c8442b8aebd507ac265ea5cf05bf1e6c50a944a",
-            "6554111a95225f96f70ff485135dae6071695997"
+            "66a39cfccd03821ede537a33aacb81eb4cc5e8fa"
+          ],
+          "children": []
+        },
+        {
+          "id": "e96db5c7-56c9-4d2a-8c31-7f48c9e58002",
+          "name": "MySQLパスワード認証用トークンと旧式スクランブル値の生成",
+          "description": "SHA-1を用いて接続認証用トークンを生成するほか、旧式パスワードのハッシュ化とスクランブル値生成を提供する。新しい接続処理ではSHA-1トークンが認証応答に使用される。",
+          "files": [
+            "lib/protocol/Auth.js"
+          ],
+          "shas": [
+            "66a39cfccd03821ede537a33aacb81eb4cc5e8fa"
+          ],
+          "children": []
+        },
+        {
+          "id": "e96db5c7-56c9-4d2a-8c31-7f48c9e58003",
+          "name": "MySQLハンドシェイクとクライアント認証応答の送信",
+          "description": "Protocolが受信パケットを解析してハンドシェイクシーケンスへ渡す。初期ハンドシェイクパケットに対してユーザー名、認証トークン、データベース名などを含むクライアント認証パケットを生成して送信し、認証後にOKパケットを受け取ると接続コールバックをエラーなしで呼び出す。",
+          "files": [
+            "lib/Connection.js",
+            "lib/MysqlConnection.js",
+            "lib/protocol/Protocol.js",
+            "lib/protocol/packets/ClientAuthenticationPacket.js",
+            "lib/protocol/packets/HandshakeInitializationPacket.js",
+            "lib/protocol/packets/index.js",
+            "lib/protocol/sequences/Handshake.js",
+            "lib/protocol/sequences/index.js"
+          ],
+          "shas": [
+            "66a39cfccd03821ede537a33aacb81eb4cc5e8fa",
+            "6fba3418f36c51483107b3a81d16857cf213dff0",
+            "ee2b032016d5c8824c257a7f9f5e8f04eb68977b",
+            "096c3d8feb34b9de8c18527a504bcaf91f371af5",
+            "e44d0fd452a6f38f172c5819b66871057a4f8cd5"
+          ],
+          "children": []
+        },
+        {
+          "id": "e96db5c7-56c9-4d2a-8c31-7f48c9e58004",
+          "name": "MySQLパケットのシリアライズ",
+          "description": "パケットヘッダーとシーケンス番号を含むバッファを作成し、数値、フィラー、終端付き文字列、UTF-8文字列、長さ付きバッファ、長さ付きUTF-8文字列を書き込む。長さ付き数値では、値の形式に応じた識別値とデータを書き込んで書き込み位置を進める。",
+          "files": [
+            "lib/protocol/PacketWriter.js"
+          ],
+          "shas": [
+            "66a39cfccd03821ede537a33aacb81eb4cc5e8fa",
+            "6fba3418f36c51483107b3a81d16857cf213dff0",
+            "096c3d8feb34b9de8c18527a504bcaf91f371af5"
+          ],
+          "children": [
+            {
+              "id": "a2bf58df-8182-4e46-8d56-6e2be283a0a2",
+              "name": "結果セットヘッダーパケットのシリアライズ",
+              "description": "ResultSetHeaderPacketをoptionsで初期化し、fieldCountと、定義されている場合はextraを長さ付き数値として書き出す。",
+              "files": [
+                "lib/protocol/PacketWriter.js",
+                "lib/protocol/packets/ResultSetHeaderPacket.js"
+              ],
+              "shas": [
+                "096c3d8feb34b9de8c18527a504bcaf91f371af5"
+              ],
+              "children": []
+            },
+            {
+              "id": "a2bf58df-8182-4e46-8d56-6e2be283a0a3",
+              "name": "フィールド定義パケットのシリアライズ",
+              "description": "FieldPacketをoptionsで初期化し、カタログ名、データベース名、テーブル名、元のテーブル名、カラム名、元のカラム名、文字セット、長さ、型、フラグ、精度などのフィールド情報を書き出す。defaultが定義されている場合は、それも長さ付き文字列として書き出す。",
+              "files": [
+                "lib/protocol/PacketWriter.js",
+                "lib/protocol/packets/FieldPacket.js"
+              ],
+              "shas": [
+                "096c3d8feb34b9de8c18527a504bcaf91f371af5"
+              ],
+              "children": []
+            },
+            {
+              "id": "a2bf58df-8182-4e46-8d56-6e2be283a0a4",
+              "name": "EOFパケットのシリアライズ",
+              "description": "EofPacketをwarningCountとstatusFlagsを指定して初期化し、EOF識別値、警告数、ステータスフラグを書き出す。",
+              "files": [
+                "lib/protocol/packets/EofPacket.js"
+              ],
+              "shas": [
+                "096c3d8feb34b9de8c18527a504bcaf91f371af5"
+              ],
+              "children": []
+            },
+            {
+              "id": "a2bf58df-8182-4e46-8d56-6e2be283a0a5",
+              "name": "長さ付きUTF-8文字列のパケット書き込み",
+              "description": "文字列をUTF-8のバイト長と内容に分けて書き出す。nullは長さ付き数値のNULL表現として扱い、それ以外のfalsy値は空文字列に置き換えて文字列化する。",
+              "files": [
+                "lib/protocol/PacketWriter.js"
+              ],
+              "shas": [
+                "096c3d8feb34b9de8c18527a504bcaf91f371af5"
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "e96db5c7-56c9-4d2a-8c31-7f48c9e58005",
+          "name": "パケット型とシーケンス型の自動読み込み",
+          "description": "require-allを利用し、パケット型とシーケンス型をそれぞれのディレクトリから読み込む。",
+          "files": [
+            "lib/protocol/packets/index.js",
+            "lib/protocol/sequences/index.js",
+            "package.json"
+          ],
+          "shas": [
+            "66a39cfccd03821ede537a33aacb81eb4cc5e8fa"
+          ],
+          "children": []
+        },
+        {
+          "id": "3c2c7e0a-8e61-4e7c-b1a9-3f46d2b7c802",
+          "name": "OKパケットおよび結果セットヘッダーパケットの解析",
+          "description": "サーバー応答をパケット種別に応じて解析する。OKパケットから件数、挿入ID、サーバー状態、警告数、メッセージを読み取り、結果セットヘッダーからフィールド数を読み取る。パケット末尾に達していない場合は、結果セットヘッダーの追加情報も読み取る。",
+          "files": [
+            "lib/protocol/Parser.js",
+            "lib/protocol/Protocol.js",
+            "lib/protocol/packets/OkPacket.js",
+            "lib/protocol/packets/ResultSetHeaderPacket.js"
+          ],
+          "shas": [
+            "6fba3418f36c51483107b3a81d16857cf213dff0",
+            "ee2b032016d5c8824c257a7f9f5e8f04eb68977b",
+            "c507147eddbdbc37f86d1ed85c1d93c6db7e1a42",
+            "096c3d8feb34b9de8c18527a504bcaf91f371af5",
+            "d65565153160399c41f60090339424ad0ae20e89",
+            "b251b2ffe99a5baed50b917afca9b6b5f95e9a77"
+          ],
+          "children": []
+        },
+        {
+          "id": "b4bcd699-54d0-483c-9b61-55eb66bb90b7",
+          "name": "クエリ結果セットの列定義・行データのデコード",
+          "description": "結果セットの列定義をFieldPacketとして読み取り、パケット末尾に達していない場合は任意のdefault値も読み取る。EOFパケットから警告数や状態フラグを解析し、列定義に含まれる列名に対応づけて、RowDataPacketの行データを長さ付き文字列としてデコードする。",
+          "files": [
+            "lib/protocol/Protocol.js",
+            "lib/protocol/packets/EofPacket.js",
+            "lib/protocol/packets/FieldPacket.js",
+            "lib/protocol/packets/RowDataPacket.js"
+          ],
+          "shas": [
+            "ee2b032016d5c8824c257a7f9f5e8f04eb68977b",
+            "c507147eddbdbc37f86d1ed85c1d93c6db7e1a42",
+            "096c3d8feb34b9de8c18527a504bcaf91f371af5"
           ],
           "children": []
         }
       ]
     },
     {
-      "id": "7c9b3131-02cc-43fb-b20e-b3574e724d46",
-      "name": "Git追跡対象の除外設定",
-      "description": ".gitignoreにより、*.un~に一致するエディターのバックアップファイルとリポジトリ直下のnode_modulesをGitの追跡対象から除外する。",
+      "id": "c63d4256-6d6b-4e99-a56a-1c47478b18c0",
+      "name": "ベンチマークスクリプトの反復実行と最高Hzの表示",
+      "description": "このベンチマーク実行ツールは削除され、指定スクリプトをタイムアウト付きで繰り返し実行して最高Hzを表示する機能は現在利用できない。",
+      "files": [
+        "benchmark/best-of.js"
+      ],
+      "shas": [
+        "a1153cd5aac9f5e86ce2ff339047866c2a096b93",
+        "2c8442b8aebd507ac265ea5cf05bf1e6c50a944a"
+      ],
+      "children": []
+    },
+    {
+      "id": "b4c0bb72-6a4d-482c-9f41-a4f17847f2f1",
+      "name": "ベンチマーク結果の継続収集と統計表示",
+      "description": "指定されたスクリプトを子プロセスとして実行し、標準出力の各行を数値として収集する。収集結果から最大値、中央値、整数に丸めた標準偏差、直近値、最小値、実行回数、結果数を1秒ごとに表示する。標準偏差は測定値がない場合にundefinedを返す。また、最大値と最小値のどちらも更新されない結果が一定数続くと子プロセスを終了し、スクリプトを再実行する。",
+      "files": [
+        "benchmark/analyze.js"
+      ],
+      "shas": [
+        "2c8442b8aebd507ac265ea5cf05bf1e6c50a944a",
+        "6554111a95225f96f70ff485135dae6071695997"
+      ],
+      "children": []
+    },
+    {
+      "id": "f50d97c8-7edb-4da8-9d4e-c7165d188c4b",
+      "name": "Git管理対象の除外設定",
+      "description": "Gitの追跡対象から、`*.un~`に一致するファイルとリポジトリ直下の`node_modules`を除外する。",
       "files": [
         ".gitignore"
       ],

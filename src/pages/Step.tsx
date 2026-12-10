@@ -155,7 +155,14 @@ export default function Step({ groups }: Props) {
   const index = stepId && /^\d+$/.test(stepId) ? Number(stepId) : -1;
   const group = groups[index];
   const [isStart, setIsStart] = useState(true);
-  const [commitOrder, setCommitOrder] = useState<ReadonlyMap<string, number>>(() => new Map());
+  const [commitOrder, setCommitOrder] = useState<ReadonlyMap<string, number> | null>(null);
+
+  const sectionCommits = [...new Set(group?.children)]
+    .flatMap((sha) => {
+      const commitIndex = commitOrder?.get(sha);
+      return commitIndex === undefined ? [] : [{ sha, commitIndex }];
+    })
+    .sort((a, b) => a.commitIndex - b.commitIndex);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -170,7 +177,9 @@ export default function Step({ groups }: Props) {
           setCommitOrder(new Map(data.map((sha, index) => [sha, index])));
         }
       } catch {
-        // The commit links remain available in group order.
+        // The graph and its GitHub links remain available.
+      } finally {
+        if (!controller.signal.aborted) setCommitOrder((order) => order ?? new Map());
       }
     }
 
@@ -202,6 +211,36 @@ export default function Step({ groups }: Props) {
 
         {group ? (
           <>
+            <Box component="nav" aria-labelledby="section-commits-heading" sx={{ ...panel, p: 2 }}>
+              <Typography component="h2" id="section-commits-heading" variant="subtitle1" sx={{ fontWeight: 700 }}>
+                区間内のコミット
+              </Typography>
+              {sectionCommits.length > 0 ? (
+                <Box component="ol" sx={{ display: "flex", gap: 1, overflowX: "auto", listStyle: "none", m: 0, px: 0.5, py: 0.75 }}>
+                  {sectionCommits.map(({ sha, commitIndex }, position) => (
+                    <Box component="li" key={sha} sx={{ display: "flex", flexShrink: 0, alignItems: "center", gap: 1 }}>
+                      {position > 0 && <Box component="span" aria-hidden="true" sx={{ color: "#64748b" }}>→</Box>}
+                      <Button
+                        component={Link}
+                        to={`/commits/${commitIndex}`}
+                        variant="outlined"
+                        aria-label={`コミット #${commitIndex} ${sha.slice(0, 7)} の詳細`}
+                        sx={{ flexDirection: "column", px: 1.5, py: 0.5, borderColor: "#dce3ed", textTransform: "none", color: "#1d4ed8", "&:focus-visible": { outline: "2px solid #2563eb" } }}
+                      >
+                        #{commitIndex}
+                        <Box component="span" sx={{ color: "#455a75", fontFamily: "monospace", fontSize: "0.75rem" }}>
+                          {sha.slice(0, 7)}
+                        </Box>
+                      </Button>
+                    </Box>
+                  ))}
+                </Box>
+              ) : (
+                <Typography variant="body2" sx={{ color: "#455a75" }}>
+                  {commitOrder === null ? "コミットを読み込み中…" : "開けるコミット詳細はありません。"}
+                </Typography>
+              )}
+            </Box>
             <Box component="section" aria-labelledby="section-heading" sx={{
               borderRadius: 3,
               p: { xs: 2.5, sm: 3.5 },
@@ -247,7 +286,7 @@ export default function Step({ groups }: Props) {
             <Snapshot
               key={`${index}-${isStart}`}
               group={group}
-              commitOrder={commitOrder}
+              commitOrder={commitOrder ?? new Map()}
               commitIndex={isStart ? group.startIndex : group.endIndex}
               isStart={isStart}
             />

@@ -1,5 +1,5 @@
 {
-  "id": "e9daf728-c233-445f-85b4-5930f54e8609",
+  "id": "d750262f-7243-4dda-8d6a-c94a8666dcd5",
   "name": "mysqlの機能状態木",
   "description": "mysqlの機能状態木",
   "files": [],
@@ -116,9 +116,9 @@
   ],
   "children": [
     {
-      "id": "1d4a938e-0ba1-4e96-9c3c-8f79f0ca1c42",
-      "name": "MySQL接続とプロトコル処理",
-      "description": "MySQL接続、SQLクエリ、プロトコルパケットの処理および関連機能。",
+      "id": "9f6a3b26-6b4a-4b75-9a3b-2e7d2e9c1a01",
+      "name": "MySQL接続管理",
+      "description": "MySQLサーバーへの接続に関する機能を管理する。",
       "files": [],
       "shas": [
         "61b94ee0ab689327e25c8febf94cbae09a9ec3ce",
@@ -127,40 +127,28 @@
         "ee2b032016d5c8824c257a7f9f5e8f04eb68977b",
         "c507147eddbdbc37f86d1ed85c1d93c6db7e1a42",
         "096c3d8feb34b9de8c18527a504bcaf91f371af5",
-        "d65565153160399c41f60090339424ad0ae20e89",
+        "90e5a051e5e6c280a46ddde75d2f20d144df141a",
         "e44d0fd452a6f38f172c5819b66871057a4f8cd5",
-        "b251b2ffe99a5baed50b917afca9b6b5f95e9a77",
+        "a1153cd5aac9f5e86ce2ff339047866c2a096b93",
+        "2c8442b8aebd507ac265ea5cf05bf1e6c50a944a",
         "c462fb4a0d6c709e7f43dcaec8bada97cd8e07f5",
         "94e7712aae3788b3efeb3c1c36bc034119320925",
         "bc6632bf8f65922d2bc7fa7e13b6ae7e77b1fc1e",
-        "4a74bd22a986ef97b35f643c42f7fdcee27d13ca",
         "d86a80dc7ce40668c7a66a091b24f81ade310eb9",
         "2769ef158424668e1056264b1f04efe9bd967e22",
-        "d3dde4d2a347455f4ab46e9e77f2ad6e6b3c2896",
         "f6604673827ece3ab12efbcd3ac7424815e73ccf",
         "ffff7bb355f69b96d16881cc0603eff2a73d7ea8",
         "830d0bf07f00956eb5517c745108ebb985217d1d",
-        "45be6f8ac5dc5de7187d5098ef219107018777ce",
-        "1c2f5dd86fe938ffea60f67f8290e002bbdbda59",
         "0308ce188790759ed2acb0b486bc32bee71df3a5",
         "bd419c45c022289dfe906ace6be6b4fb038d8ca9",
-        "c18f68ce833ffa45a1df1e2a7f8b7f9f24195d77",
         "6faa9a0fcb135e2029e5b6701e77189480918f75",
         "47379b4cda1103fc36cd4b66c6de17c6a3dd4427",
         "2c99ed843fb99479055c262b58500f926a17d801",
         "6dd64aca9daeb43d56e26429456cd557138a40de",
         "4134beef144683074b6fad41cb26b55f779e950e",
-        "5113f51235f3eb297332cd8e470a291e1b243207",
         "123843ec5487ad76d97f3aa516cb6dd26fac24d1",
         "9406edf81b79e6ff114a41f7369c50209eb34386",
-        "107344209981df8f7d0b596fe56e997972d44d6a",
-        "1a4365f8268339812eb46df68f487387a11ba0fe",
-        "401303f819c3219d5d651b9d438b295da395162a",
-        "945ca281b5289f6afe1c654a4158a0ec1978839d",
-        "107bab201611c5c16ed67abe89c2a8920af73bad",
         "58e16dbe0dfe4ce4cc7e5e10a880e1511794a978",
-        "04df4ce836f0e4ff115d87c5ad2502f0bdc805ae",
-        "438b2ef8ccb820c79635c9caef1bc127a4fb9a96",
         "324961c7926115e7110de943385f308f818f9e40",
         "b0b0b477c26d1f39c4745db38aee494e5ba82836",
         "d67ac17af361e4d04ce6da8b9f9468694f1539dc",
@@ -172,8 +160,6 @@
         "e450198350dbb8220c85437c48c85be34ed91fc2",
         "0648b90723df3e53f5fbec9ca1f4835d397904c9",
         "8f4cbccc903483aaf149a8e7fd41a3552e92700e",
-        "756f03fdd6d5c41453703a49816703c8d7078700",
-        "2d303c0c34f32dc679e23ae53cc53e453e07fb24",
         "abe9bcde8c830c856ff7b53259001c7bfdd55c43",
         "b6fd43935488ceaea5129903e1f022d274c9c59a",
         "df83b3991fd46234aacc559364f3dd6ad535b8a4",
@@ -204,7 +190,6 @@
         "dac5a8fd6d4b27f91db41f7ed015e5027f98ba08",
         "e7be9c36bb32d0774099d52df5ec652ad26dfba9",
         "6c8d28c57063d4bcb9e47fb6a658f51c8c8ca41f",
-        "be21435e28dd5bfc310a6dca1f5af998efcddc5c",
         "8ab54c6220aba12a2079acd82dc9be25de4eca4a",
         "8bb2a7d623d667696f9f5eee20347867ae0e4596",
         "0afe6cffcd08a8e2cf469583ec458507a4ff31ea",
@@ -223,31 +208,203 @@
       ],
       "children": [
         {
-          "id": "2fc8de6b-5f8a-4a89-8ed4-69a8c071a269",
-          "name": "MySQL接続オブジェクトの生成とTCP接続",
-          "description": "接続オブジェクトの生成、TCP接続、設定適用、ハンドシェイク、クエリ送信、値のエスケープ、接続の終了および強制破棄を提供する。",
+          "id": "9f6a3b26-6b4a-4b75-9a3b-2e7d2e9c1a02",
+          "name": "MySQL接続設定の既定値適用",
+          "description": "接続設定のhost、user、password、port、databaseを保持する。未指定または空値の場合はhostにlocalhost、portに3306を設定し、userとpasswordの既定値はundefinedとなる。typeCastは未指定の場合にtrueとなり、指定された値はそのまま保持される。また、最大パケットサイズ、UTF-8の照合順序番号、クライアント機能フラグを固定値で設定する。",
           "files": [
-            "index.js",
             "lib/Config.js",
             "lib/Connection.js",
             "lib/MysqlConfig.js",
-            "lib/MysqlConnection.js",
-            "lib/protocol/Protocol.js"
+            "lib/MysqlConnection.js"
           ],
           "shas": [
             "61b94ee0ab689327e25c8febf94cbae09a9ec3ce",
             "66a39cfccd03821ede537a33aacb81eb4cc5e8fa",
             "6fba3418f36c51483107b3a81d16857cf213dff0",
             "ee2b032016d5c8824c257a7f9f5e8f04eb68977b",
+            "e44d0fd452a6f38f172c5819b66871057a4f8cd5",
+            "c462fb4a0d6c709e7f43dcaec8bada97cd8e07f5",
+            "94e7712aae3788b3efeb3c1c36bc034119320925",
+            "bc6632bf8f65922d2bc7fa7e13b6ae7e77b1fc1e",
+            "f6604673827ece3ab12efbcd3ac7424815e73ccf",
+            "0308ce188790759ed2acb0b486bc32bee71df3a5",
+            "bd419c45c022289dfe906ace6be6b4fb038d8ca9",
+            "47379b4cda1103fc36cd4b66c6de17c6a3dd4427",
+            "58e16dbe0dfe4ce4cc7e5e10a880e1511794a978",
+            "324961c7926115e7110de943385f308f818f9e40",
+            "22a9fceb2931837c0b9668f8c8cb74aa4de0c9b7",
+            "5c78e17a0f034f5a7a1b6afadbb88e86b9101a9b",
+            "be71e38e119ad1e6c18b9bb16f70a9ede782912d",
+            "878b434bfd795b35791fde82b6320d8473648548",
+            "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
+            "7f0eac194eb26d0ac6bba6e6e214eba52e0cc486",
+            "c2a6200709a663a1126b3b86cf559919bc9a9a24",
+            "ba2e34fbb4937845fb83fc4874672fb1ec6fc169"
+          ],
+          "children": []
+        },
+        {
+          "id": "9f6a3b26-6b4a-4b75-9a3b-2e7d2e9c1a03",
+          "name": "TCP接続の確立と受信データのプロトコル処理への転送",
+          "description": "接続設定に基づいてMySQLサーバーへのTCP接続を作成し、既存のソケットが指定されている場合はそれを内部用の_socketプロパティに保持して利用する。Protocolは内部用の_protocolプロパティに保持し、socket.pipe(protocol)によってソケットから受信したデータをプロトコル層へ転送し、protocol.pipe(socket)によってプロトコル層からのデータをソケットへ送信する。connect、query、endはこれらの内部参照を使用し、接続時はソケットのerrorイベントとProtocolのunhandledErrorイベントのリスナーを登録してからハンドシェイクを開始する。ソケットのネットワークエラーはProtocolへ渡される。",
+          "files": [
+            "index.js",
+            "lib/Connection.js",
+            "lib/MysqlConnection.js"
+          ],
+          "shas": [
+            "61b94ee0ab689327e25c8febf94cbae09a9ec3ce",
+            "66a39cfccd03821ede537a33aacb81eb4cc5e8fa",
+            "6fba3418f36c51483107b3a81d16857cf213dff0",
+            "ee2b032016d5c8824c257a7f9f5e8f04eb68977b",
+            "e44d0fd452a6f38f172c5819b66871057a4f8cd5",
+            "c462fb4a0d6c709e7f43dcaec8bada97cd8e07f5",
+            "94e7712aae3788b3efeb3c1c36bc034119320925",
+            "bc6632bf8f65922d2bc7fa7e13b6ae7e77b1fc1e",
+            "f6604673827ece3ab12efbcd3ac7424815e73ccf",
+            "0308ce188790759ed2acb0b486bc32bee71df3a5",
+            "bd419c45c022289dfe906ace6be6b4fb038d8ca9",
+            "47379b4cda1103fc36cd4b66c6de17c6a3dd4427",
+            "58e16dbe0dfe4ce4cc7e5e10a880e1511794a978",
+            "324961c7926115e7110de943385f308f818f9e40",
+            "abe9bcde8c830c856ff7b53259001c7bfdd55c43",
+            "b6fd43935488ceaea5129903e1f022d274c9c59a",
+            "22a9fceb2931837c0b9668f8c8cb74aa4de0c9b7",
+            "5c78e17a0f034f5a7a1b6afadbb88e86b9101a9b",
+            "e365f3b68b2c066d624fe32be576ca75ee418e78",
+            "aed7edef71d41b12f2445798bb0a93c811afd448",
+            "be71e38e119ad1e6c18b9bb16f70a9ede782912d",
+            "de4b74ac2a34da2ca54d3169f7971c38c9d7a216",
+            "12b83b268e177ee5dfd4fd2eba4de8de9016d8cb",
+            "39c9aef3b6907bf5709cca9a09a66e15ebcce507",
+            "71ce8e41a3cc7a1cd6a550348ab4d5a85afe1e8c",
+            "0d04bde6b546bbe5a5c4d3f339d0cdebed96c968",
+            "878b434bfd795b35791fde82b6320d8473648548",
+            "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
+            "8bb2a7d623d667696f9f5eee20347867ae0e4596",
+            "0afe6cffcd08a8e2cf469583ec458507a4ff31ea",
+            "7f0eac194eb26d0ac6bba6e6e214eba52e0cc486",
+            "cc94df8fbcc4dabccf327ab2c161ceb510bdee1f",
+            "1acf0c8db1d868b4751f8594b423f37c2db07d20",
+            "8c1b09c4ecb4ec1083c100eb94c8b1263ea995ad",
+            "dfa96a2da6dc983ff880597bf0c33c44d39e7b78",
+            "c2a6200709a663a1126b3b86cf559919bc9a9a24",
+            "ba1ebbdf91f8bcb1bb6d9b500675519a16f9abaf",
+            "a9d2f1c251dbcdf8572c0fdba040a99a98be8170",
+            "ba2e34fbb4937845fb83fc4874672fb1ec6fc169",
+            "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63",
+            "87f465285df15813935cb6498c24aade62c879f4"
+          ],
+          "children": [
+            {
+              "id": "bf6a4af3-682e-4d5d-9829-35a8f05d7a31",
+              "name": "ネットワーク障害時のエラー通知と待機シーケンスへの配信",
+              "description": "接続ソケットで発生したネットワークエラーにfatal=trueを設定し、Protocolの共通エラー振り分けに渡す。シーケンスにエラーハンドラーがある場合は、キュー内のシーケンスがエラー付きで終了し、クエリ単位などのハンドラーへ通知される。エラーを処理するシーケンスがない場合は、ProtocolのunhandledErrorイベントを介して接続側へ通知される。",
+              "files": [
+                "lib/Connection.js",
+                "lib/protocol/Protocol.js",
+                "lib/protocol/sequences/Sequence.js"
+              ],
+              "shas": [
+                "58e16dbe0dfe4ce4cc7e5e10a880e1511794a978",
+                "324961c7926115e7110de943385f308f818f9e40",
+                "abe9bcde8c830c856ff7b53259001c7bfdd55c43",
+                "b6fd43935488ceaea5129903e1f022d274c9c59a",
+                "22a9fceb2931837c0b9668f8c8cb74aa4de0c9b7",
+                "5c78e17a0f034f5a7a1b6afadbb88e86b9101a9b",
+                "e365f3b68b2c066d624fe32be576ca75ee418e78",
+                "aed7edef71d41b12f2445798bb0a93c811afd448",
+                "be71e38e119ad1e6c18b9bb16f70a9ede782912d",
+                "de4b74ac2a34da2ca54d3169f7971c38c9d7a216",
+                "12b83b268e177ee5dfd4fd2eba4de8de9016d8cb",
+                "39c9aef3b6907bf5709cca9a09a66e15ebcce507",
+                "71ce8e41a3cc7a1cd6a550348ab4d5a85afe1e8c",
+                "0d04bde6b546bbe5a5c4d3f339d0cdebed96c968",
+                "878b434bfd795b35791fde82b6320d8473648548",
+                "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
+                "8bb2a7d623d667696f9f5eee20347867ae0e4596",
+                "0afe6cffcd08a8e2cf469583ec458507a4ff31ea",
+                "7f0eac194eb26d0ac6bba6e6e214eba52e0cc486",
+                "cc94df8fbcc4dabccf327ab2c161ceb510bdee1f",
+                "1acf0c8db1d868b4751f8594b423f37c2db07d20",
+                "8c1b09c4ecb4ec1083c100eb94c8b1263ea995ad",
+                "dfa96a2da6dc983ff880597bf0c33c44d39e7b78",
+                "c2a6200709a663a1126b3b86cf559919bc9a9a24",
+                "ba1ebbdf91f8bcb1bb6d9b500675519a16f9abaf",
+                "a9d2f1c251dbcdf8572c0fdba040a99a98be8170",
+                "ba2e34fbb4937845fb83fc4874672fb1ec6fc169",
+                "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63",
+                "87f465285df15813935cb6498c24aade62c879f4"
+              ],
+              "children": []
+            },
+            {
+              "id": "a5c3d028-5340-4e6c-8a3a-a8ee7898a110",
+              "name": "接続オブジェクトからのプロトコル・ネットワークエラー通知",
+              "description": "接続オブジェクトをEventEmitterとして利用でき、ProtocolのunhandledErrorイベントから通知されたエラーを接続オブジェクトのerrorイベントとして受け取れる。クエリ単位のエラーハンドラーなどで処理されないエラーは接続側へ伝播する。",
+              "files": [
+                "lib/Connection.js",
+                "lib/protocol/Protocol.js"
+              ],
+              "shas": [
+                "22a9fceb2931837c0b9668f8c8cb74aa4de0c9b7",
+                "5c78e17a0f034f5a7a1b6afadbb88e86b9101a9b",
+                "e365f3b68b2c066d624fe32be576ca75ee418e78",
+                "aed7edef71d41b12f2445798bb0a93c811afd448",
+                "be71e38e119ad1e6c18b9bb16f70a9ede782912d",
+                "de4b74ac2a34da2ca54d3169f7971c38c9d7a216",
+                "39c9aef3b6907bf5709cca9a09a66e15ebcce507",
+                "71ce8e41a3cc7a1cd6a550348ab4d5a85afe1e8c",
+                "0d04bde6b546bbe5a5c4d3f339d0cdebed96c968",
+                "878b434bfd795b35791fde82b6320d8473648548",
+                "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
+                "8bb2a7d623d667696f9f5eee20347867ae0e4596",
+                "0afe6cffcd08a8e2cf469583ec458507a4ff31ea",
+                "7f0eac194eb26d0ac6bba6e6e214eba52e0cc486",
+                "cc94df8fbcc4dabccf327ab2c161ceb510bdee1f",
+                "1acf0c8db1d868b4751f8594b423f37c2db07d20",
+                "8c1b09c4ecb4ec1083c100eb94c8b1263ea995ad",
+                "dfa96a2da6dc983ff880597bf0c33c44d39e7b78",
+                "c2a6200709a663a1126b3b86cf559919bc9a9a24",
+                "ba1ebbdf91f8bcb1bb6d9b500675519a16f9abaf",
+                "a9d2f1c251dbcdf8572c0fdba040a99a98be8170",
+                "ba2e34fbb4937845fb83fc4874672fb1ec6fc169",
+                "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63",
+                "87f465285df15813935cb6498c24aade62c879f4"
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "3c2c7e0a-8e61-4e7c-b1a9-3f46d2b7c801",
+          "name": "SQL文をサーバーへ送信するクエリ機能",
+          "description": "MysqlConnection.query(sql, cb)からSQL文を受け取り、Connectionは内部用の_protocolプロパティを通じてCOM_QUERYコマンドとしてMySQLサーバーへ送信する。接続設定のtypeCastをQueryシーケンスへ渡し、クエリ単位で指定されたtypeCastも利用できる。受信した行はQueryシーケンスで処理し、結果セットでは2つ目のEOFパケット受信時に、コールバックがあれば行配列を渡す。クエリ応答のパケット種別判定では、先頭バイトに加えてパケットヘッダーの長さを使い、0xfeで始まり長さが9バイト未満のパケットをEOFとして扱う。長さが9バイト以上の0xfeパケットや、0xfb〜0xfdで始まるパケットは結果パケットとして判定する。結果セットを返さないクエリでは、OKパケット受信時にコールバックを引数なしで呼び出す。ErrorPacketを受信した場合は、エラーコード名を先頭に付加したエラーメッセージとMySQLエラーコード名を持つErrorをシーケンスのerrorイベントまたはコールバックに通知する。クエリのエラーハンドラーで処理されないエラーはProtocolのunhandledErrorイベントを介して接続側へ伝播する。",
+          "files": [
+            "lib/Connection.js",
+            "lib/MysqlConnection.js",
+            "lib/protocol/PacketWriter.js",
+            "lib/protocol/Protocol.js",
+            "lib/protocol/packets/ComQueryPacket.js",
+            "lib/protocol/packets/EofPacket.js",
+            "lib/protocol/packets/FieldPacket.js",
+            "lib/protocol/packets/RowDataPacket.js",
+            "lib/protocol/sequences/Query.js"
+          ],
+          "shas": [
+            "6fba3418f36c51483107b3a81d16857cf213dff0",
+            "ee2b032016d5c8824c257a7f9f5e8f04eb68977b",
             "c507147eddbdbc37f86d1ed85c1d93c6db7e1a42",
             "096c3d8feb34b9de8c18527a504bcaf91f371af5",
+            "90e5a051e5e6c280a46ddde75d2f20d144df141a",
             "e44d0fd452a6f38f172c5819b66871057a4f8cd5",
+            "a1153cd5aac9f5e86ce2ff339047866c2a096b93",
+            "2c8442b8aebd507ac265ea5cf05bf1e6c50a944a",
             "c462fb4a0d6c709e7f43dcaec8bada97cd8e07f5",
             "94e7712aae3788b3efeb3c1c36bc034119320925",
             "bc6632bf8f65922d2bc7fa7e13b6ae7e77b1fc1e",
             "d86a80dc7ce40668c7a66a091b24f81ade310eb9",
             "2769ef158424668e1056264b1f04efe9bd967e22",
-            "d3dde4d2a347455f4ab46e9e77f2ad6e6b3c2896",
             "f6604673827ece3ab12efbcd3ac7424815e73ccf",
             "ffff7bb355f69b96d16881cc0603eff2a73d7ea8",
             "830d0bf07f00956eb5517c745108ebb985217d1d",
@@ -260,14 +417,7 @@
             "4134beef144683074b6fad41cb26b55f779e950e",
             "123843ec5487ad76d97f3aa516cb6dd26fac24d1",
             "9406edf81b79e6ff114a41f7369c50209eb34386",
-            "107344209981df8f7d0b596fe56e997972d44d6a",
-            "1a4365f8268339812eb46df68f487387a11ba0fe",
-            "401303f819c3219d5d651b9d438b295da395162a",
-            "945ca281b5289f6afe1c654a4158a0ec1978839d",
-            "107bab201611c5c16ed67abe89c2a8920af73bad",
             "58e16dbe0dfe4ce4cc7e5e10a880e1511794a978",
-            "04df4ce836f0e4ff115d87c5ad2502f0bdc805ae",
-            "438b2ef8ccb820c79635c9caef1bc127a4fb9a96",
             "324961c7926115e7110de943385f308f818f9e40",
             "b0b0b477c26d1f39c4745db38aee494e5ba82836",
             "d67ac17af361e4d04ce6da8b9f9468694f1539dc",
@@ -279,8 +429,6 @@
             "e450198350dbb8220c85437c48c85be34ed91fc2",
             "0648b90723df3e53f5fbec9ca1f4835d397904c9",
             "8f4cbccc903483aaf149a8e7fd41a3552e92700e",
-            "756f03fdd6d5c41453703a49816703c8d7078700",
-            "2d303c0c34f32dc679e23ae53cc53e453e07fb24",
             "abe9bcde8c830c856ff7b53259001c7bfdd55c43",
             "b6fd43935488ceaea5129903e1f022d274c9c59a",
             "df83b3991fd46234aacc559364f3dd6ad535b8a4",
@@ -300,21 +448,24 @@
             "0d04bde6b546bbe5a5c4d3f339d0cdebed96c968",
             "878b434bfd795b35791fde82b6320d8473648548",
             "41a2fd0bc95daf66edd0d2e2d4b03efbc7bbcdf3",
+            "1ff2382477b54226500e992e2625ada5d1054d3f",
             "9a2638eedb47bde11de42d0df567d3ff849203d7",
             "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
             "5afe0b7b63857c4e39a9eaf15a79996cbdd9ceb7",
+            "4ac13bde586aec657d2894b9ef7fbae1b6c7e46d",
+            "7bdb72c85b0bda821701f759533c1505ce68e849",
             "5e50c0f726ac58341eb63c00ceabb45d28158938",
             "10840109ff3a5d5b9e06e3fc69f7fb7cc6754e6e",
             "dac5a8fd6d4b27f91db41f7ed015e5027f98ba08",
             "e7be9c36bb32d0774099d52df5ec652ad26dfba9",
             "6c8d28c57063d4bcb9e47fb6a658f51c8c8ca41f",
-            "be21435e28dd5bfc310a6dca1f5af998efcddc5c",
             "8ab54c6220aba12a2079acd82dc9be25de4eca4a",
             "8bb2a7d623d667696f9f5eee20347867ae0e4596",
             "0afe6cffcd08a8e2cf469583ec458507a4ff31ea",
             "7f0eac194eb26d0ac6bba6e6e214eba52e0cc486",
             "cc94df8fbcc4dabccf327ab2c161ceb510bdee1f",
             "1acf0c8db1d868b4751f8594b423f37c2db07d20",
+            "d956384b8ea22c86c71bb9063fd74f04e8d97360",
             "8c1b09c4ecb4ec1083c100eb94c8b1263ea995ad",
             "dfa96a2da6dc983ff880597bf0c33c44d39e7b78",
             "c2a6200709a663a1126b3b86cf559919bc9a9a24",
@@ -326,67 +477,27 @@
           ],
           "children": [
             {
-              "id": "7f01a8b0-f8b4-43a0-8405-e604fd3c4d2b",
-              "name": "MySQL接続設定の既定値適用",
-              "description": "接続設定にhost、port、認証情報、database、debug、typeCast、パケットサイズ、文字セット、接続フラグなどを適用する。",
+              "id": "4aef72bc-8f14-4b52-b6cc-a68c0b5a12f1",
+              "name": "クエリ成功応答のコールバック通知",
+              "description": "クエリ処理中にOkPacketを受信すると、共通のend()処理でシーケンスを終了する。エラーイベント、コールバック、endイベントの通知はSequence.end()の呼び出し後にprocess.nextTickで実行され、この順序で行われる。コールバックがあればエラーなしで呼び出し、OkPacketはコールバックの結果引数として渡さない。",
               "files": [
-                "lib/Config.js",
-                "lib/Constants.js",
-                "lib/MysqlConfig.js"
-              ],
-              "shas": [
-                "61b94ee0ab689327e25c8febf94cbae09a9ec3ce",
-                "66a39cfccd03821ede537a33aacb81eb4cc5e8fa",
-                "e44d0fd452a6f38f172c5819b66871057a4f8cd5",
-                "878b434bfd795b35791fde82b6320d8473648548",
-                "8bb2a7d623d667696f9f5eee20347867ae0e4596",
-                "7f0eac194eb26d0ac6bba6e6e214eba52e0cc486"
-              ],
-              "children": []
-            },
-            {
-              "id": "d80e1b0a-7c02-49f6-9c79-271938b13a69",
-              "name": "MySQL接続ハンドシェイク",
-              "description": "サーバーの初期ハンドシェイクを解析し、接続設定と認証トークンを含む認証パケットを送信する。OK応答で接続を完了し、認証エラーはfatalフラグ付きでシーケンスを終了する。Protocol.handshake(cb)は登録したハンドシェイクシーケンスを返す。接続時はネットワークエラーと未処理プロトコルエラーのハンドラーを登録してからハンドシェイクを開始し、開始直後のエラーも処理できるようにする。",
-              "files": [
-                "lib/Connection.js",
-                "lib/MysqlConnection.js",
                 "lib/protocol/Protocol.js",
-                "lib/protocol/constants/errors.js",
-                "lib/protocol/packets/ClientAuthenticationPacket.js",
-                "lib/protocol/packets/HandshakeInitializationPacket.js",
-                "lib/protocol/packets/OkPacket.js",
-                "lib/protocol/packets/index.js",
-                "lib/protocol/sequences/Handshake.js",
-                "lib/protocol/sequences/Sequence.js",
-                "lib/protocol/sequences/index.js",
-                "package.json",
-                "test/integration/test-bad-credentials.js"
+                "lib/protocol/sequences/Query.js",
+                "lib/protocol/sequences/Sequence.js"
               ],
               "shas": [
-                "66a39cfccd03821ede537a33aacb81eb4cc5e8fa",
-                "6fba3418f36c51483107b3a81d16857cf213dff0",
-                "ee2b032016d5c8824c257a7f9f5e8f04eb68977b",
+                "c507147eddbdbc37f86d1ed85c1d93c6db7e1a42",
                 "096c3d8feb34b9de8c18527a504bcaf91f371af5",
-                "e44d0fd452a6f38f172c5819b66871057a4f8cd5",
-                "c462fb4a0d6c709e7f43dcaec8bada97cd8e07f5",
-                "94e7712aae3788b3efeb3c1c36bc034119320925",
-                "bc6632bf8f65922d2bc7fa7e13b6ae7e77b1fc1e",
-                "d86a80dc7ce40668c7a66a091b24f81ade310eb9",
-                "2769ef158424668e1056264b1f04efe9bd967e22",
-                "d3dde4d2a347455f4ab46e9e77f2ad6e6b3c2896",
                 "f6604673827ece3ab12efbcd3ac7424815e73ccf",
+                "ffff7bb355f69b96d16881cc0603eff2a73d7ea8",
                 "830d0bf07f00956eb5517c745108ebb985217d1d",
-                "0308ce188790759ed2acb0b486bc32bee71df3a5",
-                "bd419c45c022289dfe906ace6be6b4fb038d8ca9",
                 "6faa9a0fcb135e2029e5b6701e77189480918f75",
                 "47379b4cda1103fc36cd4b66c6de17c6a3dd4427",
                 "2c99ed843fb99479055c262b58500f926a17d801",
                 "6dd64aca9daeb43d56e26429456cd557138a40de",
+                "4134beef144683074b6fad41cb26b55f779e950e",
                 "123843ec5487ad76d97f3aa516cb6dd26fac24d1",
                 "9406edf81b79e6ff114a41f7369c50209eb34386",
-                "401303f819c3219d5d651b9d438b295da395162a",
-                "945ca281b5289f6afe1c654a4158a0ec1978839d",
                 "58e16dbe0dfe4ce4cc7e5e10a880e1511794a978",
                 "324961c7926115e7110de943385f308f818f9e40",
                 "abe9bcde8c830c856ff7b53259001c7bfdd55c43",
@@ -395,7 +506,6 @@
                 "5c78e17a0f034f5a7a1b6afadbb88e86b9101a9b",
                 "e365f3b68b2c066d624fe32be576ca75ee418e78",
                 "aed7edef71d41b12f2445798bb0a93c811afd448",
-                "43793f1a3fcef60a3f906da85c7622c8ca415926",
                 "be71e38e119ad1e6c18b9bb16f70a9ede782912d",
                 "de4b74ac2a34da2ca54d3169f7971c38c9d7a216",
                 "12b83b268e177ee5dfd4fd2eba4de8de9016d8cb",
@@ -404,7 +514,6 @@
                 "0d04bde6b546bbe5a5c4d3f339d0cdebed96c968",
                 "878b434bfd795b35791fde82b6320d8473648548",
                 "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
-                "be21435e28dd5bfc310a6dca1f5af998efcddc5c",
                 "8bb2a7d623d667696f9f5eee20347867ae0e4596",
                 "0afe6cffcd08a8e2cf469583ec458507a4ff31ea",
                 "7f0eac194eb26d0ac6bba6e6e214eba52e0cc486",
@@ -415,65 +524,32 @@
                 "c2a6200709a663a1126b3b86cf559919bc9a9a24",
                 "ba1ebbdf91f8bcb1bb6d9b500675519a16f9abaf",
                 "a9d2f1c251dbcdf8572c0fdba040a99a98be8170",
-                "ba2e34fbb4937845fb83fc4874672fb1ec6fc169",
                 "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63",
                 "87f465285df15813935cb6498c24aade62c879f4"
               ],
-              "children": [
-                {
-                  "id": "7a47fa4a-1300-4b69-9459-e2631a25fa05",
-                  "name": "MySQL認証用チャレンジレスポンスの計算",
-                  "description": "SHA-1を使った認証トークンと旧形式パスワードのハッシュ、scrambleを計算する。",
-                  "files": [
-                    "lib/protocol/Auth.js",
-                    "lib/protocol/sequences/Handshake.js"
-                  ],
-                  "shas": [
-                    "66a39cfccd03821ede537a33aacb81eb4cc5e8fa",
-                    "6fba3418f36c51483107b3a81d16857cf213dff0",
-                    "ee2b032016d5c8824c257a7f9f5e8f04eb68977b",
-                    "830d0bf07f00956eb5517c745108ebb985217d1d",
-                    "47379b4cda1103fc36cd4b66c6de17c6a3dd4427",
-                    "abe9bcde8c830c856ff7b53259001c7bfdd55c43",
-                    "8bb2a7d623d667696f9f5eee20347867ae0e4596"
-                  ],
-                  "children": []
-                }
-              ]
+              "children": []
             },
             {
-              "id": "a0f07a47-1574-4a08-84c1-777c1bf66b03",
-              "name": "SQL文の送信とクエリ結果セットの取得",
-              "description": "SQLをCOM_QUERYとして送信し、クエリシーケンスを使って応答と結果セットを解析する。コールバックまたはイベントで結果やエラーを通知し、Protocolのキューで操作順序を保つ。",
+              "id": "4aef72bc-8f14-4b52-b6cc-a68c0b5a12f2",
+              "name": "サーバーのエラーパケット解析とクエリエラー通知",
+              "description": "サーバーから受信したErrorPacketを解析し、エラーコード名とサーバーのメッセージを「エラーコード: サーバーメッセージ」の形式で持つErrorを作成する。エラー番号に対応するMySQLエラーコード名をerr.codeに設定し、番号が対応表にない場合はUNKNOWN_CODE_PLEASE_REPORTを設定する。生成したエラーは共通のend(err)処理でシーケンスを終了する。エラーイベント、コールバック、endイベントはSequence.end()の呼び出し後にprocess.nextTickで、この順序で通知される。コールバックを指定しなくてもクエリのerrorイベントリスナーでエラーを処理できる。クエリ単位で処理されないエラーはProtocolのunhandledErrorイベントを介して接続側へ伝播する。",
               "files": [
-                "lib/Connection.js",
-                "lib/MysqlConnection.js",
-                "lib/protocol/PacketWriter.js",
                 "lib/protocol/Protocol.js",
-                "lib/protocol/packets/ComQueryPacket.js",
+                "lib/protocol/constants/errors.js",
                 "lib/protocol/packets/ErrorPacket.js",
                 "lib/protocol/sequences/Query.js",
                 "lib/protocol/sequences/Sequence.js",
+                "test/integration/test-bad-credentials.js",
                 "test/integration/test-fatal-query-error-without-callback.js",
                 "test/integration/test-normal-error-without-handler.js",
                 "test/integration/test-normal-query-error-without-callback.js"
               ],
               "shas": [
-                "6fba3418f36c51483107b3a81d16857cf213dff0",
-                "ee2b032016d5c8824c257a7f9f5e8f04eb68977b",
                 "c507147eddbdbc37f86d1ed85c1d93c6db7e1a42",
                 "096c3d8feb34b9de8c18527a504bcaf91f371af5",
-                "e44d0fd452a6f38f172c5819b66871057a4f8cd5",
-                "c462fb4a0d6c709e7f43dcaec8bada97cd8e07f5",
-                "94e7712aae3788b3efeb3c1c36bc034119320925",
-                "bc6632bf8f65922d2bc7fa7e13b6ae7e77b1fc1e",
-                "d86a80dc7ce40668c7a66a091b24f81ade310eb9",
-                "2769ef158424668e1056264b1f04efe9bd967e22",
                 "f6604673827ece3ab12efbcd3ac7424815e73ccf",
                 "ffff7bb355f69b96d16881cc0603eff2a73d7ea8",
                 "830d0bf07f00956eb5517c745108ebb985217d1d",
-                "0308ce188790759ed2acb0b486bc32bee71df3a5",
-                "bd419c45c022289dfe906ace6be6b4fb038d8ca9",
                 "6faa9a0fcb135e2029e5b6701e77189480918f75",
                 "47379b4cda1103fc36cd4b66c6de17c6a3dd4427",
                 "2c99ed843fb99479055c262b58500f926a17d801",
@@ -508,39 +584,152 @@
                 "c2a6200709a663a1126b3b86cf559919bc9a9a24",
                 "ba1ebbdf91f8bcb1bb6d9b500675519a16f9abaf",
                 "a9d2f1c251dbcdf8572c0fdba040a99a98be8170",
-                "ba2e34fbb4937845fb83fc4874672fb1ec6fc169",
                 "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63",
                 "87f465285df15813935cb6498c24aade62c879f4"
               ],
               "children": []
             },
             {
-              "id": "ec929216-475e-41ce-a2e1-e49a8f4a911a",
-              "name": "MySQL接続の明示的な終了",
-              "description": "end()で終了シーケンスを登録し、COM_QUITパケットを送信する。先行する操作があれば、その完了後に処理する。quit後に新しいシーケンスが登録された場合は、キューへ追加せず、PROTOCOL_ENQUEUE_AFTER_QUITコードの非致命的エラーで終了させる。キューに追加しない場合もエラーイベントを処理できるよう、空のエラーハンドラーを設定する。end(cb)では終了シーケンスの完了時にコールバックを呼び出し、エラーがあればコールバックに渡す。",
+              "id": "4aef72bc-8f14-4b52-b6cc-a68c0b5a12f3",
+              "name": "SELECT行数のスループットを計測するベンチマーク",
+              "description": "MySQL接続でnode_mysql_testデータベースを選択し、SELECT * FROM postsを繰り返し実行する。接続設定でtypeCast:falseを指定して、行の値を型変換しない条件で測定する。結果配列のlengthを取得行数として加算し、一定行数に達した時点で経過時間から速度を整数のHzとして算出する。各測定結果を単位表記なしの数値として標準出力へ出力し、測定開始時の案内を標準エラー出力へ出力する。測定終了後は待機せず次の計測を開始する。",
               "files": [
-                "lib/Connection.js",
-                "lib/MysqlConnection.js",
-                "lib/protocol/Protocol.js",
-                "lib/protocol/packets/ComQuitPacket.js",
-                "lib/protocol/sequences/End.js",
-                "lib/protocol/sequences/Quit.js",
-                "lib/protocol/sequences/Sequence.js",
-                "test/integration/test-end-callback.js",
-                "test/integration/test-query-after-end.js"
+                "benchmark/select-100k-blog-rows.js",
+                "benchmark/select.js"
               ],
               "shas": [
-                "ee2b032016d5c8824c257a7f9f5e8f04eb68977b",
-                "e44d0fd452a6f38f172c5819b66871057a4f8cd5",
-                "c462fb4a0d6c709e7f43dcaec8bada97cd8e07f5",
-                "94e7712aae3788b3efeb3c1c36bc034119320925",
-                "bc6632bf8f65922d2bc7fa7e13b6ae7e77b1fc1e",
+                "c507147eddbdbc37f86d1ed85c1d93c6db7e1a42",
+                "90e5a051e5e6c280a46ddde75d2f20d144df141a",
+                "a1153cd5aac9f5e86ce2ff339047866c2a096b93",
+                "2c8442b8aebd507ac265ea5cf05bf1e6c50a944a",
                 "f6604673827ece3ab12efbcd3ac7424815e73ccf",
+                "830d0bf07f00956eb5517c745108ebb985217d1d",
+                "2c99ed843fb99479055c262b58500f926a17d801",
+                "878b434bfd795b35791fde82b6320d8473648548"
+              ],
+              "children": []
+            },
+            {
+              "id": "a2bf58df-8182-4e46-8d56-6e2be283a0a1",
+              "name": "クエリ結果行の返却と型変換制御",
+              "description": "結果セットのRowDataPacketをQueryシーケンスで列情報に基づいて解析し、行配列に蓄積する。typeCastは接続設定またはクエリ設定から渡され、未指定の場合はtrueとなる。typeCastがfalseの場合、各列の値は長さ付き文字列として読み取られ、文字列のまま行オブジェクトに格納される。型変換が有効な場合、TIMESTAMP、DATE、DATETIME、NEWDATEはJavaScriptのDateに変換され、TINY、SHORT、LONG、INT24、YEAR、FLOAT、DOUBLEはNumber(value)でJavaScriptの数値に変換される。BIT型は長さ付きバッファとして読み込まれ、変換せずBufferとして返される。STRING、VAR_STRING、BLOB型でBINARY_FLAGが設定された列は長さ付きバッファとして読み取られ、Bufferとして返される。LONGLONG（BIGINT）は数値変換対象ではなく文字列表現を保持し、これら以外の型は文字列として返される。2つ目のEOFパケットを受信したとき、コールバックがあれば行配列を渡す。",
+              "files": [
+                "lib/Connection.js",
+                "lib/protocol/Protocol.js",
+                "lib/protocol/constants/field_flags.js",
+                "lib/protocol/constants/types.js",
+                "lib/protocol/packets/RowDataPacket.js",
+                "lib/protocol/sequences/Query.js",
+                "test/integration/test-type-cast-numbers.js",
+                "test/integration/test-type-casting.js"
+              ],
+              "shas": [
+                "096c3d8feb34b9de8c18527a504bcaf91f371af5",
+                "f6604673827ece3ab12efbcd3ac7424815e73ccf",
+                "ffff7bb355f69b96d16881cc0603eff2a73d7ea8",
+                "830d0bf07f00956eb5517c745108ebb985217d1d",
+                "6faa9a0fcb135e2029e5b6701e77189480918f75",
+                "47379b4cda1103fc36cd4b66c6de17c6a3dd4427",
+                "4134beef144683074b6fad41cb26b55f779e950e",
+                "123843ec5487ad76d97f3aa516cb6dd26fac24d1",
+                "58e16dbe0dfe4ce4cc7e5e10a880e1511794a978",
+                "324961c7926115e7110de943385f308f818f9e40",
+                "abe9bcde8c830c856ff7b53259001c7bfdd55c43",
+                "b6fd43935488ceaea5129903e1f022d274c9c59a",
+                "22a9fceb2931837c0b9668f8c8cb74aa4de0c9b7",
+                "5c78e17a0f034f5a7a1b6afadbb88e86b9101a9b",
+                "e365f3b68b2c066d624fe32be576ca75ee418e78",
+                "aed7edef71d41b12f2445798bb0a93c811afd448",
+                "be71e38e119ad1e6c18b9bb16f70a9ede782912d",
+                "de4b74ac2a34da2ca54d3169f7971c38c9d7a216",
+                "39c9aef3b6907bf5709cca9a09a66e15ebcce507",
+                "71ce8e41a3cc7a1cd6a550348ab4d5a85afe1e8c",
+                "0d04bde6b546bbe5a5c4d3f339d0cdebed96c968",
+                "878b434bfd795b35791fde82b6320d8473648548",
+                "41a2fd0bc95daf66edd0d2e2d4b03efbc7bbcdf3",
+                "1ff2382477b54226500e992e2625ada5d1054d3f",
+                "9a2638eedb47bde11de42d0df567d3ff849203d7",
+                "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
+                "5afe0b7b63857c4e39a9eaf15a79996cbdd9ceb7",
+                "4ac13bde586aec657d2894b9ef7fbae1b6c7e46d",
+                "7bdb72c85b0bda821701f759533c1505ce68e849",
+                "5e50c0f726ac58341eb63c00ceabb45d28158938",
+                "10840109ff3a5d5b9e06e3fc69f7fb7cc6754e6e",
+                "dac5a8fd6d4b27f91db41f7ed015e5027f98ba08",
+                "e7be9c36bb32d0774099d52df5ec652ad26dfba9",
+                "6c8d28c57063d4bcb9e47fb6a658f51c8c8ca41f",
+                "8ab54c6220aba12a2079acd82dc9be25de4eca4a",
+                "8bb2a7d623d667696f9f5eee20347867ae0e4596",
+                "0afe6cffcd08a8e2cf469583ec458507a4ff31ea",
+                "7f0eac194eb26d0ac6bba6e6e214eba52e0cc486",
+                "cc94df8fbcc4dabccf327ab2c161ceb510bdee1f",
+                "1acf0c8db1d868b4751f8594b423f37c2db07d20",
+                "8c1b09c4ecb4ec1083c100eb94c8b1263ea995ad",
+                "dfa96a2da6dc983ff880597bf0c33c44d39e7b78",
+                "c2a6200709a663a1126b3b86cf559919bc9a9a24",
+                "ba1ebbdf91f8bcb1bb6d9b500675519a16f9abaf",
+                "a9d2f1c251dbcdf8572c0fdba040a99a98be8170",
+                "ba2e34fbb4937845fb83fc4874672fb1ec6fc169",
+                "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63",
+                "87f465285df15813935cb6498c24aade62c879f4"
+              ],
+              "children": [
+                {
+                  "id": "bc789f24-9472-4dd7-a7a0-e921d08c3a01",
+                  "name": "MySQL型からJavaScript値への型変換対応表に関する文書",
+                  "description": "型変換機能の既定の動作と設定方法、およびMySQL型からネイティブJavaScript型への対応表を説明する文書。NumberにはTINYINT、SMALLINT、INT、MEDIUMINT、YEAR、FLOAT、DOUBLEを、DateにはTIMESTAMP、DATE、DATETIMEを記載する。BufferにはTINYBLOB、MEDIUMBLOB、LONGBLOB、BLOB、BINARY、VARBINARY、BITを、StringにはCHAR、VARCHAR、TINYTEXT、MEDIUMTEXT、LONGTEXT、TEXT、ENUM、SET、DECIMAL、BIGINT、TIME、GEOMETRYを記載する。DECIMALとBIGINTは浮動小数点数の精度を超える場合があること、TIMEはJavaScriptのDateへ変換する場合に設定する日付が不明であること、GEOMETRYは利用経験がなく、利用する場合は連絡してほしい旨を説明する。また、接続オプションtypeCast: falseを指定して型変換を無効にする方法を説明する文書。",
+                  "files": [
+                    "Readme.md"
+                  ],
+                  "shas": [
+                    "41a2fd0bc95daf66edd0d2e2d4b03efbc7bbcdf3",
+                    "9a2638eedb47bde11de42d0df567d3ff849203d7",
+                    "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
+                    "4ac13bde586aec657d2894b9ef7fbae1b6c7e46d",
+                    "5e50c0f726ac58341eb63c00ceabb45d28158938",
+                    "10840109ff3a5d5b9e06e3fc69f7fb7cc6754e6e",
+                    "dac5a8fd6d4b27f91db41f7ed015e5027f98ba08",
+                    "e7be9c36bb32d0774099d52df5ec652ad26dfba9",
+                    "6c8d28c57063d4bcb9e47fb6a658f51c8c8ca41f"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "fd3e10a7-e82c-4c34-9fa4-d7d18b093141",
+                  "name": "DECIMAL型変換関数の内部マッピング定義",
+                  "description": "DECIMAL型の値をJavaScriptのNumberへ変換する内部マッピングは削除されており、この機能は利用できない。削除後の代替処理や利用箇所は変更差分から確認できない。",
+                  "files": [
+                    "lib/protocol/TypeCast.js"
+                  ],
+                  "shas": [
+                    "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
+                    "8ab54c6220aba12a2079acd82dc9be25de4eca4a"
+                  ],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "f179e623-06e8-4d04-9aaf-3b4d5a912701",
+              "name": "クエリ結果の行イベントストリーミング",
+              "description": "Queryシーケンスは、コールバックを指定しない場合に行ごとのrowイベントを発生させ、処理完了時にendイベントを発生させる。Protocol.queryはキューに追加したQueryシーケンスを返すため、Protocol.queryの呼び出し元は返されたシーケンスのイベントを購読できる。Connection.queryの戻り値を介してクエリ単位のイベントを購読する利用方法もある。",
+              "files": [
+                "lib/Connection.js",
+                "lib/protocol/Protocol.js",
+                "lib/protocol/sequences/Query.js",
+                "lib/protocol/sequences/Sequence.js"
+              ],
+              "shas": [
+                "f6604673827ece3ab12efbcd3ac7424815e73ccf",
+                "ffff7bb355f69b96d16881cc0603eff2a73d7ea8",
+                "830d0bf07f00956eb5517c745108ebb985217d1d",
                 "0308ce188790759ed2acb0b486bc32bee71df3a5",
                 "bd419c45c022289dfe906ace6be6b4fb038d8ca9",
+                "6faa9a0fcb135e2029e5b6701e77189480918f75",
                 "47379b4cda1103fc36cd4b66c6de17c6a3dd4427",
                 "2c99ed843fb99479055c262b58500f926a17d801",
                 "6dd64aca9daeb43d56e26429456cd557138a40de",
+                "4134beef144683074b6fad41cb26b55f779e950e",
                 "123843ec5487ad76d97f3aa516cb6dd26fac24d1",
                 "9406edf81b79e6ff114a41f7369c50209eb34386",
                 "58e16dbe0dfe4ce4cc7e5e10a880e1511794a978",
@@ -576,191 +765,13 @@
               "children": []
             },
             {
-              "id": "f4a2c2d0-8e1b-4b17-9a63-2d6f8c5b1047",
-              "name": "接続の強制破棄",
-              "description": "接続のソケットとプロトコルを破棄し、通常の終了処理を介さずに接続を終了できる。",
-              "files": [
-                "lib/Connection.js",
-                "test/integration/test-connection-destroy.js"
-              ],
-              "shas": [
-                "ba2e34fbb4937845fb83fc4874672fb1ec6fc169",
-                "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63",
-                "87f465285df15813935cb6498c24aade62c879f4"
-              ],
-              "children": [
-                {
-                  "id": "c5a1f99a-0b4c-4d85-9f21-37c3b207e6a1",
-                  "name": "破棄後のプロトコルコマンド登録制御",
-                  "description": "Protocolはdestroy時に破棄状態を記録する。破棄後にコマンドが登録された場合、キューへ追加せず、対象シーケンスをPROTOCOL_ENQUEUE_AFTER_DESTROYコードの非致命的エラーで終了させる。キューへ追加しないため、シーケンスのエラーイベントを処理する空のハンドラーを設定する。quit後の登録拒否が優先される。",
-                  "files": [
-                    "lib/protocol/Protocol.js",
-                    "test/integration/test-query-after-destroy.js"
-                  ],
-                  "shas": [
-                    "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63",
-                    "87f465285df15813935cb6498c24aade62c879f4"
-                  ],
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "31e17dbd-f7a3-4cd2-96a5-bd5c7d1eab2c",
-              "name": "致命的エラー後のキュー停止と待機中の処理への通知",
-              "description": "ネットワークエラーやシーケンス内のエラーを、致命性とエラーハンドラーの有無に応じて通知する。最初の致命的エラーをProtocolが記録し、それ以降に発生したエラーの委譲を抑止することで、致命的エラー後の重複通知を防ぐ。致命的エラーは該当する待機中シーケンスへ配送され、配送先がない場合は接続側へ伝播する。致命的エラー状態になるとProtocolのキュー処理を停止し、キューを変更せず後続の処理へ進まない。",
-              "files": [
-                "lib/Connection.js",
-                "lib/protocol/Protocol.js",
-                "lib/protocol/sequences/Query.js",
-                "lib/protocol/sequences/Sequence.js",
-                "test/integration/test-fatal-auth-error-going-to-all-callbacks.js",
-                "test/integration/test-fatal-error-going-to-all-callbacks.js",
-                "test/integration/test-fatal-network-error-going-to-all-callbacks.js",
-                "test/integration/test-fatal-query-error-without-callback.js"
-              ],
-              "shas": [
-                "58e16dbe0dfe4ce4cc7e5e10a880e1511794a978",
-                "324961c7926115e7110de943385f308f818f9e40",
-                "756f03fdd6d5c41453703a49816703c8d7078700",
-                "2d303c0c34f32dc679e23ae53cc53e453e07fb24",
-                "abe9bcde8c830c856ff7b53259001c7bfdd55c43",
-                "b6fd43935488ceaea5129903e1f022d274c9c59a",
-                "22a9fceb2931837c0b9668f8c8cb74aa4de0c9b7",
-                "5c78e17a0f034f5a7a1b6afadbb88e86b9101a9b",
-                "e365f3b68b2c066d624fe32be576ca75ee418e78",
-                "aed7edef71d41b12f2445798bb0a93c811afd448",
-                "43793f1a3fcef60a3f906da85c7622c8ca415926",
-                "be71e38e119ad1e6c18b9bb16f70a9ede782912d",
-                "de4b74ac2a34da2ca54d3169f7971c38c9d7a216",
-                "12b83b268e177ee5dfd4fd2eba4de8de9016d8cb",
-                "39c9aef3b6907bf5709cca9a09a66e15ebcce507",
-                "71ce8e41a3cc7a1cd6a550348ab4d5a85afe1e8c",
-                "0d04bde6b546bbe5a5c4d3f339d0cdebed96c968",
-                "878b434bfd795b35791fde82b6320d8473648548",
-                "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
-                "8bb2a7d623d667696f9f5eee20347867ae0e4596",
-                "0afe6cffcd08a8e2cf469583ec458507a4ff31ea",
-                "7f0eac194eb26d0ac6bba6e6e214eba52e0cc486",
-                "cc94df8fbcc4dabccf327ab2c161ceb510bdee1f",
-                "1acf0c8db1d868b4751f8594b423f37c2db07d20",
-                "8c1b09c4ecb4ec1083c100eb94c8b1263ea995ad",
-                "dfa96a2da6dc983ff880597bf0c33c44d39e7b78",
-                "c2a6200709a663a1126b3b86cf559919bc9a9a24",
-                "ba1ebbdf91f8bcb1bb6d9b500675519a16f9abaf",
-                "a9d2f1c251dbcdf8572c0fdba040a99a98be8170",
-                "ba2e34fbb4937845fb83fc4874672fb1ec6fc169",
-                "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63",
-                "87f465285df15813935cb6498c24aade62c879f4"
-              ],
-              "children": []
-            },
-            {
-              "id": "f22fddc5-5340-41d0-b79f-c3216a72341e",
-              "name": "接続オブジェクトによるプロトコルエラー通知",
-              "description": "Protocolから伝播するエラーを接続のerrorイベントとして通知する。通常のerrorイベントによってソケットとProtocol間のパイプが破棄されないようにする。",
-              "files": [
-                "lib/Connection.js",
-                "lib/protocol/Protocol.js",
-                "lib/protocol/sequences/Sequence.js",
-                "test/integration/test-fatal-auth-error-without-handlers.js",
-                "test/integration/test-fatal-network-error-without-handlers.js",
-                "test/integration/test-fatal-query-error-without-callback.js",
-                "test/integration/test-normal-error-without-handler.js",
-                "test/integration/test-normal-query-error-without-callback.js"
-              ],
-              "shas": [
-                "22a9fceb2931837c0b9668f8c8cb74aa4de0c9b7",
-                "5c78e17a0f034f5a7a1b6afadbb88e86b9101a9b",
-                "e365f3b68b2c066d624fe32be576ca75ee418e78",
-                "aed7edef71d41b12f2445798bb0a93c811afd448",
-                "43793f1a3fcef60a3f906da85c7622c8ca415926",
-                "be71e38e119ad1e6c18b9bb16f70a9ede782912d",
-                "de4b74ac2a34da2ca54d3169f7971c38c9d7a216",
-                "12b83b268e177ee5dfd4fd2eba4de8de9016d8cb",
-                "39c9aef3b6907bf5709cca9a09a66e15ebcce507",
-                "71ce8e41a3cc7a1cd6a550348ab4d5a85afe1e8c",
-                "0d04bde6b546bbe5a5c4d3f339d0cdebed96c968",
-                "878b434bfd795b35791fde82b6320d8473648548",
-                "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
-                "8bb2a7d623d667696f9f5eee20347867ae0e4596",
-                "0afe6cffcd08a8e2cf469583ec458507a4ff31ea",
-                "7f0eac194eb26d0ac6bba6e6e214eba52e0cc486",
-                "cc94df8fbcc4dabccf327ab2c161ceb510bdee1f",
-                "1acf0c8db1d868b4751f8594b423f37c2db07d20",
-                "8c1b09c4ecb4ec1083c100eb94c8b1263ea995ad",
-                "dfa96a2da6dc983ff880597bf0c33c44d39e7b78",
-                "c2a6200709a663a1126b3b86cf559919bc9a9a24",
-                "ba1ebbdf91f8bcb1bb6d9b500675519a16f9abaf",
-                "a9d2f1c251dbcdf8572c0fdba040a99a98be8170",
-                "ba2e34fbb4937845fb83fc4874672fb1ec6fc169",
-                "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63",
-                "87f465285df15813935cb6498c24aade62c879f4"
-              ],
-              "children": [
-                {
-                  "id": "b5c65c33-3a26-4f40-943b-4dbe048e35af",
-                  "name": "Protocolのエラー委譲に関する文書",
-                  "description": "Protocolのエラー委譲で通常のerrorイベントを使わない理由と、ソケットとProtocol間のパイプへの影響をコードコメントで説明する。",
-                  "files": [
-                    "lib/protocol/Protocol.js"
-                  ],
-                  "shas": [
-                    "0d04bde6b546bbe5a5c4d3f339d0cdebed96c968",
-                    "8bb2a7d623d667696f9f5eee20347867ae0e4596",
-                    "0afe6cffcd08a8e2cf469583ec458507a4ff31ea",
-                    "7f0eac194eb26d0ac6bba6e6e214eba52e0cc486",
-                    "cc94df8fbcc4dabccf327ab2c161ceb510bdee1f",
-                    "1acf0c8db1d868b4751f8594b423f37c2db07d20",
-                    "8c1b09c4ecb4ec1083c100eb94c8b1263ea995ad",
-                    "dfa96a2da6dc983ff880597bf0c33c44d39e7b78",
-                    "c2a6200709a663a1126b3b86cf559919bc9a9a24",
-                    "ba1ebbdf91f8bcb1bb6d9b500675519a16f9abaf",
-                    "a9d2f1c251dbcdf8572c0fdba040a99a98be8170",
-                    "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63",
-                    "87f465285df15813935cb6498c24aade62c879f4"
-                  ],
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "0c8f0d4c-76f2-4f2b-9e11-6c69c53e994a",
-              "name": "エラー通知に関する文書",
-              "description": "READMEでエラーの種類、codeとfatalの意味、致命的エラーや通常のクエリエラーの通知、errorイベントの扱いを説明する。",
-              "files": [],
-              "shas": [
-                "8ab54c6220aba12a2079acd82dc9be25de4eca4a",
-                "8bb2a7d623d667696f9f5eee20347867ae0e4596"
-              ],
-              "children": []
-            },
-            {
-              "id": "d006095c-9b2f-4d39-8b9f-4693bc35e53d",
-              "name": "接続作成APIの利用方法を説明する文書",
-              "description": "READMEでmysql.createConnection(config)による接続作成、connect()、SELECTクエリ、エラーと結果の処理、end()による終了を説明する。",
-              "files": [],
-              "shas": [
-                "756f03fdd6d5c41453703a49816703c8d7078700",
-                "8bb2a7d623d667696f9f5eee20347867ae0e4596"
-              ],
-              "children": []
-            },
-            {
-              "id": "4a8d7160-ff32-4cf8-9990-18d90b41aab4",
-              "name": "接続の実行順序と終了方法を説明する文書",
-              "description": "READMEで接続上のメソッドのキュー実行、connect()の呼び出し、end()による残りのクエリ実行とquitパケット送信を説明する。",
+              "id": "a10cd1d8-7f23-4fb9-a0fa-b95415cb4e0a",
+              "name": "クエリエラー処理と後続クエリに関する文書",
+              "description": "通常のクエリエラーは該当するクエリのコールバックにのみ渡され、後続のクエリは正常に実行されることを説明する文書。エラーとなるデータベース選択の例に続けて、後続クエリのエラーがnullで結果が1行であることを示している。",
               "files": [
                 "Readme.md"
               ],
               "shas": [
-                "1a4365f8268339812eb46df68f487387a11ba0fe",
-                "401303f819c3219d5d651b9d438b295da395162a",
-                "945ca281b5289f6afe1c654a4158a0ec1978839d",
-                "107bab201611c5c16ed67abe89c2a8920af73bad",
-                "58e16dbe0dfe4ce4cc7e5e10a880e1511794a978",
-                "04df4ce836f0e4ff115d87c5ad2502f0bdc805ae",
-                "438b2ef8ccb820c79635c9caef1bc127a4fb9a96",
                 "b0b0b477c26d1f39c4745db38aee494e5ba82836",
                 "d67ac17af361e4d04ce6da8b9f9468694f1539dc",
                 "db1ca0736e7dc7c591018fb0cb2732a36b7ad487",
@@ -785,37 +796,296 @@
                 "10840109ff3a5d5b9e06e3fc69f7fb7cc6754e6e",
                 "dac5a8fd6d4b27f91db41f7ed015e5027f98ba08",
                 "e7be9c36bb32d0774099d52df5ec652ad26dfba9",
-                "6c8d28c57063d4bcb9e47fb6a658f51c8c8ca41f",
-                "8bb2a7d623d667696f9f5eee20347867ae0e4596"
+                "6c8d28c57063d4bcb9e47fb6a658f51c8c8ca41f"
               ],
               "children": []
             },
             {
-              "id": "cfaa9dc9-00a7-4c99-84d7-1531fd95e7fb",
-              "name": "SQL値をエスケープする接続インターフェース",
-              "description": "escape(value)でSQL値をリテラル形式に変換し、文字列やBufferなどの値をMySQL向けにエスケープする。",
+              "id": "8a513da3-2682-4a68-8fa2-1f20f5a48c01",
+              "name": "クエリ実行シーケンスの取得",
+              "description": "Protocol.queryはクエリをキューに追加した後、そのクエリを表すSequences.Queryオブジェクトを返す。呼び出し元は返されたオブジェクトを通じてクエリシーケンスにアクセスし、イベントリスナーを登録できる。",
               "files": [
-                "lib/Connection.js",
-                "lib/protocol/SqlString.js",
-                "test/unit/protocol/test-SqlString.js"
+                "lib/protocol/Protocol.js"
+              ],
+              "shas": [
+                "aed7edef71d41b12f2445798bb0a93c811afd448",
+                "be71e38e119ad1e6c18b9bb16f70a9ede782912d",
+                "de4b74ac2a34da2ca54d3169f7971c38c9d7a216",
+                "39c9aef3b6907bf5709cca9a09a66e15ebcce507",
+                "71ce8e41a3cc7a1cd6a550348ab4d5a85afe1e8c",
+                "0d04bde6b546bbe5a5c4d3f339d0cdebed96c968",
+                "8bb2a7d623d667696f9f5eee20347867ae0e4596",
+                "0afe6cffcd08a8e2cf469583ec458507a4ff31ea",
+                "7f0eac194eb26d0ac6bba6e6e214eba52e0cc486",
+                "cc94df8fbcc4dabccf327ab2c161ceb510bdee1f",
+                "1acf0c8db1d868b4751f8594b423f37c2db07d20",
+                "8c1b09c4ecb4ec1083c100eb94c8b1263ea995ad",
+                "dfa96a2da6dc983ff880597bf0c33c44d39e7b78",
+                "c2a6200709a663a1126b3b86cf559919bc9a9a24",
+                "ba1ebbdf91f8bcb1bb6d9b500675519a16f9abaf",
+                "a9d2f1c251dbcdf8572c0fdba040a99a98be8170",
+                "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63",
+                "87f465285df15813935cb6498c24aade62c879f4"
+              ],
+              "children": []
+            },
+            {
+              "id": "d2b40fa1-72e8-4290-bd93-160dc1922a11",
+              "name": "SQL値のエスケープ",
+              "description": "値をSQL文字列へ変換する。undefinedとnullはNULL、真偽値と数値はそれぞれの文字列表現に変換し、DateはYYYY-MM-DD HH:MM:SS形式にして引用符で囲む。Bufferは内容を16進文字列に変換し、MySQLの16進リテラル形式であるX'…'として出力する。その他の値は文字列化して引用符で囲み、NUL、改行、復帰、バックスペース、タブ、バックスラッシュ、引用符、ASCII 26をエスケープする。配列はカンマ区切りの文字列として引用符で囲まれる。",
+              "files": [
+                "lib/protocol/SqlString.js"
               ],
               "shas": [
                 "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
                 "5afe0b7b63857c4e39a9eaf15a79996cbdd9ceb7",
-                "8bb2a7d623d667696f9f5eee20347867ae0e4596",
                 "7f0eac194eb26d0ac6bba6e6e214eba52e0cc486",
                 "c2a6200709a663a1126b3b86cf559919bc9a9a24",
                 "ba2e34fbb4937845fb83fc4874672fb1ec6fc169"
+              ],
+              "children": [
+                {
+                  "id": "c84a2dc2-3239-45ae-8f2a-c9efbd358d8f",
+                  "name": "ConnectionからSQL値をエスケープする公開インターフェース",
+                  "description": "接続オブジェクトのescape(value)を通じてSQL値のエスケープを利用できる。エスケープ処理はSqlString.escapeへ委譲される。",
+                  "files": [
+                    "lib/Connection.js",
+                    "lib/protocol/SqlString.js"
+                  ],
+                  "shas": [
+                    "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
+                    "5afe0b7b63857c4e39a9eaf15a79996cbdd9ceb7",
+                    "7f0eac194eb26d0ac6bba6e6e214eba52e0cc486",
+                    "c2a6200709a663a1126b3b86cf559919bc9a9a24",
+                    "ba2e34fbb4937845fb83fc4874672fb1ec6fc169"
+                  ],
+                  "children": []
+                },
+                {
+                  "id": "1af56709-6c15-44ed-997e-46c53a2c84ca",
+                  "name": "SQL値エスケープ機能の単体テスト",
+                  "description": "undefined、null、真偽値、数値、オブジェクト、配列、文字列、特殊文字、引用符、Dateに加え、Bufferが16進リテラル形式のX'…'に変換されることを検証する。",
+                  "files": [
+                    "test/unit/protocol/test-SqlString.js"
+                  ],
+                  "shas": [
+                    "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
+                    "5afe0b7b63857c4e39a9eaf15a79996cbdd9ceb7"
+                  ],
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c97ab8a1-785b-4e89-8ad6-9f49ad1829b1",
+          "name": "接続ソケットの終了",
+          "description": "接続に対してend(cb)を呼び出すとProtocol.quit(cb)を通じて終了シーケンスをキューに追加する。ProtocolはそのQUITシーケンスを保持し、end()でシーケンスを終了させる。終了シーケンスの完了はコールバックへ通知され、終了処理中のエラーも受け取れる。終了時にはCOM_QUITパケットをサーバーへ送信し、ソケットを直接破棄する処理は行わない。",
+          "files": [
+            "lib/Connection.js",
+            "lib/MysqlConnection.js",
+            "lib/protocol/Protocol.js",
+            "lib/protocol/packets/ComQuitPacket.js",
+            "lib/protocol/sequences/End.js",
+            "lib/protocol/sequences/Quit.js"
+          ],
+          "shas": [
+            "ee2b032016d5c8824c257a7f9f5e8f04eb68977b",
+            "e44d0fd452a6f38f172c5819b66871057a4f8cd5",
+            "c462fb4a0d6c709e7f43dcaec8bada97cd8e07f5",
+            "94e7712aae3788b3efeb3c1c36bc034119320925",
+            "bc6632bf8f65922d2bc7fa7e13b6ae7e77b1fc1e",
+            "f6604673827ece3ab12efbcd3ac7424815e73ccf",
+            "0308ce188790759ed2acb0b486bc32bee71df3a5",
+            "bd419c45c022289dfe906ace6be6b4fb038d8ca9",
+            "47379b4cda1103fc36cd4b66c6de17c6a3dd4427",
+            "123843ec5487ad76d97f3aa516cb6dd26fac24d1",
+            "58e16dbe0dfe4ce4cc7e5e10a880e1511794a978",
+            "324961c7926115e7110de943385f308f818f9e40",
+            "abe9bcde8c830c856ff7b53259001c7bfdd55c43",
+            "b6fd43935488ceaea5129903e1f022d274c9c59a",
+            "22a9fceb2931837c0b9668f8c8cb74aa4de0c9b7",
+            "5c78e17a0f034f5a7a1b6afadbb88e86b9101a9b",
+            "e365f3b68b2c066d624fe32be576ca75ee418e78",
+            "aed7edef71d41b12f2445798bb0a93c811afd448",
+            "be71e38e119ad1e6c18b9bb16f70a9ede782912d",
+            "de4b74ac2a34da2ca54d3169f7971c38c9d7a216",
+            "39c9aef3b6907bf5709cca9a09a66e15ebcce507",
+            "71ce8e41a3cc7a1cd6a550348ab4d5a85afe1e8c",
+            "0d04bde6b546bbe5a5c4d3f339d0cdebed96c968",
+            "878b434bfd795b35791fde82b6320d8473648548",
+            "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
+            "8bb2a7d623d667696f9f5eee20347867ae0e4596",
+            "0afe6cffcd08a8e2cf469583ec458507a4ff31ea",
+            "7f0eac194eb26d0ac6bba6e6e214eba52e0cc486",
+            "cc94df8fbcc4dabccf327ab2c161ceb510bdee1f",
+            "1acf0c8db1d868b4751f8594b423f37c2db07d20",
+            "8c1b09c4ecb4ec1083c100eb94c8b1263ea995ad",
+            "dfa96a2da6dc983ff880597bf0c33c44d39e7b78",
+            "c2a6200709a663a1126b3b86cf559919bc9a9a24",
+            "ba1ebbdf91f8bcb1bb6d9b500675519a16f9abaf",
+            "a9d2f1c251dbcdf8572c0fdba040a99a98be8170",
+            "ba2e34fbb4937845fb83fc4874672fb1ec6fc169",
+            "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63",
+            "87f465285df15813935cb6498c24aade62c879f4"
+          ],
+          "children": []
+        },
+        {
+          "id": "c97ab8a1-785b-4e89-8ad6-9f49ad1829b2",
+          "name": "接続の即時破棄",
+          "description": "Connection.destroy()を呼び出すと、接続のソケットとProtocolを直接破棄する。Protocolは破棄済み状態を記録し、破棄後に追加されたシーケンスを実行せずに終了させ、fatal=false、code=PROTOCOL_ENQUEUE_AFTER_DESTROYのエラーを通知する。Protocolへの終了要求を行うend()とは別に、接続リソースを即時に破棄できる。",
+          "files": [
+            "lib/Connection.js",
+            "lib/protocol/Protocol.js"
+          ],
+          "shas": [
+            "ba2e34fbb4937845fb83fc4874672fb1ec6fc169",
+            "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63",
+            "87f465285df15813935cb6498c24aade62c879f4"
+          ],
+          "children": [
+            {
+              "id": "7c43b39e-c881-4ad5-92df-80c396acbc12",
+              "name": "接続破棄と破棄後クエリ拒否を検証する統合テスト",
+              "description": "接続確立後にconnection.destroy()を呼び出して接続を破棄できること、および破棄後にSELECT 1を実行しようとするとクエリが実行されず、コールバックにfatal=false、code=PROTOCOL_ENQUEUE_AFTER_DESTROYのエラーが通知されることを検証する。",
+              "files": [
+                "test/integration/test-connection-destroy.js",
+                "test/integration/test-query-after-destroy.js"
+              ],
+              "shas": [
+                "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63"
               ],
               "children": []
             }
           ]
         },
         {
-          "id": "3acff7d5-98cb-45ce-af1c-53657c6d9aa3",
-          "name": "MySQLプロトコル処理",
-          "description": "受信パケットの解析、プロトコル定数の参照、送信パケットの組み立て、および送受信データをStreamで扱う機能。",
-          "files": [],
+          "id": "2a36d3c2-a1c6-4b87-a5e2-6ebcd2a50001",
+          "name": "エラー処理に関する利用案内の文書",
+          "description": "エラー処理に関する利用案内を目的とする文書。すべてのメソッド呼び出しにコールバックを指定するよう推奨し、その助言に従わず未処理エラーを抑制したい場合は、空のerrorイベントリスナーを登録する方法を示す。errorイベントにリスナーがない場合、Node.jsがスタックトレースを出力してプロセスを終了する注意点も記載する。",
+          "files": [
+            "Readme.md"
+          ],
+          "shas": [
+            "cd777df309be837cee61c0d9485962cd5786dde0",
+            "47702d6b816dcaef39aa2806b23e441d6446d500",
+            "2488e8fd82f4c35bd013bab08a7dbffd3f95743c",
+            "e4ac782db27b1978667687f609c1c51c53638261",
+            "e450198350dbb8220c85437c48c85be34ed91fc2",
+            "0648b90723df3e53f5fbec9ca1f4835d397904c9",
+            "8f4cbccc903483aaf149a8e7fd41a3552e92700e",
+            "df83b3991fd46234aacc559364f3dd6ad535b8a4",
+            "29d5831b259b349ee1301456cf622b29c995af7d",
+            "0aa798d5c8d1d9cc08210af1765deae26a14ef9d",
+            "c5838add49a0635499f2be414d26167dd9077975",
+            "de4b74ac2a34da2ca54d3169f7971c38c9d7a216",
+            "39c9aef3b6907bf5709cca9a09a66e15ebcce507",
+            "71ce8e41a3cc7a1cd6a550348ab4d5a85afe1e8c",
+            "41a2fd0bc95daf66edd0d2e2d4b03efbc7bbcdf3",
+            "9a2638eedb47bde11de42d0df567d3ff849203d7",
+            "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
+            "5e50c0f726ac58341eb63c00ceabb45d28158938",
+            "10840109ff3a5d5b9e06e3fc69f7fb7cc6754e6e",
+            "dac5a8fd6d4b27f91db41f7ed015e5027f98ba08",
+            "e7be9c36bb32d0774099d52df5ec652ad26dfba9",
+            "6c8d28c57063d4bcb9e47fb6a658f51c8c8ca41f"
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "9f6a3b26-6b4a-4b75-9a3b-2e7d2e9c1a04",
+      "name": "MySQLプロトコル処理",
+      "description": "MySQLプロトコルの受信パケット解析、送信パケット生成、ストリームによるパケット出力、およびその処理性能の計測に関する機能を管理する。",
+      "files": [],
+      "shas": [
+        "61b94ee0ab689327e25c8febf94cbae09a9ec3ce",
+        "66a39cfccd03821ede537a33aacb81eb4cc5e8fa",
+        "6fba3418f36c51483107b3a81d16857cf213dff0",
+        "ee2b032016d5c8824c257a7f9f5e8f04eb68977b",
+        "c507147eddbdbc37f86d1ed85c1d93c6db7e1a42",
+        "096c3d8feb34b9de8c18527a504bcaf91f371af5",
+        "ffce4248eeffa2b865ef8b15a22d2fd294f3b28e",
+        "7363abde91399de3ee523ae8e170411e54791df2",
+        "90e5a051e5e6c280a46ddde75d2f20d144df141a",
+        "d65565153160399c41f60090339424ad0ae20e89",
+        "e44d0fd452a6f38f172c5819b66871057a4f8cd5",
+        "b251b2ffe99a5baed50b917afca9b6b5f95e9a77",
+        "a1153cd5aac9f5e86ce2ff339047866c2a096b93",
+        "2c8442b8aebd507ac265ea5cf05bf1e6c50a944a",
+        "c462fb4a0d6c709e7f43dcaec8bada97cd8e07f5",
+        "94e7712aae3788b3efeb3c1c36bc034119320925",
+        "bc6632bf8f65922d2bc7fa7e13b6ae7e77b1fc1e",
+        "4a74bd22a986ef97b35f643c42f7fdcee27d13ca",
+        "d86a80dc7ce40668c7a66a091b24f81ade310eb9",
+        "2769ef158424668e1056264b1f04efe9bd967e22",
+        "d3dde4d2a347455f4ab46e9e77f2ad6e6b3c2896",
+        "f6604673827ece3ab12efbcd3ac7424815e73ccf",
+        "830d0bf07f00956eb5517c745108ebb985217d1d",
+        "45be6f8ac5dc5de7187d5098ef219107018777ce",
+        "1c2f5dd86fe938ffea60f67f8290e002bbdbda59",
+        "0308ce188790759ed2acb0b486bc32bee71df3a5",
+        "bd419c45c022289dfe906ace6be6b4fb038d8ca9",
+        "c18f68ce833ffa45a1df1e2a7f8b7f9f24195d77",
+        "6faa9a0fcb135e2029e5b6701e77189480918f75",
+        "47379b4cda1103fc36cd4b66c6de17c6a3dd4427",
+        "2c99ed843fb99479055c262b58500f926a17d801",
+        "7a41670c1b1c29b09f1bcb161f211747a8178bde",
+        "6dd64aca9daeb43d56e26429456cd557138a40de",
+        "4134beef144683074b6fad41cb26b55f779e950e",
+        "5113f51235f3eb297332cd8e470a291e1b243207",
+        "123843ec5487ad76d97f3aa516cb6dd26fac24d1",
+        "9406edf81b79e6ff114a41f7369c50209eb34386",
+        "58e16dbe0dfe4ce4cc7e5e10a880e1511794a978",
+        "324961c7926115e7110de943385f308f818f9e40",
+        "abe9bcde8c830c856ff7b53259001c7bfdd55c43",
+        "b6fd43935488ceaea5129903e1f022d274c9c59a",
+        "22a9fceb2931837c0b9668f8c8cb74aa4de0c9b7",
+        "5c78e17a0f034f5a7a1b6afadbb88e86b9101a9b",
+        "e365f3b68b2c066d624fe32be576ca75ee418e78",
+        "aed7edef71d41b12f2445798bb0a93c811afd448",
+        "be71e38e119ad1e6c18b9bb16f70a9ede782912d",
+        "de4b74ac2a34da2ca54d3169f7971c38c9d7a216",
+        "12b83b268e177ee5dfd4fd2eba4de8de9016d8cb",
+        "39c9aef3b6907bf5709cca9a09a66e15ebcce507",
+        "71ce8e41a3cc7a1cd6a550348ab4d5a85afe1e8c",
+        "0d04bde6b546bbe5a5c4d3f339d0cdebed96c968",
+        "878b434bfd795b35791fde82b6320d8473648548",
+        "41a2fd0bc95daf66edd0d2e2d4b03efbc7bbcdf3",
+        "1ff2382477b54226500e992e2625ada5d1054d3f",
+        "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
+        "5afe0b7b63857c4e39a9eaf15a79996cbdd9ceb7",
+        "4ac13bde586aec657d2894b9ef7fbae1b6c7e46d",
+        "7bdb72c85b0bda821701f759533c1505ce68e849",
+        "be21435e28dd5bfc310a6dca1f5af998efcddc5c",
+        "8bb2a7d623d667696f9f5eee20347867ae0e4596",
+        "0afe6cffcd08a8e2cf469583ec458507a4ff31ea",
+        "7f0eac194eb26d0ac6bba6e6e214eba52e0cc486",
+        "cc94df8fbcc4dabccf327ab2c161ceb510bdee1f",
+        "1acf0c8db1d868b4751f8594b423f37c2db07d20",
+        "d956384b8ea22c86c71bb9063fd74f04e8d97360",
+        "8c1b09c4ecb4ec1083c100eb94c8b1263ea995ad",
+        "dfa96a2da6dc983ff880597bf0c33c44d39e7b78",
+        "c2a6200709a663a1126b3b86cf559919bc9a9a24",
+        "ba1ebbdf91f8bcb1bb6d9b500675519a16f9abaf",
+        "a9d2f1c251dbcdf8572c0fdba040a99a98be8170",
+        "ba2e34fbb4937845fb83fc4874672fb1ec6fc169",
+        "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63",
+        "87f465285df15813935cb6498c24aade62c879f4"
+      ],
+      "children": [
+        {
+          "id": "9f6a3b26-6b4a-4b75-9a3b-2e7d2e9c1a05",
+          "name": "受信パケットのフレーミングと構造解析",
+          "description": "分割して到着する受信データを蓄積し、4バイトのパケットヘッダーを読み取る。パケット全体がそろうと、Parserの初期化時に指定されたpacketParserへヘッダーを渡す。Parserは現在のパケット終端位置を管理し、長さ付き数値・文字列・バッファ、パケット終端までの文字列、バッファ、フィラーを読み取るほか、ヌル終端バッファとヌル終端文字列を読み取る。ヌル終端文字列はParserに設定された文字コードでデコードされ、終端バイトがバッファ末尾までに見つからない場合は「Offset of null terminated string not found.」というエラーを送出する。長さ付き文字列および長さ付きバッファでは、長さ付き数値がNULLを示す場合にnullを返す。",
+          "files": [
+            "lib/protocol/PacketHeader.js",
+            "lib/protocol/Parser.js",
+            "test/unit/protocol/test-Parser.js"
+          ],
           "shas": [
             "61b94ee0ab689327e25c8febf94cbae09a9ec3ce",
             "66a39cfccd03821ede537a33aacb81eb4cc5e8fa",
@@ -824,22 +1094,332 @@
             "c507147eddbdbc37f86d1ed85c1d93c6db7e1a42",
             "096c3d8feb34b9de8c18527a504bcaf91f371af5",
             "d65565153160399c41f60090339424ad0ae20e89",
-            "e44d0fd452a6f38f172c5819b66871057a4f8cd5",
             "b251b2ffe99a5baed50b917afca9b6b5f95e9a77",
+            "4a74bd22a986ef97b35f643c42f7fdcee27d13ca",
+            "45be6f8ac5dc5de7187d5098ef219107018777ce",
+            "1c2f5dd86fe938ffea60f67f8290e002bbdbda59",
+            "c18f68ce833ffa45a1df1e2a7f8b7f9f24195d77",
+            "47379b4cda1103fc36cd4b66c6de17c6a3dd4427",
+            "5113f51235f3eb297332cd8e470a291e1b243207",
+            "abe9bcde8c830c856ff7b53259001c7bfdd55c43",
+            "5afe0b7b63857c4e39a9eaf15a79996cbdd9ceb7",
+            "be21435e28dd5bfc310a6dca1f5af998efcddc5c"
+          ],
+          "children": [
+            {
+              "id": "a8f94684-0e4a-4b82-9b31-c38a6e36c201",
+              "name": "パーサーへのバッファ直接追加",
+              "description": "Parserのappend(buffer)を呼び出して入力バッファを直接追加できる。write(buffer)から利用されていたバッファ追加処理を、利用側からも呼び出せるインターフェースとして提供する。テストではappendで追加したバッファから1バイトおよび2バイトの符号なし数値を読み取れることを確認する。",
+              "files": [
+                "lib/protocol/Parser.js",
+                "test/unit/protocol/test-Parser.js"
+              ],
+              "shas": [
+                "45be6f8ac5dc5de7187d5098ef219107018777ce",
+                "1c2f5dd86fe938ffea60f67f8290e002bbdbda59",
+                "c18f68ce833ffa45a1df1e2a7f8b7f9f24195d77",
+                "47379b4cda1103fc36cd4b66c6de17c6a3dd4427",
+                "5113f51235f3eb297332cd8e470a291e1b243207",
+                "abe9bcde8c830c856ff7b53259001c7bfdd55c43",
+                "5afe0b7b63857c4e39a9eaf15a79996cbdd9ceb7",
+                "be21435e28dd5bfc310a6dca1f5af998efcddc5c"
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "9f6a3b26-6b4a-4b75-9a3b-2e7d2e9c1a06",
+          "name": "合成行パケット生成とパーサー処理性能の計測",
+          "description": "このベンチマーク機能は削除され、指定行数・バッファサイズに合わせた合成行データの生成と、Parserへの繰り返し入力による行解析性能の計測は現在できない。Parser自体の行解析機能が削除されたことを示すものではない。",
+          "files": [
+            "benchmark/row-parsing/BufferCreator.js",
+            "benchmark/row-parsing/run.js"
+          ],
+          "shas": [
+            "61b94ee0ab689327e25c8febf94cbae09a9ec3ce",
+            "7363abde91399de3ee523ae8e170411e54791df2"
+          ],
+          "children": []
+        },
+        {
+          "id": "f8488bb7-2f12-43d1-8c36-21d6a7b3e901",
+          "name": "大量行のMySQLプロトコル受信処理を測定するベンチマーク",
+          "description": "10万行の結果セットに相当するMySQLプロトコルパケットを生成し、複数のパケットをまとめたバッファとしてProtocolに順次入力する。生成するパケット列はパケット番号を1から開始し、idおよびtextフィールドのcatalogをfooに設定する。クエリでtypeCast:falseを指定し、値の型変換を行わない条件で測定する。処理時間から行あたりの処理速度を算出し、各測定結果を単位表記なしの数値として標準出力へ出力する。設定値やバッファ生成状況などの診断情報は標準エラー出力へ出力する。",
+          "files": [
+            "benchmark/parse-100k-blog-rows.js",
+            "benchmark/parser/100k-blog-rows.js"
+          ],
+          "shas": [
+            "ffce4248eeffa2b865ef8b15a22d2fd294f3b28e",
+            "90e5a051e5e6c280a46ddde75d2f20d144df141a",
+            "a1153cd5aac9f5e86ce2ff339047866c2a096b93",
+            "2c8442b8aebd507ac265ea5cf05bf1e6c50a944a",
+            "f6604673827ece3ab12efbcd3ac7424815e73ccf",
+            "830d0bf07f00956eb5517c745108ebb985217d1d",
+            "7a41670c1b1c29b09f1bcb161f211747a8178bde",
+            "878b434bfd795b35791fde82b6320d8473648548"
+          ],
+          "children": []
+        },
+        {
+          "id": "e96db5c7-56c9-4d2a-8c31-7f48c9e58001",
+          "name": "MySQLプロトコル定数の参照",
+          "description": "接続フラグ、コマンド、照合順序、サーバーエラー番号に対応するエラーコード名、MySQLフィールド型、およびフィールド属性フラグを定数として参照できる。エラーコード名はエラー番号から対応表を引いて取得する。フィールド属性フラグにはNULL可否、キー属性、BLOB、符号付き・符号なし、バイナリなどを示す値が定義される。",
+          "files": [
+            "lib/Constants.js",
+            "lib/protocol/constants/errors.js",
+            "lib/protocol/constants/field_flags.js",
+            "lib/protocol/constants/types.js"
+          ],
+          "shas": [
+            "66a39cfccd03821ede537a33aacb81eb4cc5e8fa",
+            "9406edf81b79e6ff114a41f7369c50209eb34386",
+            "41a2fd0bc95daf66edd0d2e2d4b03efbc7bbcdf3",
+            "1ff2382477b54226500e992e2625ada5d1054d3f",
+            "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
+            "5afe0b7b63857c4e39a9eaf15a79996cbdd9ceb7"
+          ],
+          "children": [
+            {
+              "id": "5b743a34-e086-4dbe-9c7f-d617a817e4c1",
+              "name": "MySQLエラー番号定数の生成",
+              "description": "MySQLのエラーメッセージ定義ファイルを読み取り、エラー番号とエラーコード名の対応を生成する開発用ツール。生成した対応表をlib/protocol/constants/errors.jsに書き出す。",
+              "files": [
+                "lib/protocol/constants/errors.js",
+                "tool/generate-error-constants.js"
+              ],
+              "shas": [
+                "9406edf81b79e6ff114a41f7369c50209eb34386"
+              ],
+              "children": []
+            },
+            {
+              "id": "e7db28c1-71ec-4ea1-9f78-cf77d4d7ef42",
+              "name": "プロトコル定数の出典に関する文書",
+              "description": "プロトコル定数の由来を確認できるようにする文書。MySQLフィールド型の定数がmysql-5.5.23/include/mysql_com.hから手動で抽出されたことを記載し、各型コードに対応するMySQL型名や一部の型のサイズ、関連する参照先を補足している。",
+              "files": [
+                "lib/protocol/constants/types.js"
+              ],
+              "shas": [
+                "1ff2382477b54226500e992e2625ada5d1054d3f",
+                "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d"
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "e96db5c7-56c9-4d2a-8c31-7f48c9e58002",
+          "name": "MySQLパスワード認証用トークンと旧式スクランブル値の生成",
+          "description": "SHA-1を用いて接続認証用トークンを生成するほか、旧式パスワードのハッシュ化とスクランブル値生成を提供する。新しい接続処理ではSHA-1トークンが認証応答に使用される。",
+          "files": [
+            "lib/protocol/Auth.js"
+          ],
+          "shas": [
+            "66a39cfccd03821ede537a33aacb81eb4cc5e8fa"
+          ],
+          "children": []
+        },
+        {
+          "id": "e96db5c7-56c9-4d2a-8c31-7f48c9e58003",
+          "name": "MySQLハンドシェイクとクライアント認証応答の送信",
+          "description": "Handshakeシーケンスが初期ハンドシェイクパケットを解析し、サーバーバージョンとプラグインデータをParserに設定された文字コードでデコードする。接続設定とサーバーのスクランブル値から認証トークンを生成してクライアント認証パケットを送信する。ConnectionはソケットのerrorイベントとProtocolのunhandledErrorイベントを処理するリスナーを登録してからハンドシェイクを開始する。Protocolはシーケンスに応じたパケット型を選択して処理を渡す。ハンドシェイク中にErrorPacketを受信した場合は、パケットのメッセージとエラーコードを持つエラーを生成し、fatal=trueを設定してシーケンスを終了する。認証成功時は共通シーケンス処理がコールバックを引数なしで呼び出す。",
+          "files": [
+            "lib/Connection.js",
+            "lib/MysqlConnection.js",
+            "lib/protocol/Protocol.js",
+            "lib/protocol/packets/ClientAuthenticationPacket.js",
+            "lib/protocol/packets/HandshakeInitializationPacket.js",
+            "lib/protocol/packets/index.js",
+            "lib/protocol/sequences/Handshake.js",
+            "lib/protocol/sequences/Sequence.js",
+            "lib/protocol/sequences/index.js"
+          ],
+          "shas": [
+            "66a39cfccd03821ede537a33aacb81eb4cc5e8fa",
+            "6fba3418f36c51483107b3a81d16857cf213dff0",
+            "ee2b032016d5c8824c257a7f9f5e8f04eb68977b",
+            "096c3d8feb34b9de8c18527a504bcaf91f371af5",
+            "e44d0fd452a6f38f172c5819b66871057a4f8cd5",
             "c462fb4a0d6c709e7f43dcaec8bada97cd8e07f5",
             "94e7712aae3788b3efeb3c1c36bc034119320925",
             "bc6632bf8f65922d2bc7fa7e13b6ae7e77b1fc1e",
+            "d86a80dc7ce40668c7a66a091b24f81ade310eb9",
+            "2769ef158424668e1056264b1f04efe9bd967e22",
+            "f6604673827ece3ab12efbcd3ac7424815e73ccf",
+            "830d0bf07f00956eb5517c745108ebb985217d1d",
+            "0308ce188790759ed2acb0b486bc32bee71df3a5",
+            "bd419c45c022289dfe906ace6be6b4fb038d8ca9",
+            "6faa9a0fcb135e2029e5b6701e77189480918f75",
+            "47379b4cda1103fc36cd4b66c6de17c6a3dd4427",
+            "2c99ed843fb99479055c262b58500f926a17d801",
+            "6dd64aca9daeb43d56e26429456cd557138a40de",
+            "123843ec5487ad76d97f3aa516cb6dd26fac24d1",
+            "9406edf81b79e6ff114a41f7369c50209eb34386",
+            "58e16dbe0dfe4ce4cc7e5e10a880e1511794a978",
+            "324961c7926115e7110de943385f308f818f9e40",
+            "abe9bcde8c830c856ff7b53259001c7bfdd55c43",
+            "b6fd43935488ceaea5129903e1f022d274c9c59a",
+            "22a9fceb2931837c0b9668f8c8cb74aa4de0c9b7",
+            "5c78e17a0f034f5a7a1b6afadbb88e86b9101a9b",
+            "e365f3b68b2c066d624fe32be576ca75ee418e78",
+            "aed7edef71d41b12f2445798bb0a93c811afd448",
+            "be71e38e119ad1e6c18b9bb16f70a9ede782912d",
+            "de4b74ac2a34da2ca54d3169f7971c38c9d7a216",
+            "12b83b268e177ee5dfd4fd2eba4de8de9016d8cb",
+            "39c9aef3b6907bf5709cca9a09a66e15ebcce507",
+            "71ce8e41a3cc7a1cd6a550348ab4d5a85afe1e8c",
+            "0d04bde6b546bbe5a5c4d3f339d0cdebed96c968",
+            "878b434bfd795b35791fde82b6320d8473648548",
+            "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
+            "be21435e28dd5bfc310a6dca1f5af998efcddc5c",
+            "8bb2a7d623d667696f9f5eee20347867ae0e4596",
+            "0afe6cffcd08a8e2cf469583ec458507a4ff31ea",
+            "7f0eac194eb26d0ac6bba6e6e214eba52e0cc486",
+            "cc94df8fbcc4dabccf327ab2c161ceb510bdee1f",
+            "1acf0c8db1d868b4751f8594b423f37c2db07d20",
+            "8c1b09c4ecb4ec1083c100eb94c8b1263ea995ad",
+            "dfa96a2da6dc983ff880597bf0c33c44d39e7b78",
+            "c2a6200709a663a1126b3b86cf559919bc9a9a24",
+            "ba1ebbdf91f8bcb1bb6d9b500675519a16f9abaf",
+            "a9d2f1c251dbcdf8572c0fdba040a99a98be8170",
+            "ba2e34fbb4937845fb83fc4874672fb1ec6fc169",
+            "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63",
+            "87f465285df15813935cb6498c24aade62c879f4"
+          ],
+          "children": []
+        },
+        {
+          "id": "e96db5c7-56c9-4d2a-8c31-7f48c9e58004",
+          "name": "MySQLパケットのシリアライズ",
+          "description": "パケットヘッダーとシーケンス番号を含むバッファを作成し、数値、フィラー、終端付き文字列、UTF-8文字列、長さ付きバッファ、長さ付きUTF-8文字列を書き込む。長さ付き数値では、値の形式に応じた識別値とデータを書き込んで書き込み位置を進める。",
+          "files": [
+            "lib/protocol/PacketWriter.js"
+          ],
+          "shas": [
+            "66a39cfccd03821ede537a33aacb81eb4cc5e8fa",
+            "6fba3418f36c51483107b3a81d16857cf213dff0",
+            "096c3d8feb34b9de8c18527a504bcaf91f371af5",
+            "47379b4cda1103fc36cd4b66c6de17c6a3dd4427",
+            "abe9bcde8c830c856ff7b53259001c7bfdd55c43",
+            "d956384b8ea22c86c71bb9063fd74f04e8d97360"
+          ],
+          "children": [
+            {
+              "id": "a2bf58df-8182-4e46-8d56-6e2be283a0a2",
+              "name": "結果セットヘッダーパケットのシリアライズ",
+              "description": "ResultSetHeaderPacketをoptionsで初期化し、fieldCountと、定義されている場合はextraを長さ付き数値として書き出す。",
+              "files": [
+                "lib/protocol/PacketWriter.js",
+                "lib/protocol/packets/ResultSetHeaderPacket.js"
+              ],
+              "shas": [
+                "096c3d8feb34b9de8c18527a504bcaf91f371af5",
+                "abe9bcde8c830c856ff7b53259001c7bfdd55c43"
+              ],
+              "children": []
+            },
+            {
+              "id": "a2bf58df-8182-4e46-8d56-6e2be283a0a3",
+              "name": "フィールド定義パケットのシリアライズ",
+              "description": "FieldPacketをoptionsで初期化し、カタログ名、データベース名、テーブル名、元のテーブル名、カラム名、元のカラム名、文字セット、長さ、型、フラグ、精度などのフィールド情報を書き出す。defaultが定義されている場合は、それも長さ付き文字列として書き出す。",
+              "files": [
+                "lib/protocol/PacketWriter.js",
+                "lib/protocol/packets/FieldPacket.js"
+              ],
+              "shas": [
+                "096c3d8feb34b9de8c18527a504bcaf91f371af5",
+                "abe9bcde8c830c856ff7b53259001c7bfdd55c43"
+              ],
+              "children": []
+            },
+            {
+              "id": "a2bf58df-8182-4e46-8d56-6e2be283a0a4",
+              "name": "EOFパケットのシリアライズ",
+              "description": "EofPacketをwarningCountとstatusFlagsを指定して初期化し、EOF識別値、警告数を2バイト、ステータスフラグを2バイトで書き出す。",
+              "files": [
+                "lib/protocol/packets/EofPacket.js"
+              ],
+              "shas": [
+                "096c3d8feb34b9de8c18527a504bcaf91f371af5",
+                "d956384b8ea22c86c71bb9063fd74f04e8d97360"
+              ],
+              "children": []
+            },
+            {
+              "id": "a2bf58df-8182-4e46-8d56-6e2be283a0a5",
+              "name": "長さ付きUTF-8文字列のパケット書き込み",
+              "description": "長さ付きUTF-8文字列を書き出す。nullは長さ付き数値のNULL表現として扱い、undefinedは空文字列に変換する。それ以外の値はString(value)で文字列化するため、falseは「false」、0は「0」、nullは「null」として書き出される。",
+              "files": [
+                "lib/protocol/PacketWriter.js"
+              ],
+              "shas": [
+                "096c3d8feb34b9de8c18527a504bcaf91f371af5",
+                "abe9bcde8c830c856ff7b53259001c7bfdd55c43"
+              ],
+              "children": []
+            },
+            {
+              "id": "81dd3c79-1a48-4ee4-9c6d-03ef01ce3d01",
+              "name": "COM_QUITパケットのシリアライズ",
+              "description": "ComQuitPacketからコマンド番号0x01をPacketWriterへ書き込み、MySQLサーバーへ送る接続終了パケットを生成する。",
+              "files": [
+                "lib/protocol/packets/ComQuitPacket.js"
+              ],
+              "shas": [
+                "47379b4cda1103fc36cd4b66c6de17c6a3dd4427"
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "e96db5c7-56c9-4d2a-8c31-7f48c9e58005",
+          "name": "パケット型とシーケンス型の自動読み込み",
+          "description": "require-allを利用し、パケット型とシーケンス型をそれぞれのディレクトリから読み込む。Protocolは読み込んだHandshake、Query、Quitの各シーケンスをコマンド処理に使用する。",
+          "files": [
+            "lib/protocol/packets/index.js",
+            "lib/protocol/sequences/index.js",
+            "package.json"
+          ],
+          "shas": [
+            "66a39cfccd03821ede537a33aacb81eb4cc5e8fa",
+            "d3dde4d2a347455f4ab46e9e77f2ad6e6b3c2896",
+            "830d0bf07f00956eb5517c745108ebb985217d1d",
+            "47379b4cda1103fc36cd4b66c6de17c6a3dd4427",
+            "ba1ebbdf91f8bcb1bb6d9b500675519a16f9abaf"
+          ],
+          "children": []
+        },
+        {
+          "id": "3c2c7e0a-8e61-4e7c-b1a9-3f46d2b7c802",
+          "name": "OKパケットおよび結果セットヘッダーパケットの解析",
+          "description": "サーバー応答をパケット種別に応じて解析する。OKパケットから件数、挿入ID、サーバー状態、警告数、メッセージを読み取り、結果セットヘッダーからフィールド数を読み取る。パケット末尾に達していない場合は、結果セットヘッダーの追加情報も読み取る。",
+          "files": [
+            "lib/protocol/Parser.js",
+            "lib/protocol/Protocol.js",
+            "lib/protocol/packets/OkPacket.js",
+            "lib/protocol/packets/ResultSetHeaderPacket.js",
+            "lib/protocol/sequences/Query.js",
+            "lib/protocol/sequences/Sequence.js"
+          ],
+          "shas": [
+            "6fba3418f36c51483107b3a81d16857cf213dff0",
+            "ee2b032016d5c8824c257a7f9f5e8f04eb68977b",
+            "c507147eddbdbc37f86d1ed85c1d93c6db7e1a42",
+            "096c3d8feb34b9de8c18527a504bcaf91f371af5",
+            "d65565153160399c41f60090339424ad0ae20e89",
+            "b251b2ffe99a5baed50b917afca9b6b5f95e9a77",
+            "c462fb4a0d6c709e7f43dcaec8bada97cd8e07f5",
+            "94e7712aae3788b3efeb3c1c36bc034119320925",
             "4a74bd22a986ef97b35f643c42f7fdcee27d13ca",
             "d86a80dc7ce40668c7a66a091b24f81ade310eb9",
             "2769ef158424668e1056264b1f04efe9bd967e22",
             "f6604673827ece3ab12efbcd3ac7424815e73ccf",
-            "ffff7bb355f69b96d16881cc0603eff2a73d7ea8",
             "830d0bf07f00956eb5517c745108ebb985217d1d",
             "45be6f8ac5dc5de7187d5098ef219107018777ce",
             "1c2f5dd86fe938ffea60f67f8290e002bbdbda59",
-            "0308ce188790759ed2acb0b486bc32bee71df3a5",
-            "bd419c45c022289dfe906ace6be6b4fb038d8ca9",
-            "c18f68ce833ffa45a1df1e2a7f8b7f9f24195d77",
             "6faa9a0fcb135e2029e5b6701e77189480918f75",
             "47379b4cda1103fc36cd4b66c6de17c6a3dd4427",
             "2c99ed843fb99479055c262b58500f926a17d801",
@@ -850,7 +1430,69 @@
             "9406edf81b79e6ff114a41f7369c50209eb34386",
             "58e16dbe0dfe4ce4cc7e5e10a880e1511794a978",
             "324961c7926115e7110de943385f308f818f9e40",
-            "2d303c0c34f32dc679e23ae53cc53e453e07fb24",
+            "abe9bcde8c830c856ff7b53259001c7bfdd55c43",
+            "b6fd43935488ceaea5129903e1f022d274c9c59a",
+            "22a9fceb2931837c0b9668f8c8cb74aa4de0c9b7",
+            "5c78e17a0f034f5a7a1b6afadbb88e86b9101a9b",
+            "e365f3b68b2c066d624fe32be576ca75ee418e78",
+            "aed7edef71d41b12f2445798bb0a93c811afd448",
+            "be71e38e119ad1e6c18b9bb16f70a9ede782912d",
+            "de4b74ac2a34da2ca54d3169f7971c38c9d7a216",
+            "12b83b268e177ee5dfd4fd2eba4de8de9016d8cb",
+            "39c9aef3b6907bf5709cca9a09a66e15ebcce507",
+            "71ce8e41a3cc7a1cd6a550348ab4d5a85afe1e8c",
+            "0d04bde6b546bbe5a5c4d3f339d0cdebed96c968",
+            "878b434bfd795b35791fde82b6320d8473648548",
+            "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
+            "5afe0b7b63857c4e39a9eaf15a79996cbdd9ceb7",
+            "be21435e28dd5bfc310a6dca1f5af998efcddc5c",
+            "8bb2a7d623d667696f9f5eee20347867ae0e4596",
+            "0afe6cffcd08a8e2cf469583ec458507a4ff31ea",
+            "7f0eac194eb26d0ac6bba6e6e214eba52e0cc486",
+            "cc94df8fbcc4dabccf327ab2c161ceb510bdee1f",
+            "1acf0c8db1d868b4751f8594b423f37c2db07d20",
+            "8c1b09c4ecb4ec1083c100eb94c8b1263ea995ad",
+            "dfa96a2da6dc983ff880597bf0c33c44d39e7b78",
+            "c2a6200709a663a1126b3b86cf559919bc9a9a24",
+            "ba1ebbdf91f8bcb1bb6d9b500675519a16f9abaf",
+            "a9d2f1c251dbcdf8572c0fdba040a99a98be8170",
+            "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63",
+            "87f465285df15813935cb6498c24aade62c879f4"
+          ],
+          "children": []
+        },
+        {
+          "id": "b4bcd699-54d0-483c-9b61-55eb66bb90b7",
+          "name": "クエリ結果セットの列定義・行データのデコード",
+          "description": "結果セットの列定義をFieldPacketとして読み取り、パケット末尾に達していない場合は任意のdefault値も読み取る。EOFパケットから警告数や状態フラグを解析し、列定義に含まれる列名に対応づけてRowDataPacketの行データをデコードする。型キャストが無効な場合は列の値を長さ付き文字列として読み取る。型キャストが有効な場合、BIT型の値は長さ付きバッファとして読み込み、変換せずBufferとして返す。STRING、VAR_STRING、BLOB型でBINARY_FLAGが設定された列の値は長さ付きバッファとして読み取り、それ以外の列は型に応じた処理を行う。Protocolはパケット種別を選択し、RowDataPacketはQueryシーケンスから列情報を渡されて解析される。",
+          "files": [
+            "lib/protocol/Parser.js",
+            "lib/protocol/Protocol.js",
+            "lib/protocol/constants/field_flags.js",
+            "lib/protocol/packets/EofPacket.js",
+            "lib/protocol/packets/FieldPacket.js",
+            "lib/protocol/packets/RowDataPacket.js",
+            "lib/protocol/sequences/Query.js",
+            "lib/protocol/sequences/Sequence.js"
+          ],
+          "shas": [
+            "ee2b032016d5c8824c257a7f9f5e8f04eb68977b",
+            "c507147eddbdbc37f86d1ed85c1d93c6db7e1a42",
+            "096c3d8feb34b9de8c18527a504bcaf91f371af5",
+            "c462fb4a0d6c709e7f43dcaec8bada97cd8e07f5",
+            "94e7712aae3788b3efeb3c1c36bc034119320925",
+            "d86a80dc7ce40668c7a66a091b24f81ade310eb9",
+            "2769ef158424668e1056264b1f04efe9bd967e22",
+            "f6604673827ece3ab12efbcd3ac7424815e73ccf",
+            "830d0bf07f00956eb5517c745108ebb985217d1d",
+            "6faa9a0fcb135e2029e5b6701e77189480918f75",
+            "47379b4cda1103fc36cd4b66c6de17c6a3dd4427",
+            "6dd64aca9daeb43d56e26429456cd557138a40de",
+            "4134beef144683074b6fad41cb26b55f779e950e",
+            "123843ec5487ad76d97f3aa516cb6dd26fac24d1",
+            "9406edf81b79e6ff114a41f7369c50209eb34386",
+            "58e16dbe0dfe4ce4cc7e5e10a880e1511794a978",
+            "324961c7926115e7110de943385f308f818f9e40",
             "abe9bcde8c830c856ff7b53259001c7bfdd55c43",
             "b6fd43935488ceaea5129903e1f022d274c9c59a",
             "22a9fceb2931837c0b9668f8c8cb74aa4de0c9b7",
@@ -865,19 +1507,11 @@
             "0d04bde6b546bbe5a5c4d3f339d0cdebed96c968",
             "878b434bfd795b35791fde82b6320d8473648548",
             "41a2fd0bc95daf66edd0d2e2d4b03efbc7bbcdf3",
-            "1ff2382477b54226500e992e2625ada5d1054d3f",
-            "9a2638eedb47bde11de42d0df567d3ff849203d7",
             "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
             "5afe0b7b63857c4e39a9eaf15a79996cbdd9ceb7",
             "4ac13bde586aec657d2894b9ef7fbae1b6c7e46d",
             "7bdb72c85b0bda821701f759533c1505ce68e849",
-            "5e50c0f726ac58341eb63c00ceabb45d28158938",
-            "10840109ff3a5d5b9e06e3fc69f7fb7cc6754e6e",
-            "dac5a8fd6d4b27f91db41f7ed015e5027f98ba08",
-            "e7be9c36bb32d0774099d52df5ec652ad26dfba9",
-            "6c8d28c57063d4bcb9e47fb6a658f51c8c8ca41f",
             "be21435e28dd5bfc310a6dca1f5af998efcddc5c",
-            "8ab54c6220aba12a2079acd82dc9be25de4eca4a",
             "8bb2a7d623d667696f9f5eee20347867ae0e4596",
             "0afe6cffcd08a8e2cf469583ec458507a4ff31ea",
             "7f0eac194eb26d0ac6bba6e6e214eba52e0cc486",
@@ -889,129 +1523,178 @@
             "c2a6200709a663a1126b3b86cf559919bc9a9a24",
             "ba1ebbdf91f8bcb1bb6d9b500675519a16f9abaf",
             "a9d2f1c251dbcdf8572c0fdba040a99a98be8170",
+            "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63",
+            "87f465285df15813935cb6498c24aade62c879f4"
+          ],
+          "children": []
+        },
+        {
+          "id": "5a804249-42a4-48a4-a35e-2cc0f89c07a1",
+          "name": "Protocolの双方向ストリーム転送",
+          "description": "ProtocolをNode.jsの読み取り可能かつ書き込み可能なStreamとして扱う。受信データをwrite()でパーサーへ渡し、パーサー処理が成功した場合はtrueを返す。処理中に例外が発生した場合は例外を捕捉し、既存のerr.codeを保持し、設定されていない場合はerr.codeにPROTOCOL_PARSER_EXCEPTIONを設定する。err.fatalにはtrueを設定して共通のエラー振り分けへ通知し、falseを返す。生成したパケットバッファは読み取り可能ストリームとして出力し、接続先ソケットとの双方向のpipe転送に利用できる。",
+          "files": [
+            "lib/Connection.js",
+            "lib/protocol/Protocol.js"
+          ],
+          "shas": [
+            "c462fb4a0d6c709e7f43dcaec8bada97cd8e07f5",
+            "94e7712aae3788b3efeb3c1c36bc034119320925",
+            "bc6632bf8f65922d2bc7fa7e13b6ae7e77b1fc1e",
+            "d86a80dc7ce40668c7a66a091b24f81ade310eb9",
+            "2769ef158424668e1056264b1f04efe9bd967e22",
+            "f6604673827ece3ab12efbcd3ac7424815e73ccf",
+            "830d0bf07f00956eb5517c745108ebb985217d1d",
+            "0308ce188790759ed2acb0b486bc32bee71df3a5",
+            "bd419c45c022289dfe906ace6be6b4fb038d8ca9",
+            "6faa9a0fcb135e2029e5b6701e77189480918f75",
+            "47379b4cda1103fc36cd4b66c6de17c6a3dd4427",
+            "123843ec5487ad76d97f3aa516cb6dd26fac24d1",
+            "58e16dbe0dfe4ce4cc7e5e10a880e1511794a978",
+            "324961c7926115e7110de943385f308f818f9e40",
+            "abe9bcde8c830c856ff7b53259001c7bfdd55c43",
+            "b6fd43935488ceaea5129903e1f022d274c9c59a",
+            "22a9fceb2931837c0b9668f8c8cb74aa4de0c9b7",
+            "5c78e17a0f034f5a7a1b6afadbb88e86b9101a9b",
+            "e365f3b68b2c066d624fe32be576ca75ee418e78",
+            "aed7edef71d41b12f2445798bb0a93c811afd448",
+            "be71e38e119ad1e6c18b9bb16f70a9ede782912d",
+            "de4b74ac2a34da2ca54d3169f7971c38c9d7a216",
+            "39c9aef3b6907bf5709cca9a09a66e15ebcce507",
+            "71ce8e41a3cc7a1cd6a550348ab4d5a85afe1e8c",
+            "0d04bde6b546bbe5a5c4d3f339d0cdebed96c968",
+            "878b434bfd795b35791fde82b6320d8473648548",
+            "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
+            "8bb2a7d623d667696f9f5eee20347867ae0e4596",
+            "0afe6cffcd08a8e2cf469583ec458507a4ff31ea",
+            "7f0eac194eb26d0ac6bba6e6e214eba52e0cc486",
+            "cc94df8fbcc4dabccf327ab2c161ceb510bdee1f",
+            "1acf0c8db1d868b4751f8594b423f37c2db07d20",
+            "8c1b09c4ecb4ec1083c100eb94c8b1263ea995ad",
+            "dfa96a2da6dc983ff880597bf0c33c44d39e7b78",
+            "c2a6200709a663a1126b3b86cf559919bc9a9a24",
+            "ba1ebbdf91f8bcb1bb6d9b500675519a16f9abaf",
+            "a9d2f1c251dbcdf8572c0fdba040a99a98be8170",
             "ba2e34fbb4937845fb83fc4874672fb1ec6fc169",
+            "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63",
+            "87f465285df15813935cb6498c24aade62c879f4"
+          ],
+          "children": []
+        },
+        {
+          "id": "d1a9bc83-50a6-4b21-8b9d-2d64c91e7f30",
+          "name": "Protocolによるカスタムパーサー指定",
+          "description": "Protocolの初期化時にoptions.parserを指定しても、その指定されたパーサーは使用されない。Protocolは常に新しいParserを生成し、packetParserコールバックを渡してパケット処理を接続するため、カスタムパーサーを指定する機能は利用できない。",
+          "files": [
+            "lib/protocol/Protocol.js"
+          ],
+          "shas": [
+            "d86a80dc7ce40668c7a66a091b24f81ade310eb9",
+            "2769ef158424668e1056264b1f04efe9bd967e22",
+            "f6604673827ece3ab12efbcd3ac7424815e73ccf",
+            "830d0bf07f00956eb5517c745108ebb985217d1d",
+            "6faa9a0fcb135e2029e5b6701e77189480918f75",
+            "47379b4cda1103fc36cd4b66c6de17c6a3dd4427",
+            "123843ec5487ad76d97f3aa516cb6dd26fac24d1",
+            "58e16dbe0dfe4ce4cc7e5e10a880e1511794a978",
+            "324961c7926115e7110de943385f308f818f9e40",
+            "abe9bcde8c830c856ff7b53259001c7bfdd55c43",
+            "b6fd43935488ceaea5129903e1f022d274c9c59a",
+            "22a9fceb2931837c0b9668f8c8cb74aa4de0c9b7",
+            "5c78e17a0f034f5a7a1b6afadbb88e86b9101a9b",
+            "e365f3b68b2c066d624fe32be576ca75ee418e78",
+            "aed7edef71d41b12f2445798bb0a93c811afd448",
+            "be71e38e119ad1e6c18b9bb16f70a9ede782912d",
+            "de4b74ac2a34da2ca54d3169f7971c38c9d7a216",
+            "39c9aef3b6907bf5709cca9a09a66e15ebcce507",
+            "71ce8e41a3cc7a1cd6a550348ab4d5a85afe1e8c",
+            "0d04bde6b546bbe5a5c4d3f339d0cdebed96c968",
+            "8bb2a7d623d667696f9f5eee20347867ae0e4596",
+            "0afe6cffcd08a8e2cf469583ec458507a4ff31ea",
+            "7f0eac194eb26d0ac6bba6e6e214eba52e0cc486",
+            "cc94df8fbcc4dabccf327ab2c161ceb510bdee1f",
+            "1acf0c8db1d868b4751f8594b423f37c2db07d20",
+            "8c1b09c4ecb4ec1083c100eb94c8b1263ea995ad",
+            "dfa96a2da6dc983ff880597bf0c33c44d39e7b78",
+            "c2a6200709a663a1126b3b86cf559919bc9a9a24",
+            "ba1ebbdf91f8bcb1bb6d9b500675519a16f9abaf",
+            "a9d2f1c251dbcdf8572c0fdba040a99a98be8170",
+            "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63",
+            "87f465285df15813935cb6498c24aade62c879f4"
+          ],
+          "children": []
+        },
+        {
+          "id": "5f1d0137-4697-4cd2-a860-8ca6ea46d45e",
+          "name": "プロトコル設定の既定値管理",
+          "description": "Protocolの生成時に、options.configが未指定またはfalsyの場合は空のオブジェクトを設定として保持する。これにより、設定がない場合でも後続処理で設定値を参照できる。",
+          "files": [
+            "lib/protocol/Protocol.js"
+          ],
+          "shas": [
+            "8c1b09c4ecb4ec1083c100eb94c8b1263ea995ad",
+            "dfa96a2da6dc983ff880597bf0c33c44d39e7b78",
+            "c2a6200709a663a1126b3b86cf559919bc9a9a24",
+            "ba1ebbdf91f8bcb1bb6d9b500675519a16f9abaf",
+            "a9d2f1c251dbcdf8572c0fdba040a99a98be8170",
+            "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63",
+            "87f465285df15813935cb6498c24aade62c879f4"
+          ],
+          "children": []
+        },
+        {
+          "id": "ba5c0e8a-10d6-4f37-93d4-f6b97ed31d0b",
+          "name": "Protocolのエラー振り分けと保留シーケンスへの通知",
+          "description": "Protocolはシーケンスのerrorイベント、ネットワークエラー、およびwrite()内で捕捉したプロトコル処理エラーを共通の振り分け処理で扱う。プロトコル処理中に発生した例外では既存のerr.codeを保持し、設定されていない場合はPROTOCOL_PARSER_EXCEPTIONを設定してfatal=trueとする。シーケンスのエラーハンドラー有無はSequenceが判定し、コールバックを専用メソッドで問い合わせるのではなく、_callbackを直接評価するか、errorリスナー数が1を超えるかで判定する。この判定は通常の条件分岐では真偽値として機能するが、_callbackが設定されている場合は厳密な真偽値ではなくコールバック値自体を返す。ハンドラーがある場合は、致命的エラーを含め、キュー内のシーケンスをエラー付きで終了してシーケンス側へ通知する。最初の致命的エラーは記録され、以降の致命・非致命を問わないエラーは委譲されない。最初の致命的エラー自体は既存の条件に従って処理される。致命的エラーは保留中のシーケンスにエラーハンドラーがない場合、unhandledErrorイベントを介して上位へ通知される。致命的なエラーを委譲する際にはcloseイベントも発行し、ストリームを利用する側が終了を検知できるようにする。非致命的なエラーもシーケンス側で処理できない場合はunhandledErrorイベントで通知する。通常のerrorイベントではなくunhandledErrorイベントをConnectionが受け取ることで、ソケットとProtocol間のストリームを不必要に破棄しない。",
+          "files": [
+            "lib/protocol/Protocol.js",
+            "lib/protocol/sequences/Sequence.js"
+          ],
+          "shas": [
+            "94e7712aae3788b3efeb3c1c36bc034119320925",
+            "d86a80dc7ce40668c7a66a091b24f81ade310eb9",
+            "2769ef158424668e1056264b1f04efe9bd967e22",
+            "f6604673827ece3ab12efbcd3ac7424815e73ccf",
+            "830d0bf07f00956eb5517c745108ebb985217d1d",
+            "6faa9a0fcb135e2029e5b6701e77189480918f75",
+            "47379b4cda1103fc36cd4b66c6de17c6a3dd4427",
+            "123843ec5487ad76d97f3aa516cb6dd26fac24d1",
+            "58e16dbe0dfe4ce4cc7e5e10a880e1511794a978",
+            "324961c7926115e7110de943385f308f818f9e40",
+            "abe9bcde8c830c856ff7b53259001c7bfdd55c43",
+            "b6fd43935488ceaea5129903e1f022d274c9c59a",
+            "22a9fceb2931837c0b9668f8c8cb74aa4de0c9b7",
+            "5c78e17a0f034f5a7a1b6afadbb88e86b9101a9b",
+            "e365f3b68b2c066d624fe32be576ca75ee418e78",
+            "aed7edef71d41b12f2445798bb0a93c811afd448",
+            "be71e38e119ad1e6c18b9bb16f70a9ede782912d",
+            "de4b74ac2a34da2ca54d3169f7971c38c9d7a216",
+            "12b83b268e177ee5dfd4fd2eba4de8de9016d8cb",
+            "39c9aef3b6907bf5709cca9a09a66e15ebcce507",
+            "71ce8e41a3cc7a1cd6a550348ab4d5a85afe1e8c",
+            "0d04bde6b546bbe5a5c4d3f339d0cdebed96c968",
+            "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
+            "8bb2a7d623d667696f9f5eee20347867ae0e4596",
+            "0afe6cffcd08a8e2cf469583ec458507a4ff31ea",
+            "7f0eac194eb26d0ac6bba6e6e214eba52e0cc486",
+            "cc94df8fbcc4dabccf327ab2c161ceb510bdee1f",
+            "1acf0c8db1d868b4751f8594b423f37c2db07d20",
+            "8c1b09c4ecb4ec1083c100eb94c8b1263ea995ad",
+            "dfa96a2da6dc983ff880597bf0c33c44d39e7b78",
+            "c2a6200709a663a1126b3b86cf559919bc9a9a24",
+            "ba1ebbdf91f8bcb1bb6d9b500675519a16f9abaf",
+            "a9d2f1c251dbcdf8572c0fdba040a99a98be8170",
             "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63",
             "87f465285df15813935cb6498c24aade62c879f4"
           ],
           "children": [
             {
-              "id": "65ec521c-cf56-4c4c-a994-6d982b342b82",
-              "name": "受信プロトコルパケットの解析と通知",
-              "description": "受信バッファとパケットヘッダーを解析し、パケット型を判別して処理中のシーケンスへ振り分ける。既知の種別に該当しないパケットでは、先頭バイトの値を含むエラーを発生させる。解析例外をエラーとして扱い、Parserは数値、バッファ、文字列などを読み取る。",
-              "files": [
-                "lib/Connection.js",
-                "lib/MysqlConnection.js",
-                "lib/protocol/PacketHeader.js",
-                "lib/protocol/Parser.js",
-                "lib/protocol/Protocol.js",
-                "lib/protocol/packets/HandshakeInitializationPacket.js",
-                "test/unit/protocol/test-Parser.js"
-              ],
-              "shas": [
-                "61b94ee0ab689327e25c8febf94cbae09a9ec3ce",
-                "66a39cfccd03821ede537a33aacb81eb4cc5e8fa",
-                "6fba3418f36c51483107b3a81d16857cf213dff0",
-                "ee2b032016d5c8824c257a7f9f5e8f04eb68977b",
-                "c507147eddbdbc37f86d1ed85c1d93c6db7e1a42",
-                "096c3d8feb34b9de8c18527a504bcaf91f371af5",
-                "d65565153160399c41f60090339424ad0ae20e89",
-                "e44d0fd452a6f38f172c5819b66871057a4f8cd5",
-                "b251b2ffe99a5baed50b917afca9b6b5f95e9a77",
-                "c462fb4a0d6c709e7f43dcaec8bada97cd8e07f5",
-                "94e7712aae3788b3efeb3c1c36bc034119320925",
-                "bc6632bf8f65922d2bc7fa7e13b6ae7e77b1fc1e",
-                "4a74bd22a986ef97b35f643c42f7fdcee27d13ca",
-                "d86a80dc7ce40668c7a66a091b24f81ade310eb9",
-                "2769ef158424668e1056264b1f04efe9bd967e22",
-                "f6604673827ece3ab12efbcd3ac7424815e73ccf",
-                "830d0bf07f00956eb5517c745108ebb985217d1d",
-                "45be6f8ac5dc5de7187d5098ef219107018777ce",
-                "1c2f5dd86fe938ffea60f67f8290e002bbdbda59",
-                "0308ce188790759ed2acb0b486bc32bee71df3a5",
-                "bd419c45c022289dfe906ace6be6b4fb038d8ca9",
-                "c18f68ce833ffa45a1df1e2a7f8b7f9f24195d77",
-                "6faa9a0fcb135e2029e5b6701e77189480918f75",
-                "47379b4cda1103fc36cd4b66c6de17c6a3dd4427",
-                "2c99ed843fb99479055c262b58500f926a17d801",
-                "5113f51235f3eb297332cd8e470a291e1b243207",
-                "123843ec5487ad76d97f3aa516cb6dd26fac24d1",
-                "58e16dbe0dfe4ce4cc7e5e10a880e1511794a978",
-                "324961c7926115e7110de943385f308f818f9e40",
-                "abe9bcde8c830c856ff7b53259001c7bfdd55c43",
-                "b6fd43935488ceaea5129903e1f022d274c9c59a",
-                "22a9fceb2931837c0b9668f8c8cb74aa4de0c9b7",
-                "5c78e17a0f034f5a7a1b6afadbb88e86b9101a9b",
-                "e365f3b68b2c066d624fe32be576ca75ee418e78",
-                "aed7edef71d41b12f2445798bb0a93c811afd448",
-                "be71e38e119ad1e6c18b9bb16f70a9ede782912d",
-                "de4b74ac2a34da2ca54d3169f7971c38c9d7a216",
-                "39c9aef3b6907bf5709cca9a09a66e15ebcce507",
-                "71ce8e41a3cc7a1cd6a550348ab4d5a85afe1e8c",
-                "0d04bde6b546bbe5a5c4d3f339d0cdebed96c968",
-                "878b434bfd795b35791fde82b6320d8473648548",
-                "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
-                "5afe0b7b63857c4e39a9eaf15a79996cbdd9ceb7",
-                "be21435e28dd5bfc310a6dca1f5af998efcddc5c",
-                "8bb2a7d623d667696f9f5eee20347867ae0e4596",
-                "0afe6cffcd08a8e2cf469583ec458507a4ff31ea",
-                "7f0eac194eb26d0ac6bba6e6e214eba52e0cc486",
-                "cc94df8fbcc4dabccf327ab2c161ceb510bdee1f",
-                "1acf0c8db1d868b4751f8594b423f37c2db07d20",
-                "8c1b09c4ecb4ec1083c100eb94c8b1263ea995ad",
-                "dfa96a2da6dc983ff880597bf0c33c44d39e7b78",
-                "c2a6200709a663a1126b3b86cf559919bc9a9a24",
-                "ba1ebbdf91f8bcb1bb6d9b500675519a16f9abaf",
-                "a9d2f1c251dbcdf8572c0fdba040a99a98be8170",
-                "ba2e34fbb4937845fb83fc4874672fb1ec6fc169",
-                "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63",
-                "87f465285df15813935cb6498c24aade62c879f4"
-              ],
-              "children": [
-                {
-                  "id": "de6e05ac-75a1-4da9-891a-1539c144bb73",
-                  "name": "長さ付きバイナリデータの読み取り",
-                  "description": "長さ付きプロトコルデータを文字列に変換せずBufferとして読み取り、長さがNULLの場合はnullを返す。",
-                  "files": [
-                    "lib/protocol/Parser.js"
-                  ],
-                  "shas": [
-                    "5afe0b7b63857c4e39a9eaf15a79996cbdd9ceb7",
-                    "be21435e28dd5bfc310a6dca1f5af998efcddc5c",
-                    "8bb2a7d623d667696f9f5eee20347867ae0e4596"
-                  ],
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "b4df6842-2157-467f-b85c-26bb46b86228",
-              "name": "プロトコルのReadable／Writable Streamインターフェース",
-              "description": "ProtocolをReadableかつWritableなStreamとして扱い、送信データの出力と受信バッファーへの書き込みを行う。致命的なプロトコルエラーが発生した場合はcloseイベントを発行し、パイプ先のストリームやcloseイベントのリスナーへ終了を通知する。",
+              "id": "81cb97d6-5ea5-4fd0-9c49-28e8f8d1f4a7",
+              "name": "エラー委譲処理に関する文書",
+              "description": "Protocolのエラーを通常のerrorイベントではなくunhandledErrorイベントに委譲する理由を説明する文書。通常のerrorイベントはsocketとProtocolの間のパイプを破棄するため望ましくないが、fatalな例外の場合はその限りではないことを記載する。",
               "files": [
                 "lib/protocol/Protocol.js"
               ],
               "shas": [
-                "c462fb4a0d6c709e7f43dcaec8bada97cd8e07f5",
-                "94e7712aae3788b3efeb3c1c36bc034119320925",
-                "d86a80dc7ce40668c7a66a091b24f81ade310eb9",
-                "2769ef158424668e1056264b1f04efe9bd967e22",
-                "f6604673827ece3ab12efbcd3ac7424815e73ccf",
-                "830d0bf07f00956eb5517c745108ebb985217d1d",
-                "6faa9a0fcb135e2029e5b6701e77189480918f75",
-                "47379b4cda1103fc36cd4b66c6de17c6a3dd4427",
-                "123843ec5487ad76d97f3aa516cb6dd26fac24d1",
-                "58e16dbe0dfe4ce4cc7e5e10a880e1511794a978",
-                "324961c7926115e7110de943385f308f818f9e40",
-                "abe9bcde8c830c856ff7b53259001c7bfdd55c43",
-                "b6fd43935488ceaea5129903e1f022d274c9c59a",
-                "22a9fceb2931837c0b9668f8c8cb74aa4de0c9b7",
-                "5c78e17a0f034f5a7a1b6afadbb88e86b9101a9b",
-                "e365f3b68b2c066d624fe32be576ca75ee418e78",
-                "aed7edef71d41b12f2445798bb0a93c811afd448",
-                "be71e38e119ad1e6c18b9bb16f70a9ede782912d",
-                "de4b74ac2a34da2ca54d3169f7971c38c9d7a216",
-                "39c9aef3b6907bf5709cca9a09a66e15ebcce507",
-                "71ce8e41a3cc7a1cd6a550348ab4d5a85afe1e8c",
                 "0d04bde6b546bbe5a5c4d3f339d0cdebed96c968",
                 "8bb2a7d623d667696f9f5eee20347867ae0e4596",
                 "0afe6cffcd08a8e2cf469583ec458507a4ff31ea",
@@ -1023,611 +1706,443 @@
                 "c2a6200709a663a1126b3b86cf559919bc9a9a24",
                 "ba1ebbdf91f8bcb1bb6d9b500675519a16f9abaf",
                 "a9d2f1c251dbcdf8572c0fdba040a99a98be8170",
-                "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63",
-                "87f465285df15813935cb6498c24aade62c879f4"
-              ],
-              "children": []
-            },
-            {
-              "id": "a86f9416-847f-4e3d-a12d-7744cb456c9a",
-              "name": "Protocolの設定未指定時の既定値処理",
-              "description": "Protocolの設定としてoptions.configが未指定またはfalsyの場合、内部設定を空のオブジェクトにする。",
-              "files": [
-                "lib/protocol/Protocol.js"
-              ],
-              "shas": [
-                "8c1b09c4ecb4ec1083c100eb94c8b1263ea995ad",
-                "dfa96a2da6dc983ff880597bf0c33c44d39e7b78",
-                "c2a6200709a663a1126b3b86cf559919bc9a9a24",
-                "ba1ebbdf91f8bcb1bb6d9b500675519a16f9abaf",
-                "a9d2f1c251dbcdf8572c0fdba040a99a98be8170",
-                "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63",
-                "87f465285df15813935cb6498c24aade62c879f4"
-              ],
-              "children": []
-            },
-            {
-              "id": "4d85b7e1-fcb8-4f76-b8c4-057a935a1b66",
-              "name": "MySQLプロトコル定数の参照",
-              "description": "接続フラグ、コマンド、文字セット、フィールド型、属性フラグ、サーバーエラー番号などの定数を提供する。",
-              "files": [
-                "lib/Constants.js",
-                "lib/protocol/constants/errors.js",
-                "lib/protocol/constants/field_flags.js",
-                "lib/protocol/constants/types.js"
-              ],
-              "shas": [
-                "66a39cfccd03821ede537a33aacb81eb4cc5e8fa",
-                "9406edf81b79e6ff114a41f7369c50209eb34386",
-                "41a2fd0bc95daf66edd0d2e2d4b03efbc7bbcdf3",
-                "1ff2382477b54226500e992e2625ada5d1054d3f",
-                "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
-                "5afe0b7b63857c4e39a9eaf15a79996cbdd9ceb7",
-                "8bb2a7d623d667696f9f5eee20347867ae0e4596"
-              ],
-              "children": [
-                {
-                  "id": "f96d56d9-6b58-4a2b-8b91-166a5c72b203",
-                  "name": "MySQLエラーコード定数の生成ツール",
-                  "description": "MySQLのエラーメッセージ定義からエラー番号とコード名のJavaScript定数ファイルを生成する。",
-                  "files": [
-                    "lib/protocol/constants/errors.js",
-                    "tool/generate-error-constants.js"
-                  ],
-                  "shas": [
-                    "9406edf81b79e6ff114a41f7369c50209eb34386",
-                    "8bb2a7d623d667696f9f5eee20347867ae0e4596"
-                  ],
-                  "children": []
-                },
-                {
-                  "id": "f8db48e9-27c1-4987-aafe-55e61a0e2866",
-                  "name": "MySQLプロトコル型コードの説明文書",
-                  "description": "準備済みステートメント型コードの参照先と、型コードに対応するMySQL型名などをコードコメントで説明する。",
-                  "files": [
-                    "lib/protocol/constants/types.js"
-                  ],
-                  "shas": [
-                    "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
-                    "8bb2a7d623d667696f9f5eee20347867ae0e4596"
-                  ],
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "2d27953a-4700-40e1-ad2c-8d3726ca194c",
-              "name": "MySQLプロトコルパケットの組み立て",
-              "description": "パケットヘッダーとペイロードを構成し、数値、文字列、バッファなどをプロトコル形式で書き込む。",
-              "files": [
-                "lib/protocol/PacketWriter.js",
-                "lib/protocol/Protocol.js",
-                "lib/protocol/packets/ClientAuthenticationPacket.js",
-                "lib/protocol/packets/ComQueryPacket.js",
-                "lib/protocol/sequences/Sequence.js"
-              ],
-              "shas": [
-                "66a39cfccd03821ede537a33aacb81eb4cc5e8fa",
-                "6fba3418f36c51483107b3a81d16857cf213dff0",
-                "ee2b032016d5c8824c257a7f9f5e8f04eb68977b",
-                "096c3d8feb34b9de8c18527a504bcaf91f371af5",
-                "2d303c0c34f32dc679e23ae53cc53e453e07fb24",
-                "abe9bcde8c830c856ff7b53259001c7bfdd55c43",
-                "8bb2a7d623d667696f9f5eee20347867ae0e4596",
-                "7f0eac194eb26d0ac6bba6e6e214eba52e0cc486",
-                "cc94df8fbcc4dabccf327ab2c161ceb510bdee1f",
-                "1acf0c8db1d868b4751f8594b423f37c2db07d20",
-                "d956384b8ea22c86c71bb9063fd74f04e8d97360",
-                "8c1b09c4ecb4ec1083c100eb94c8b1263ea995ad",
-                "dfa96a2da6dc983ff880597bf0c33c44d39e7b78",
-                "c2a6200709a663a1126b3b86cf559919bc9a9a24",
-                "ba1ebbdf91f8bcb1bb6d9b500675519a16f9abaf",
-                "a9d2f1c251dbcdf8572c0fdba040a99a98be8170",
-                "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63",
-                "87f465285df15813935cb6498c24aade62c879f4"
-              ],
-              "children": [
-                {
-                  "id": "b92c4c0b-1d8a-49e9-b691-44bdba71ced1",
-                  "name": "長さ付き文字列のプロトコル符号化",
-                  "description": "文字列をUTF-8のバイト長と内容の組として書き込む。nullやundefinedなどの値も定められた形式で符号化する。",
-                  "files": [
-                    "lib/protocol/PacketWriter.js"
-                  ],
-                  "shas": [
-                    "096c3d8feb34b9de8c18527a504bcaf91f371af5",
-                    "abe9bcde8c830c856ff7b53259001c7bfdd55c43",
-                    "8bb2a7d623d667696f9f5eee20347867ae0e4596"
-                  ],
-                  "children": []
-                },
-                {
-                  "id": "c77e5a4a-9e20-44af-8ba9-92fbd7d53dad",
-                  "name": "結果セット構成パケットのプロトコル書き出し",
-                  "description": "結果セットヘッダー、フィールド定義、EOFパケットをプロトコル形式で書き出す。",
-                  "files": [],
-                  "shas": [
-                    "096c3d8feb34b9de8c18527a504bcaf91f371af5",
-                    "2d303c0c34f32dc679e23ae53cc53e453e07fb24",
-                    "8bb2a7d623d667696f9f5eee20347867ae0e4596",
-                    "d956384b8ea22c86c71bb9063fd74f04e8d97360"
-                  ],
-                  "children": [
-                    {
-                      "id": "16559dbc-bb69-466d-87f3-e9ad469ab754",
-                      "name": "EOFパケットのプロトコル書き出し",
-                      "description": "EOFマーカーと警告数を書き出し、ステータスフラグを2バイトで符号化して16ビット分をパケットに含める。",
-                      "files": [
-                        "lib/protocol/packets/EofPacket.js"
-                      ],
-                      "shas": [
-                        "096c3d8feb34b9de8c18527a504bcaf91f371af5",
-                        "8bb2a7d623d667696f9f5eee20347867ae0e4596",
-                        "d956384b8ea22c86c71bb9063fd74f04e8d97360"
-                      ],
-                      "children": []
-                    },
-                    {
-                      "id": "286da38b-fd6b-4f45-96a8-4464a75f09fd",
-                      "name": "フィールド定義パケットのプロトコル書き出し",
-                      "description": "カタログ、データベース、テーブル、カラム名、文字セット、型、フラグなどのフィールド定義を書き出す。",
-                      "files": [],
-                      "shas": [
-                        "2d303c0c34f32dc679e23ae53cc53e453e07fb24",
-                        "8bb2a7d623d667696f9f5eee20347867ae0e4596"
-                      ],
-                      "children": []
-                    },
-                    {
-                      "id": "3492f789-0859-4c1f-ae29-61f0c21567d4",
-                      "name": "結果セットヘッダーパケットのプロトコル書き出し",
-                      "description": "fieldCountと、指定された場合はextraを長さ付き数値として書き出す。",
-                      "files": [
-                        "lib/protocol/packets/ResultSetHeaderPacket.js"
-                      ],
-                      "shas": [
-                        "096c3d8feb34b9de8c18527a504bcaf91f371af5",
-                        "8bb2a7d623d667696f9f5eee20347867ae0e4596"
-                      ],
-                      "children": []
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "id": "b6e9c946-4f63-47c4-9815-e323bc7e79cc",
-              "name": "SQL応答の基本パケット判別と解析",
-              "description": "OK、Error、結果セットヘッダーなどを判別して解析し、応答内容をシーケンスへ渡す。サーバーエラーをErrorに変換し、結果セットの列定義や行データの解析は子機能に委ねる。",
-              "files": [
-                "lib/protocol/Protocol.js",
-                "lib/protocol/constants/errors.js",
-                "lib/protocol/packets/ErrorPacket.js",
-                "lib/protocol/packets/OkPacket.js",
-                "lib/protocol/packets/ResultSetHeaderPacket.js",
-                "lib/protocol/sequences/Query.js",
-                "lib/protocol/sequences/Sequence.js"
-              ],
-              "shas": [
-                "6fba3418f36c51483107b3a81d16857cf213dff0",
-                "ee2b032016d5c8824c257a7f9f5e8f04eb68977b",
-                "c507147eddbdbc37f86d1ed85c1d93c6db7e1a42",
-                "096c3d8feb34b9de8c18527a504bcaf91f371af5",
-                "c462fb4a0d6c709e7f43dcaec8bada97cd8e07f5",
-                "94e7712aae3788b3efeb3c1c36bc034119320925",
-                "d86a80dc7ce40668c7a66a091b24f81ade310eb9",
-                "2769ef158424668e1056264b1f04efe9bd967e22",
-                "f6604673827ece3ab12efbcd3ac7424815e73ccf",
-                "ffff7bb355f69b96d16881cc0603eff2a73d7ea8",
-                "830d0bf07f00956eb5517c745108ebb985217d1d",
-                "6faa9a0fcb135e2029e5b6701e77189480918f75",
-                "47379b4cda1103fc36cd4b66c6de17c6a3dd4427",
-                "6dd64aca9daeb43d56e26429456cd557138a40de",
-                "4134beef144683074b6fad41cb26b55f779e950e",
-                "123843ec5487ad76d97f3aa516cb6dd26fac24d1",
-                "9406edf81b79e6ff114a41f7369c50209eb34386",
-                "58e16dbe0dfe4ce4cc7e5e10a880e1511794a978",
-                "324961c7926115e7110de943385f308f818f9e40",
-                "abe9bcde8c830c856ff7b53259001c7bfdd55c43",
-                "b6fd43935488ceaea5129903e1f022d274c9c59a",
-                "22a9fceb2931837c0b9668f8c8cb74aa4de0c9b7",
-                "5c78e17a0f034f5a7a1b6afadbb88e86b9101a9b",
-                "e365f3b68b2c066d624fe32be576ca75ee418e78",
-                "aed7edef71d41b12f2445798bb0a93c811afd448",
-                "be71e38e119ad1e6c18b9bb16f70a9ede782912d",
-                "de4b74ac2a34da2ca54d3169f7971c38c9d7a216",
-                "12b83b268e177ee5dfd4fd2eba4de8de9016d8cb",
-                "39c9aef3b6907bf5709cca9a09a66e15ebcce507",
-                "71ce8e41a3cc7a1cd6a550348ab4d5a85afe1e8c",
-                "0d04bde6b546bbe5a5c4d3f339d0cdebed96c968",
-                "878b434bfd795b35791fde82b6320d8473648548",
-                "41a2fd0bc95daf66edd0d2e2d4b03efbc7bbcdf3",
-                "1ff2382477b54226500e992e2625ada5d1054d3f",
-                "9a2638eedb47bde11de42d0df567d3ff849203d7",
-                "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
-                "5afe0b7b63857c4e39a9eaf15a79996cbdd9ceb7",
-                "4ac13bde586aec657d2894b9ef7fbae1b6c7e46d",
-                "7bdb72c85b0bda821701f759533c1505ce68e849",
-                "5e50c0f726ac58341eb63c00ceabb45d28158938",
-                "10840109ff3a5d5b9e06e3fc69f7fb7cc6754e6e",
-                "dac5a8fd6d4b27f91db41f7ed015e5027f98ba08",
-                "e7be9c36bb32d0774099d52df5ec652ad26dfba9",
-                "6c8d28c57063d4bcb9e47fb6a658f51c8c8ca41f",
-                "8ab54c6220aba12a2079acd82dc9be25de4eca4a",
-                "8bb2a7d623d667696f9f5eee20347867ae0e4596",
-                "0afe6cffcd08a8e2cf469583ec458507a4ff31ea",
-                "7f0eac194eb26d0ac6bba6e6e214eba52e0cc486",
-                "cc94df8fbcc4dabccf327ab2c161ceb510bdee1f",
-                "1acf0c8db1d868b4751f8594b423f37c2db07d20",
-                "d956384b8ea22c86c71bb9063fd74f04e8d97360",
-                "8c1b09c4ecb4ec1083c100eb94c8b1263ea995ad",
-                "dfa96a2da6dc983ff880597bf0c33c44d39e7b78",
-                "c2a6200709a663a1126b3b86cf559919bc9a9a24",
-                "ba1ebbdf91f8bcb1bb6d9b500675519a16f9abaf",
-                "a9d2f1c251dbcdf8572c0fdba040a99a98be8170",
-                "ba2e34fbb4937845fb83fc4874672fb1ec6fc169",
-                "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63",
-                "87f465285df15813935cb6498c24aade62c879f4"
-              ],
-              "children": [
-                {
-                  "id": "c8963ee5-93de-4240-8f7c-42080e7df356",
-                  "name": "結果セットの列定義・行データ・終端パケット解析",
-                  "description": "列定義、EOF、行データを解析し、クエリ応答では先頭バイトとパケットヘッダーの長さに基づいてEOFパケットと結果行データを判別する。先頭が0xfeのデータについてはヘッダー長が9バイト未満の場合にEOFとして扱い、長さコード付き結果データと区別する。typeCast設定に応じてMySQL値を文字列、数値、Date、Bufferなどへ変換する。",
-                  "files": [
-                    "lib/Config.js",
-                    "lib/Connection.js",
-                    "lib/protocol/Protocol.js",
-                    "lib/protocol/TypeCast.js",
-                    "lib/protocol/constants/field_flags.js",
-                    "lib/protocol/constants/types.js",
-                    "lib/protocol/packets/EofPacket.js",
-                    "lib/protocol/packets/FieldPacket.js",
-                    "lib/protocol/packets/RowDataPacket.js",
-                    "lib/protocol/sequences/Query.js",
-                    "lib/protocol/sequences/Sequence.js",
-                    "test/integration/test-type-cast-numbers.js",
-                    "test/integration/test-type-casting.js"
-                  ],
-                  "shas": [
-                    "ee2b032016d5c8824c257a7f9f5e8f04eb68977b",
-                    "c507147eddbdbc37f86d1ed85c1d93c6db7e1a42",
-                    "096c3d8feb34b9de8c18527a504bcaf91f371af5",
-                    "c462fb4a0d6c709e7f43dcaec8bada97cd8e07f5",
-                    "94e7712aae3788b3efeb3c1c36bc034119320925",
-                    "d86a80dc7ce40668c7a66a091b24f81ade310eb9",
-                    "2769ef158424668e1056264b1f04efe9bd967e22",
-                    "f6604673827ece3ab12efbcd3ac7424815e73ccf",
-                    "830d0bf07f00956eb5517c745108ebb985217d1d",
-                    "6faa9a0fcb135e2029e5b6701e77189480918f75",
-                    "47379b4cda1103fc36cd4b66c6de17c6a3dd4427",
-                    "6dd64aca9daeb43d56e26429456cd557138a40de",
-                    "4134beef144683074b6fad41cb26b55f779e950e",
-                    "123843ec5487ad76d97f3aa516cb6dd26fac24d1",
-                    "9406edf81b79e6ff114a41f7369c50209eb34386",
-                    "58e16dbe0dfe4ce4cc7e5e10a880e1511794a978",
-                    "324961c7926115e7110de943385f308f818f9e40",
-                    "abe9bcde8c830c856ff7b53259001c7bfdd55c43",
-                    "b6fd43935488ceaea5129903e1f022d274c9c59a",
-                    "22a9fceb2931837c0b9668f8c8cb74aa4de0c9b7",
-                    "5c78e17a0f034f5a7a1b6afadbb88e86b9101a9b",
-                    "e365f3b68b2c066d624fe32be576ca75ee418e78",
-                    "aed7edef71d41b12f2445798bb0a93c811afd448",
-                    "be71e38e119ad1e6c18b9bb16f70a9ede782912d",
-                    "de4b74ac2a34da2ca54d3169f7971c38c9d7a216",
-                    "12b83b268e177ee5dfd4fd2eba4de8de9016d8cb",
-                    "39c9aef3b6907bf5709cca9a09a66e15ebcce507",
-                    "71ce8e41a3cc7a1cd6a550348ab4d5a85afe1e8c",
-                    "0d04bde6b546bbe5a5c4d3f339d0cdebed96c968",
-                    "878b434bfd795b35791fde82b6320d8473648548",
-                    "41a2fd0bc95daf66edd0d2e2d4b03efbc7bbcdf3",
-                    "1ff2382477b54226500e992e2625ada5d1054d3f",
-                    "9a2638eedb47bde11de42d0df567d3ff849203d7",
-                    "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
-                    "5afe0b7b63857c4e39a9eaf15a79996cbdd9ceb7",
-                    "4ac13bde586aec657d2894b9ef7fbae1b6c7e46d",
-                    "7bdb72c85b0bda821701f759533c1505ce68e849",
-                    "5e50c0f726ac58341eb63c00ceabb45d28158938",
-                    "10840109ff3a5d5b9e06e3fc69f7fb7cc6754e6e",
-                    "dac5a8fd6d4b27f91db41f7ed015e5027f98ba08",
-                    "e7be9c36bb32d0774099d52df5ec652ad26dfba9",
-                    "6c8d28c57063d4bcb9e47fb6a658f51c8c8ca41f",
-                    "8ab54c6220aba12a2079acd82dc9be25de4eca4a",
-                    "8bb2a7d623d667696f9f5eee20347867ae0e4596",
-                    "0afe6cffcd08a8e2cf469583ec458507a4ff31ea",
-                    "7f0eac194eb26d0ac6bba6e6e214eba52e0cc486",
-                    "cc94df8fbcc4dabccf327ab2c161ceb510bdee1f",
-                    "1acf0c8db1d868b4751f8594b423f37c2db07d20",
-                    "d956384b8ea22c86c71bb9063fd74f04e8d97360",
-                    "8c1b09c4ecb4ec1083c100eb94c8b1263ea995ad",
-                    "dfa96a2da6dc983ff880597bf0c33c44d39e7b78",
-                    "c2a6200709a663a1126b3b86cf559919bc9a9a24",
-                    "ba1ebbdf91f8bcb1bb6d9b500675519a16f9abaf",
-                    "a9d2f1c251dbcdf8572c0fdba040a99a98be8170",
-                    "ba2e34fbb4937845fb83fc4874672fb1ec6fc169",
-                    "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63",
-                    "87f465285df15813935cb6498c24aade62c879f4"
-                  ],
-                  "children": [
-                    {
-                      "id": "c2be2ea8-c13d-4a63-b154-a756704f4a10",
-                      "name": "型変換設定に関する文書",
-                      "description": "READMEでMySQL型とJavaScript値の既定の変換対応、およびtypeCast: falseによる型変換の無効化を説明する。",
-                      "files": [
-                        "Readme.md"
-                      ],
-                      "shas": [
-                        "41a2fd0bc95daf66edd0d2e2d4b03efbc7bbcdf3",
-                        "9a2638eedb47bde11de42d0df567d3ff849203d7",
-                        "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
-                        "5e50c0f726ac58341eb63c00ceabb45d28158938",
-                        "10840109ff3a5d5b9e06e3fc69f7fb7cc6754e6e",
-                        "dac5a8fd6d4b27f91db41f7ed015e5027f98ba08",
-                        "e7be9c36bb32d0774099d52df5ec652ad26dfba9",
-                        "6c8d28c57063d4bcb9e47fb6a658f51c8c8ca41f",
-                        "8bb2a7d623d667696f9f5eee20347867ae0e4596"
-                      ],
-                      "children": []
-                    },
-                    {
-                      "id": "b8ed7444-efad-4d12-a287-f78d12cfd51d",
-                      "name": "BIT型カラム値のBuffer形式での取得",
-                      "description": "BIT型の列値を長さ付きの生データとしてBufferのまま返す。",
-                      "files": [
-                        "lib/protocol/packets/RowDataPacket.js",
-                        "test/integration/test-type-casting.js"
-                      ],
-                      "shas": [
-                        "4ac13bde586aec657d2894b9ef7fbae1b6c7e46d",
-                        "7bdb72c85b0bda821701f759533c1505ce68e849",
-                        "10840109ff3a5d5b9e06e3fc69f7fb7cc6754e6e",
-                        "8bb2a7d623d667696f9f5eee20347867ae0e4596"
-                      ],
-                      "children": []
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "id": "c1c3a969-420c-43a4-a2fc-817d96f685b3",
-              "name": "プロトコルパケットの番号検証と採番",
-              "description": "シーケンス内の送受信パケット番号を管理し、受信番号の検証と255から0への周回を行う。",
-              "files": [
-                "lib/protocol/sequences/Sequence.js"
-              ],
-              "shas": [
-                "47379b4cda1103fc36cd4b66c6de17c6a3dd4427",
-                "2c99ed843fb99479055c262b58500f926a17d801",
-                "6dd64aca9daeb43d56e26429456cd557138a40de",
-                "9406edf81b79e6ff114a41f7369c50209eb34386",
-                "58e16dbe0dfe4ce4cc7e5e10a880e1511794a978",
-                "324961c7926115e7110de943385f308f818f9e40",
-                "abe9bcde8c830c856ff7b53259001c7bfdd55c43",
-                "b6fd43935488ceaea5129903e1f022d274c9c59a",
-                "22a9fceb2931837c0b9668f8c8cb74aa4de0c9b7",
-                "e365f3b68b2c066d624fe32be576ca75ee418e78",
-                "aed7edef71d41b12f2445798bb0a93c811afd448",
-                "be71e38e119ad1e6c18b9bb16f70a9ede782912d",
-                "12b83b268e177ee5dfd4fd2eba4de8de9016d8cb",
-                "71ce8e41a3cc7a1cd6a550348ab4d5a85afe1e8c",
-                "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
-                "8bb2a7d623d667696f9f5eee20347867ae0e4596",
-                "7f0eac194eb26d0ac6bba6e6e214eba52e0cc486"
-              ],
-              "children": []
-            },
-            {
-              "id": "86ca71d2-77ad-4eda-b593-672976e215ea",
-              "name": "プロトコルシーケンスの終了とエラー通知",
-              "description": "シーケンス終了時のerrorイベント、コールバック、endイベントを、順にprocess.nextTickで非同期実行する。これにより、コールバック内で投げられた例外が同期的なProtocol#writeのtry..catchに捕捉されないようにする。コールバックにはSequence自身ではなくnext-tickコールバックのthisが渡される。",
-              "files": [
-                "lib/protocol/sequences/Sequence.js",
-                "test/integration/test-callback-errors-are-not-caught.js"
-              ],
-              "shas": [
-                "be71e38e119ad1e6c18b9bb16f70a9ede782912d",
-                "12b83b268e177ee5dfd4fd2eba4de8de9016d8cb",
-                "71ce8e41a3cc7a1cd6a550348ab4d5a85afe1e8c",
-                "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
-                "8bb2a7d623d667696f9f5eee20347867ae0e4596",
-                "7f0eac194eb26d0ac6bba6e6e214eba52e0cc486"
-              ],
-              "children": []
-            },
-            {
-              "id": "ac196f80-8378-44ab-9e6f-1a73a21a9369",
-              "name": "MySQLプロトコルパケットのデバッグログ出力",
-              "description": "接続設定のdebugが有効な場合、受信・送信したパケットについて、方向、パケットのクラス名、パケット番号、およびパケットオブジェクトをconsole.logに出力する。接続オプションからdebug設定をProtocolへ渡し、通信中のパケット内容を確認できるようにする。",
-              "files": [
-                "lib/Config.js",
-                "lib/Connection.js",
-                "lib/protocol/Protocol.js"
-              ],
-              "shas": [
-                "7f0eac194eb26d0ac6bba6e6e214eba52e0cc486",
-                "cc94df8fbcc4dabccf327ab2c161ceb510bdee1f",
-                "1acf0c8db1d868b4751f8594b423f37c2db07d20",
-                "8c1b09c4ecb4ec1083c100eb94c8b1263ea995ad",
-                "dfa96a2da6dc983ff880597bf0c33c44d39e7b78",
-                "c2a6200709a663a1126b3b86cf559919bc9a9a24",
-                "ba1ebbdf91f8bcb1bb6d9b500675519a16f9abaf",
-                "a9d2f1c251dbcdf8572c0fdba040a99a98be8170",
-                "ba2e34fbb4937845fb83fc4874672fb1ec6fc169",
                 "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63",
                 "87f465285df15813935cb6498c24aade62c879f4"
               ],
               "children": []
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": "d92a59c3-bde8-40a5-8239-124d37157d00",
-      "name": "ベンチマーク機能",
-      "description": "MySQLプロトコル解析やSELECT処理の性能を測定する。",
-      "files": [],
-      "shas": [
-        "c507147eddbdbc37f86d1ed85c1d93c6db7e1a42",
-        "ffce4248eeffa2b865ef8b15a22d2fd294f3b28e",
-        "7363abde91399de3ee523ae8e170411e54791df2",
-        "90e5a051e5e6c280a46ddde75d2f20d144df141a",
-        "a1153cd5aac9f5e86ce2ff339047866c2a096b93",
-        "2c8442b8aebd507ac265ea5cf05bf1e6c50a944a",
-        "6554111a95225f96f70ff485135dae6071695997",
-        "f6604673827ece3ab12efbcd3ac7424815e73ccf",
-        "830d0bf07f00956eb5517c745108ebb985217d1d",
-        "2c99ed843fb99479055c262b58500f926a17d801",
-        "7a41670c1b1c29b09f1bcb161f211747a8178bde",
-        "878b434bfd795b35791fde82b6320d8473648548",
-        "8bb2a7d623d667696f9f5eee20347867ae0e4596"
-      ],
-      "children": [
+        },
         {
-          "id": "430c6146-d295-498e-b12d-611d8a1da80f",
-          "name": "SELECT行数のスループット計測",
-          "description": "SELECTを繰り返して行数と経過時間から毎秒処理行数を計測し出力する。",
+          "id": "e3b9f386-928d-47e7-8370-050ae18d0011",
+          "name": "プロトコルコマンドの順次実行キュー",
+          "description": "ハンドシェイク、クエリ、接続終了をシーケンスとしてキューに登録し、先行するシーケンスの終了後に次のシーケンスを開始する。接続確立前にクエリや終了要求が登録された場合も、キューに登録された順序で処理する。QUIT要求はProtocol.quit(cb)で終了シーケンスをキューに追加して保持し、Protocol.end()は保持された終了シーケンスを終了させる。QUITシーケンスが保持された後、またはProtocol.destroy()の呼び出し後にシーケンスを追加すると、状態をキューへの登録より先に確認し、対象シーケンスをキューに登録せず実行もしない。QUIT後はPROTOCOL_ENQUEUE_AFTER_QUIT、破棄後はPROTOCOL_ENQUEUE_AFTER_DESTROYのコードを持つfatal=falseのエラーで終了させる。終了時にはシーケンスのerrorイベントにリスナーを設定してからエラーを通知し、呼び出し元のコールバックなどでエラーを処理できるようにしつつ、未処理エラーの発生を防ぐ。致命的エラーが設定されている場合はキューの先頭を削除せず、次の処理対象の選択やキュー処理を行わないため、後続のシーケンスへ進まない。",
           "files": [
-            "benchmark/select-100k-blog-rows.js",
-            "benchmark/select.js"
+            "lib/protocol/Parser.js",
+            "lib/protocol/Protocol.js",
+            "lib/protocol/sequences/End.js",
+            "lib/protocol/sequences/Handshake.js",
+            "lib/protocol/sequences/Query.js",
+            "lib/protocol/sequences/Quit.js",
+            "lib/protocol/sequences/Sequence.js",
+            "lib/protocol/sequences/index.js"
           ],
           "shas": [
-            "c507147eddbdbc37f86d1ed85c1d93c6db7e1a42",
-            "90e5a051e5e6c280a46ddde75d2f20d144df141a",
-            "a1153cd5aac9f5e86ce2ff339047866c2a096b93",
-            "2c8442b8aebd507ac265ea5cf05bf1e6c50a944a",
-            "f6604673827ece3ab12efbcd3ac7424815e73ccf",
-            "830d0bf07f00956eb5517c745108ebb985217d1d",
+            "47379b4cda1103fc36cd4b66c6de17c6a3dd4427",
             "2c99ed843fb99479055c262b58500f926a17d801",
+            "6dd64aca9daeb43d56e26429456cd557138a40de",
+            "4134beef144683074b6fad41cb26b55f779e950e",
+            "5113f51235f3eb297332cd8e470a291e1b243207",
+            "123843ec5487ad76d97f3aa516cb6dd26fac24d1",
+            "9406edf81b79e6ff114a41f7369c50209eb34386",
+            "58e16dbe0dfe4ce4cc7e5e10a880e1511794a978",
+            "324961c7926115e7110de943385f308f818f9e40",
+            "abe9bcde8c830c856ff7b53259001c7bfdd55c43",
+            "b6fd43935488ceaea5129903e1f022d274c9c59a",
+            "22a9fceb2931837c0b9668f8c8cb74aa4de0c9b7",
+            "5c78e17a0f034f5a7a1b6afadbb88e86b9101a9b",
+            "e365f3b68b2c066d624fe32be576ca75ee418e78",
+            "aed7edef71d41b12f2445798bb0a93c811afd448",
+            "be71e38e119ad1e6c18b9bb16f70a9ede782912d",
+            "de4b74ac2a34da2ca54d3169f7971c38c9d7a216",
+            "12b83b268e177ee5dfd4fd2eba4de8de9016d8cb",
+            "39c9aef3b6907bf5709cca9a09a66e15ebcce507",
+            "71ce8e41a3cc7a1cd6a550348ab4d5a85afe1e8c",
+            "0d04bde6b546bbe5a5c4d3f339d0cdebed96c968",
             "878b434bfd795b35791fde82b6320d8473648548",
-            "8bb2a7d623d667696f9f5eee20347867ae0e4596"
+            "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
+            "5afe0b7b63857c4e39a9eaf15a79996cbdd9ceb7",
+            "be21435e28dd5bfc310a6dca1f5af998efcddc5c",
+            "8bb2a7d623d667696f9f5eee20347867ae0e4596",
+            "0afe6cffcd08a8e2cf469583ec458507a4ff31ea",
+            "7f0eac194eb26d0ac6bba6e6e214eba52e0cc486",
+            "cc94df8fbcc4dabccf327ab2c161ceb510bdee1f",
+            "1acf0c8db1d868b4751f8594b423f37c2db07d20",
+            "8c1b09c4ecb4ec1083c100eb94c8b1263ea995ad",
+            "dfa96a2da6dc983ff880597bf0c33c44d39e7b78",
+            "c2a6200709a663a1126b3b86cf559919bc9a9a24",
+            "ba1ebbdf91f8bcb1bb6d9b500675519a16f9abaf",
+            "a9d2f1c251dbcdf8572c0fdba040a99a98be8170",
+            "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63",
+            "87f465285df15813935cb6498c24aade62c879f4"
+          ],
+          "children": [
+            {
+              "id": "2c8e6f21-1903-4c88-aaf4-86d49d143a40",
+              "name": "quit後のクエリ投入拒否を検証する統合テスト",
+              "description": "connection.end()を呼び出した後にクエリを投入すると、クエリがキューに追加・実行されず、コールバックへcode=PROTOCOL_ENQUEUE_AFTER_QUIT、fatal=falseのエラーが通知されることを検証する。クエリのコールバックでは終了コールバックがまだ実行されていないことを確認し、プロセス終了時には終了コールバックが完了し、エラーコードと非致命的な状態が保持されていることを確認する。",
+              "files": [
+                "test/integration/test-query-after-end.js"
+              ],
+              "shas": [
+                "a9d2f1c251dbcdf8572c0fdba040a99a98be8170",
+                "87f465285df15813935cb6498c24aade62c879f4"
+              ],
+              "children": []
+            },
+            {
+              "id": "0e38bf32-42b7-42d8-bc7e-4ec7266da902",
+              "name": "破棄後のクエリ投入拒否を検証する統合テスト",
+              "description": "接続を破棄した後にクエリを投入すると、そのクエリが実行されず、コールバックにfatal=false、code=PROTOCOL_ENQUEUE_AFTER_DESTROYのエラーが通知されることを検証する。",
+              "files": [
+                "test/integration/test-query-after-destroy.js"
+              ],
+              "shas": [
+                "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63"
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "6b62bb45-1ecd-4134-9d8a-a9bfbfaaf992",
+          "name": "送受信パケットの番号管理と検証",
+          "description": "シーケンス内の送受信パケットに使用する番号を0で初期化し、番号を使用した後は0〜255の範囲で循環させる。送信時は次番号をパケット番号として使用する。受信時はProtocolがパケット内容を解析する前に、受信番号が次に期待する番号と一致することを検証する。不一致の場合は受信番号と期待番号を含むエラーを生成し、err.codeにPROTOCOL_PACKETS_OUT_OF_ORDERを設定して送出する。送受信で次番号を共有する。",
+          "files": [
+            "lib/protocol/Protocol.js",
+            "lib/protocol/sequences/Sequence.js"
+          ],
+          "shas": [
+            "47379b4cda1103fc36cd4b66c6de17c6a3dd4427",
+            "2c99ed843fb99479055c262b58500f926a17d801",
+            "6dd64aca9daeb43d56e26429456cd557138a40de",
+            "9406edf81b79e6ff114a41f7369c50209eb34386",
+            "58e16dbe0dfe4ce4cc7e5e10a880e1511794a978",
+            "324961c7926115e7110de943385f308f818f9e40",
+            "abe9bcde8c830c856ff7b53259001c7bfdd55c43",
+            "b6fd43935488ceaea5129903e1f022d274c9c59a",
+            "22a9fceb2931837c0b9668f8c8cb74aa4de0c9b7",
+            "5c78e17a0f034f5a7a1b6afadbb88e86b9101a9b",
+            "e365f3b68b2c066d624fe32be576ca75ee418e78",
+            "aed7edef71d41b12f2445798bb0a93c811afd448",
+            "be71e38e119ad1e6c18b9bb16f70a9ede782912d",
+            "de4b74ac2a34da2ca54d3169f7971c38c9d7a216",
+            "12b83b268e177ee5dfd4fd2eba4de8de9016d8cb",
+            "39c9aef3b6907bf5709cca9a09a66e15ebcce507",
+            "71ce8e41a3cc7a1cd6a550348ab4d5a85afe1e8c",
+            "0d04bde6b546bbe5a5c4d3f339d0cdebed96c968",
+            "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
+            "8bb2a7d623d667696f9f5eee20347867ae0e4596",
+            "0afe6cffcd08a8e2cf469583ec458507a4ff31ea",
+            "7f0eac194eb26d0ac6bba6e6e214eba52e0cc486",
+            "cc94df8fbcc4dabccf327ab2c161ceb510bdee1f",
+            "1acf0c8db1d868b4751f8594b423f37c2db07d20",
+            "8c1b09c4ecb4ec1083c100eb94c8b1263ea995ad",
+            "dfa96a2da6dc983ff880597bf0c33c44d39e7b78",
+            "c2a6200709a663a1126b3b86cf559919bc9a9a24",
+            "ba1ebbdf91f8bcb1bb6d9b500675519a16f9abaf",
+            "a9d2f1c251dbcdf8572c0fdba040a99a98be8170",
+            "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63",
+            "87f465285df15813935cb6498c24aade62c879f4"
           ],
           "children": []
         },
         {
-          "id": "c52681c7-3048-4a1f-8232-67fa6b50bb67",
-          "name": "大規模な結果セットのプロトコル解析ベンチマーク",
-          "description": "合成した大規模結果セットをProtocolで解析し、毎秒処理行数を計測する。",
+          "id": "f49b4a35-20e3-4f60-a06c-6eab13b8c2d1",
+          "name": "受信パケットの振り分けと解析エラー処理",
+          "description": "Parserから受け取ったパケットヘッダーと現在のシーケンスに基づき、Protocolが先頭バイトやシーケンス固有の判定処理からパケット型を決定する。パケットヘッダーはシーケンス固有の判定処理にも渡され、クエリでは先頭バイトが0x00または0xffの場合は判定対象外とし、0xfeで始まるパケットはヘッダーの長さが9バイト未満ならEOFパケットとして扱う。9バイト以上の0xfeパケットは行データとして結果パケットの判定に進み、0xfb〜0xfdで始まるパケットも結果パケットとして判定される。既知のパケット種別を判定できない場合は、先頭バイト値を含むErrorを送出する。受信パケット番号を検証した後にパケットを解析し、対応するシーケンスの処理へ渡す。RowDataPacketはQueryシーケンスに列情報を渡して解析させる。パケットの生成、番号検証、解析、シーケンスへの引き渡し中に例外が発生した場合は、Protocol.writeが例外を捕捉し、既存のエラーコードを保持し、設定されていない場合はPROTOCOL_PARSER_EXCEPTIONを設定してfatal=trueでエラー振り分けへ通知する。パケット番号の不一致ではPROTOCOL_PACKETS_OUT_OF_ORDERがエラーコードとして設定される。",
           "files": [
-            "benchmark/parse-100k-blog-rows.js",
-            "benchmark/parser/100k-blog-rows.js"
+            "lib/protocol/Parser.js",
+            "lib/protocol/Protocol.js",
+            "lib/protocol/sequences/Query.js",
+            "lib/protocol/sequences/Sequence.js"
           ],
           "shas": [
-            "ffce4248eeffa2b865ef8b15a22d2fd294f3b28e",
-            "90e5a051e5e6c280a46ddde75d2f20d144df141a",
-            "a1153cd5aac9f5e86ce2ff339047866c2a096b93",
-            "2c8442b8aebd507ac265ea5cf05bf1e6c50a944a",
-            "f6604673827ece3ab12efbcd3ac7424815e73ccf",
-            "830d0bf07f00956eb5517c745108ebb985217d1d",
-            "7a41670c1b1c29b09f1bcb161f211747a8178bde",
+            "abe9bcde8c830c856ff7b53259001c7bfdd55c43",
+            "b6fd43935488ceaea5129903e1f022d274c9c59a",
+            "22a9fceb2931837c0b9668f8c8cb74aa4de0c9b7",
+            "5c78e17a0f034f5a7a1b6afadbb88e86b9101a9b",
+            "e365f3b68b2c066d624fe32be576ca75ee418e78",
+            "aed7edef71d41b12f2445798bb0a93c811afd448",
+            "be71e38e119ad1e6c18b9bb16f70a9ede782912d",
+            "de4b74ac2a34da2ca54d3169f7971c38c9d7a216",
+            "12b83b268e177ee5dfd4fd2eba4de8de9016d8cb",
+            "39c9aef3b6907bf5709cca9a09a66e15ebcce507",
+            "71ce8e41a3cc7a1cd6a550348ab4d5a85afe1e8c",
+            "0d04bde6b546bbe5a5c4d3f339d0cdebed96c968",
             "878b434bfd795b35791fde82b6320d8473648548",
-            "8bb2a7d623d667696f9f5eee20347867ae0e4596"
+            "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
+            "5afe0b7b63857c4e39a9eaf15a79996cbdd9ceb7",
+            "be21435e28dd5bfc310a6dca1f5af998efcddc5c",
+            "8bb2a7d623d667696f9f5eee20347867ae0e4596",
+            "0afe6cffcd08a8e2cf469583ec458507a4ff31ea",
+            "7f0eac194eb26d0ac6bba6e6e214eba52e0cc486",
+            "cc94df8fbcc4dabccf327ab2c161ceb510bdee1f",
+            "1acf0c8db1d868b4751f8594b423f37c2db07d20",
+            "8c1b09c4ecb4ec1083c100eb94c8b1263ea995ad",
+            "dfa96a2da6dc983ff880597bf0c33c44d39e7b78",
+            "c2a6200709a663a1126b3b86cf559919bc9a9a24",
+            "ba1ebbdf91f8bcb1bb6d9b500675519a16f9abaf",
+            "a9d2f1c251dbcdf8572c0fdba040a99a98be8170",
+            "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63",
+            "87f465285df15813935cb6498c24aade62c879f4"
           ],
           "children": []
         },
         {
-          "id": "6f25a429-4b12-42e3-9d4e-4f70bc6412f8",
-          "name": "ベンチマーク出力の継続収集と統計表示",
-          "description": "子プロセスの標準出力から数値を収集し、統計値を定期表示して必要に応じて再実行する。",
+          "id": "d6c6a77e-1af7-4c6b-9e73-a3f701c5f812",
+          "name": "プロトコルパケットのデバッグ出力",
+          "description": "接続設定のdebugが有効な場合、受信・送信パケットについて方向、パケット種別、パケット番号およびパケットオブジェクトをconsole.logに出力できる。受信パケットはパース後、送信パケットはシリアライズして送出する際に記録される。",
           "files": [
-            "benchmark/analyze.js"
+            "lib/Config.js",
+            "lib/Connection.js",
+            "lib/protocol/Protocol.js",
+            "lib/protocol/sequences/Sequence.js"
           ],
           "shas": [
-            "2c8442b8aebd507ac265ea5cf05bf1e6c50a944a",
-            "6554111a95225f96f70ff485135dae6071695997",
-            "8bb2a7d623d667696f9f5eee20347867ae0e4596"
+            "7f0eac194eb26d0ac6bba6e6e214eba52e0cc486",
+            "cc94df8fbcc4dabccf327ab2c161ceb510bdee1f",
+            "1acf0c8db1d868b4751f8594b423f37c2db07d20",
+            "8c1b09c4ecb4ec1083c100eb94c8b1263ea995ad",
+            "dfa96a2da6dc983ff880597bf0c33c44d39e7b78",
+            "c2a6200709a663a1126b3b86cf559919bc9a9a24",
+            "ba1ebbdf91f8bcb1bb6d9b500675519a16f9abaf",
+            "a9d2f1c251dbcdf8572c0fdba040a99a98be8170",
+            "ba2e34fbb4937845fb83fc4874672fb1ec6fc169",
+            "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63",
+            "87f465285df15813935cb6498c24aade62c879f4"
           ],
           "children": []
         }
       ]
     },
     {
-      "id": "7c9b3131-02cc-43fb-b20e-b3574e724d46",
-      "name": "Git追跡対象の除外設定",
-      "description": ".gitignoreでエディターバックアップファイルとnode_modulesをGitの追跡対象から除外する。",
+      "id": "c63d4256-6d6b-4e99-a56a-1c47478b18c0",
+      "name": "ベンチマークスクリプトの反復実行と最高Hzの表示",
+      "description": "このベンチマーク実行ツールは削除され、指定スクリプトをタイムアウト付きで繰り返し実行して最高Hzを表示する機能は現在利用できない。",
       "files": [
-        ".gitignore"
+        "benchmark/best-of.js"
       ],
       "shas": [
-        "1741ddd48ee94898e91715d4594f9078a0ced47d",
-        "8bb2a7d623d667696f9f5eee20347867ae0e4596"
+        "a1153cd5aac9f5e86ce2ff339047866c2a096b93",
+        "2c8442b8aebd507ac265ea5cf05bf1e6c50a944a"
       ],
       "children": []
     },
     {
-      "id": "d52b1068-34f5-4f27-9b0f-9bd3bc35e53d",
-      "name": "開発時のテストツール依存関係",
-      "description": "開発用依存関係としてテスト関連パッケージを利用できるようにする。",
-      "files": [],
+      "id": "b4c0bb72-6a4d-482c-9f41-a4f17847f2f1",
+      "name": "ベンチマーク結果の継続収集と統計表示",
+      "description": "指定されたスクリプトを子プロセスとして実行し、標準出力の各行を数値として収集する。収集結果から最大値、中央値、整数に丸めた標準偏差、直近値、最小値、実行回数、結果数を1秒ごとに表示する。標準偏差は測定値がない場合にundefinedを返す。また、最大値と最小値のどちらも更新されない結果が一定数続くと子プロセスを終了し、スクリプトを再実行する。",
+      "files": [
+        "benchmark/analyze.js"
+      ],
       "shas": [
-        "ba1ebbdf91f8bcb1bb6d9b500675519a16f9abaf"
+        "2c8442b8aebd507ac265ea5cf05bf1e6c50a944a",
+        "6554111a95225f96f70ff485135dae6071695997"
+      ],
+      "children": []
+    },
+    {
+      "id": "f50d97c8-7edb-4da8-9d4e-c7165d188c4b",
+      "name": "Git管理対象の除外設定",
+      "description": "Gitの追跡対象から、`*.un~`に一致するファイルとリポジトリ直下の`node_modules`を除外する。",
+      "files": [
+        ".gitignore"
+      ],
+      "shas": [
+        "1741ddd48ee94898e91715d4594f9078a0ced47d"
+      ],
+      "children": []
+    },
+    {
+      "id": "7d24ef80-920d-47c2-b21a-58f98c4d102e",
+      "name": "開発時のテスト実行・検証環境",
+      "description": "開発依存関係としてutestとurunを追加し、開発環境にテスト関連パッケージをインストールできるようにする。make testを実行するとnode test/run.jsを通じてテストスイートを起動できる。",
+      "files": [
+        "package.json"
+      ],
+      "shas": [
+        "d3dde4d2a347455f4ab46e9e77f2ad6e6b3c2896",
+        "51db54081b66dc8515030acb59534ebdf5405681",
+        "147036e167eb39b5c1c34d7d76c62b1a7edae1a5",
+        "756f03fdd6d5c41453703a49816703c8d7078700",
+        "2d303c0c34f32dc679e23ae53cc53e453e07fb24",
+        "b6fd43935488ceaea5129903e1f022d274c9c59a",
+        "22a9fceb2931837c0b9668f8c8cb74aa4de0c9b7",
+        "5c78e17a0f034f5a7a1b6afadbb88e86b9101a9b",
+        "e365f3b68b2c066d624fe32be576ca75ee418e78",
+        "43793f1a3fcef60a3f906da85c7622c8ca415926",
+        "be71e38e119ad1e6c18b9bb16f70a9ede782912d",
+        "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
+        "8bb2a7d623d667696f9f5eee20347867ae0e4596",
+        "c2a6200709a663a1126b3b86cf559919bc9a9a24"
       ],
       "children": [
         {
-          "id": "ea921596-58e6-493b-988a-7ccf9471a6b7",
-          "name": "テスト実行用Makeターゲット",
-          "description": "make testでテストスイートを起動する。",
+          "id": "6e1a9b2c-7d4f-4c83-9a51-2f0b6d8e3c17",
+          "name": "テスト用のライブラリディレクトリパス提供",
+          "description": "共通テストヘルパーに、プロジェクトのlibディレクトリの絶対パスをcommon.libとして公開する。テストコードからライブラリディレクトリを参照できる。",
+          "files": [
+            "test/common.js"
+          ],
+          "shas": [
+            "51db54081b66dc8515030acb59534ebdf5405681",
+            "147036e167eb39b5c1c34d7d76c62b1a7edae1a5",
+            "756f03fdd6d5c41453703a49816703c8d7078700",
+            "b6fd43935488ceaea5129903e1f022d274c9c59a",
+            "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d"
+          ],
+          "children": []
+        },
+        {
+          "id": "c8e6f9ad-4c39-4a5d-89bd-0a3be5f748a1",
+          "name": "テスト用データベース接続設定の上書き",
+          "description": "共通テストヘルパーでMySQL接続を作成する際に任意の設定オブジェクトを受け取り、環境変数から取得したhost、port、user、passwordの設定とマージする。呼び出し側から渡された値は環境変数由来の設定より優先され、テストごとに接続先や認証情報などを指定できる。また、MYSQL_TEST_DATABASE環境変数の値をcommon.testDatabaseとして公開する。",
+          "files": [
+            "test/common.js"
+          ],
+          "shas": [
+            "147036e167eb39b5c1c34d7d76c62b1a7edae1a5",
+            "756f03fdd6d5c41453703a49816703c8d7078700",
+            "b6fd43935488ceaea5129903e1f022d274c9c59a",
+            "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d"
+          ],
+          "children": []
+        },
+        {
+          "id": "da7d67f3-a920-4c6f-9848-75b248b47c01",
+          "name": "接続拒否テスト用ポートの提供",
+          "description": "接続時にECONNREFUSEDを発生させるテストに利用する固定ポート番号を、共通テストヘルパーのcommon.bogusPortとして提供する。",
+          "files": [
+            "test/common.js"
+          ],
+          "shas": [
+            "756f03fdd6d5c41453703a49816703c8d7078700",
+            "b6fd43935488ceaea5129903e1f022d274c9c59a",
+            "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d"
+          ],
+          "children": []
+        },
+        {
+          "id": "a31b6d3e-7284-4d52-a120-6f9a2c8e4b71",
+          "name": "認証失敗テスト用パスワードの提供",
+          "description": "MySQL認証エラーを発生させるテストで使用する無効なパスワードを、共通テストヘルパーのcommon.bogusPasswordとして提供する。",
+          "files": [
+            "test/common.js"
+          ],
+          "shas": [
+            "b6fd43935488ceaea5129903e1f022d274c9c59a",
+            "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d"
+          ],
+          "children": []
+        },
+        {
+          "id": "da7d67f3-a920-4c6f-9848-75b248b47c02",
+          "name": "致命的な接続エラーの全コールバックへの通知を検証する統合テスト",
+          "description": "接続拒否と認証失敗をそれぞれ発生させ、connect()と保留中のquery()の両コールバックへ、対応する致命的エラーが同一のエラーオブジェクトとして通知されることを検証する。接続拒否時はECONNREFUSED、認証失敗時はER_ACCESS_DENIED_ERRORとなり、いずれもfatal=trueであることを確認する。これはテストカバレッジの追加であり、クライアントの実行時の振る舞いを新たに追加するものではない。",
+          "files": [
+            "test/integration/test-fatal-auth-error-going-to-all-callbacks.js",
+            "test/integration/test-fatal-error-going-to-all-callbacks.js",
+            "test/integration/test-fatal-network-error-going-to-all-callbacks.js"
+          ],
+          "shas": [
+            "756f03fdd6d5c41453703a49816703c8d7078700",
+            "2d303c0c34f32dc679e23ae53cc53e453e07fb24",
+            "b6fd43935488ceaea5129903e1f022d274c9c59a",
+            "43793f1a3fcef60a3f906da85c7622c8ca415926"
+          ],
+          "children": []
+        },
+        {
+          "id": "a5c3d028-5340-4e6c-8a3a-a8ee7898a111",
+          "name": "テストスイートの実行コマンド",
+          "description": "make testを実行するとnode test/run.jsを呼び出し、テストスイートを起動する。",
           "files": [
             "Makefile",
             "test/run.js"
           ],
           "shas": [
-            "22a9fceb2931837c0b9668f8c8cb74aa4de0c9b7",
-            "8bb2a7d623d667696f9f5eee20347867ae0e4596"
+            "22a9fceb2931837c0b9668f8c8cb74aa4de0c9b7"
           ],
           "children": []
-        }
-      ]
-    },
-    {
-      "id": "a94bd6d3-22f5-4c71-88a7-92a775a3d889",
-      "name": "テスト用共通ヘルパーの提供",
-      "description": "テスト用のlibパス、環境変数や個別設定を反映した接続ヘルパー、テスト用エラー条件の設定値を提供する。",
-      "files": [
-        "test/common.js"
-      ],
-      "shas": [
-        "51db54081b66dc8515030acb59534ebdf5405681",
-        "147036e167eb39b5c1c34d7d76c62b1a7edae1a5",
-        "756f03fdd6d5c41453703a49816703c8d7078700",
-        "b6fd43935488ceaea5129903e1f022d274c9c59a",
-        "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
-        "5afe0b7b63857c4e39a9eaf15a79996cbdd9ceb7",
-        "4ac13bde586aec657d2894b9ef7fbae1b6c7e46d",
-        "7bdb72c85b0bda821701f759533c1505ce68e849",
-        "10840109ff3a5d5b9e06e3fc69f7fb7cc6754e6e",
-        "8bb2a7d623d667696f9f5eee20347867ae0e4596"
-      ],
-      "children": [
+        },
         {
-          "id": "2299c0ac-d509-4e6c-bbae-f561ca7e5ed7",
-          "name": "テスト用データベースの環境変数による指定",
-          "description": "MYSQL_TEST_DATABASE環境変数から統合テスト用データベース名を取得する。",
+          "id": "a5c3d028-5340-4e6c-8a3a-a8ee7898a112",
+          "name": "コールバックなしの認証失敗を接続errorイベントで通知する統合テスト",
+          "description": "無効なパスワードで接続し、connect()とquery()にコールバックを指定しない状態で接続オブジェクトのerrorイベントを購読する。認証エラーがER_ACCESS_DENIED_ERRORであり、fatal=trueとして通知されることをプロセス終了時に検証する。",
           "files": [
-            "test/common.js",
-            "test/integration/test-type-casting.js"
+            "test/integration/test-fatal-auth-error-without-handlers.js"
           ],
           "shas": [
-            "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
-            "5afe0b7b63857c4e39a9eaf15a79996cbdd9ceb7",
-            "4ac13bde586aec657d2894b9ef7fbae1b6c7e46d",
-            "7bdb72c85b0bda821701f759533c1505ce68e849",
-            "10840109ff3a5d5b9e06e3fc69f7fb7cc6754e6e",
+            "22a9fceb2931837c0b9668f8c8cb74aa4de0c9b7",
+            "43793f1a3fcef60a3f906da85c7622c8ca415926"
+          ],
+          "children": []
+        },
+        {
+          "id": "b97b4d50-7422-4a5b-a340-1784dd51d3c8",
+          "name": "コールバックなしのネットワークエラーを接続errorイベントで通知する統合テスト",
+          "description": "接続拒否が発生するポートに接続し、connect()とquery()にコールバックを指定しない状態で接続オブジェクトのerrorイベントを購読する。通知されるエラーがECONNREFUSEDであり、fatal=trueであることをプロセス終了時に検証する。",
+          "files": [
+            "test/integration/test-fatal-network-error-without-handlers.js"
+          ],
+          "shas": [
+            "5c78e17a0f034f5a7a1b6afadbb88e86b9101a9b",
+            "43793f1a3fcef60a3f906da85c7622c8ca415926"
+          ],
+          "children": []
+        },
+        {
+          "id": "d5fe5671-024c-4e99-885d-dbf623087d6b",
+          "name": "コールバックなしの非致命的クエリエラー通知を検証する統合テスト",
+          "description": "無効なSQLをコールバックなしで実行し、接続のerrorイベントで受け取ったエラーのcodeがER_PARSE_ERROR、fatalがfalseであることをプロセス終了時に検証する。",
+          "files": [
+            "test/integration/test-normal-error-without-handler.js"
+          ],
+          "shas": [
+            "e365f3b68b2c066d624fe32be576ca75ee418e78",
+            "43793f1a3fcef60a3f906da85c7622c8ca415926"
+          ],
+          "children": []
+        },
+        {
+          "id": "d5fe5671-024c-4e99-885d-dbf623087d6c",
+          "name": "コールバックなしのクエリerrorイベント通知を検証する統合テスト",
+          "description": "クエリにコールバックを指定せず、返されたクエリオブジェクトのerrorイベントを購読する。接続拒否による致命的エラーがECONNREFUSEDかつfatal=trueであること、および無効なSQLによる通常エラーがER_PARSE_ERRORかつfatal=falseであることを検証する。",
+          "files": [
+            "test/integration/test-fatal-query-error-without-callback.js",
+            "test/integration/test-normal-query-error-without-callback.js"
+          ],
+          "shas": [
+            "be71e38e119ad1e6c18b9bb16f70a9ede782912d"
+          ],
+          "children": []
+        },
+        {
+          "id": "b26a6aa2-8467-416c-b820-7049fb7e0b11",
+          "name": "コールバック内の例外がプロトコル処理に捕捉されないことを検証する統合テスト",
+          "description": "接続成功時のコールバックから例外を送出し、その例外がProtocol.write内の同期的なtry..catchで捕捉されず、uncaughtExceptionとして通知されることを検証する。未捕捉例外が元の例外オブジェクトと同一であることを確認する。",
+          "files": [
+            "test/integration/test-callback-errors-are-not-caught.js"
+          ],
+          "shas": [
             "8bb2a7d623d667696f9f5eee20347867ae0e4596"
+          ],
+          "children": []
+        },
+        {
+          "id": "d97488b9-2f44-4fcb-a70a-f4215a7f1138",
+          "name": "接続終了コールバックの通知を検証する統合テスト",
+          "description": "connection.end()にコールバックを渡し、終了処理が完了するとエラーなしでコールバックが呼び出されることを検証する。プロセス終了時にもコールバックが実行済みであることを確認する。",
+          "files": [
+            "test/integration/test-end-callback.js"
+          ],
+          "shas": [
+            "c2a6200709a663a1126b3b86cf559919bc9a9a24"
           ],
           "children": []
         }
       ]
     },
     {
-      "id": "a643b652-0eef-49a4-81ba-e044fa30aa93",
-      "name": "MySQLドライバーの概要を説明する文書",
-      "description": "READMEでNode.js向けMySQLドライバーの概要と、JavaScriptのみで実装されコンパイル不要であることを説明する。",
+      "id": "af63f1a2-9931-48c2-913c-8dd52673bf01",
+      "name": "MySQLドライバーの導入・基本利用方法に関する文書",
+      "description": "node-mysqlの概要と基本的な利用方法を説明する文書。ドライバーがJavaScriptのみで実装され、コンパイルを必要としないことを記載している。接続設定を指定した接続の作成、connect()による接続開始、query()によるクエリ実行、end()による接続終了のコード例に加え、接続上のメソッドが順番に実行されること、end()で残りのクエリを実行してからMySQLサーバーへ終了パケットを送ることを説明している。",
       "files": [
         "Readme.md"
       ],
       "shas": [
+        "107344209981df8f7d0b596fe56e997972d44d6a",
         "1a4365f8268339812eb46df68f487387a11ba0fe",
         "401303f819c3219d5d651b9d438b295da395162a",
         "945ca281b5289f6afe1c654a4158a0ec1978839d",
@@ -1659,15 +2174,56 @@
         "10840109ff3a5d5b9e06e3fc69f7fb7cc6754e6e",
         "dac5a8fd6d4b27f91db41f7ed015e5027f98ba08",
         "e7be9c36bb32d0774099d52df5ec652ad26dfba9",
-        "6c8d28c57063d4bcb9e47fb6a658f51c8c8ca41f",
-        "8bb2a7d623d667696f9f5eee20347867ae0e4596"
+        "6c8d28c57063d4bcb9e47fb6a658f51c8c8ca41f"
       ],
       "children": []
     },
     {
-      "id": "c49ca98b-7e54-4c32-a4ee-0c778017a4c1",
-      "name": "ドライバーに関するFAQ項目の文書",
-      "description": "READMEにドライバーに関する質問項目と今後記載する予定の内容を掲載する。回答未作成の項目は仕様や機能を示さない。",
+      "id": "6d2f9c4b-8a71-4e53-9c10-2b7f4a6d1e83",
+      "name": "エラーコードの型と値を説明する文書",
+      "description": "エラー処理の説明を行う文書。モジュールが生成するエラーはJavaScriptのErrorインスタンスであり、err.codeにはMySQLサーバーエラー、Node.jsエラー、または内部エラーを示す文字列値が設定されることを、'ER_ACCESS_DENIED_ERROR'、'ECONNREFUSED'、'PROTOCOL_PARSER_EXCEPTION'などの引用符付きの例で明確にする。err.fatalにはエラーが接続にとって致命的かどうかを示す真偽値が設定されることを記載する。致命的エラーがすべての保留中のコールバックへ伝播することを、無効なポートへの接続とクエリを例に説明し、connection.connectとconnection.queryの両コールバックでerr.codeが'ECONNREFUSED'、err.fatalがtrueとなることを表示するコード例を掲載している。",
+      "files": [
+        "Readme.md"
+      ],
+      "shas": [
+        "401303f819c3219d5d651b9d438b295da395162a",
+        "945ca281b5289f6afe1c654a4158a0ec1978839d",
+        "107bab201611c5c16ed67abe89c2a8920af73bad",
+        "58e16dbe0dfe4ce4cc7e5e10a880e1511794a978",
+        "04df4ce836f0e4ff115d87c5ad2502f0bdc805ae",
+        "438b2ef8ccb820c79635c9caef1bc127a4fb9a96",
+        "b0b0b477c26d1f39c4745db38aee494e5ba82836",
+        "d67ac17af361e4d04ce6da8b9f9468694f1539dc",
+        "db1ca0736e7dc7c591018fb0cb2732a36b7ad487",
+        "cd777df309be837cee61c0d9485962cd5786dde0",
+        "47702d6b816dcaef39aa2806b23e441d6446d500",
+        "2488e8fd82f4c35bd013bab08a7dbffd3f95743c",
+        "e4ac782db27b1978667687f609c1c51c53638261",
+        "e450198350dbb8220c85437c48c85be34ed91fc2",
+        "0648b90723df3e53f5fbec9ca1f4835d397904c9",
+        "8f4cbccc903483aaf149a8e7fd41a3552e92700e",
+        "df83b3991fd46234aacc559364f3dd6ad535b8a4",
+        "29d5831b259b349ee1301456cf622b29c995af7d",
+        "0aa798d5c8d1d9cc08210af1765deae26a14ef9d",
+        "c5838add49a0635499f2be414d26167dd9077975",
+        "de4b74ac2a34da2ca54d3169f7971c38c9d7a216",
+        "39c9aef3b6907bf5709cca9a09a66e15ebcce507",
+        "71ce8e41a3cc7a1cd6a550348ab4d5a85afe1e8c",
+        "41a2fd0bc95daf66edd0d2e2d4b03efbc7bbcdf3",
+        "9a2638eedb47bde11de42d0df567d3ff849203d7",
+        "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
+        "5e50c0f726ac58341eb63c00ceabb45d28158938",
+        "10840109ff3a5d5b9e06e3fc69f7fb7cc6754e6e",
+        "dac5a8fd6d4b27f91db41f7ed015e5027f98ba08",
+        "e7be9c36bb32d0774099d52df5ec652ad26dfba9",
+        "6c8d28c57063d4bcb9e47fb6a658f51c8c8ca41f"
+      ],
+      "children": []
+    },
+    {
+      "id": "c2b60c61-04cf-4cb6-9f18-2e40f76f2b19",
+      "name": "FAQに関する文書",
+      "description": "ドライバーの利点、代替製品との性能比較、商用サポート、未対応機能、コントリビューション方法、およびプロジェクトの目標を扱うFAQの追加予定項目を列挙している。未対応機能の例としてストアドプロシージャ、トランザクション、pauseを記載している。プロジェクトの目標を含め、回答本文はまだ記載されていない。",
       "files": [
         "Readme.md"
       ],
@@ -1688,15 +2244,14 @@
         "10840109ff3a5d5b9e06e3fc69f7fb7cc6754e6e",
         "dac5a8fd6d4b27f91db41f7ed015e5027f98ba08",
         "e7be9c36bb32d0774099d52df5ec652ad26dfba9",
-        "6c8d28c57063d4bcb9e47fb6a658f51c8c8ca41f",
-        "8bb2a7d623d667696f9f5eee20347867ae0e4596"
+        "6c8d28c57063d4bcb9e47fb6a658f51c8c8ca41f"
       ],
       "children": []
     },
     {
-      "id": "c482f319-20e9-48e9-9f86-d671f25b37ad",
-      "name": "貢献者・スポンサー紹介文書",
-      "description": "READMEで貢献者への謝意とスポンサー企業を紹介する。",
+      "id": "4e2caef1-6d5f-4ae4-b2ab-53ce6f4e4c22",
+      "name": "貢献者を紹介する文書",
+      "description": "モジュールの貢献者を紹介し、GitHub Contributorsページへ案内する文書。貢献者がモジュールの改善を支援したことを説明し、貢献者への謝意を明示する。",
       "files": [
         "Readme.md"
       ],
@@ -1705,23 +2260,21 @@
         "10840109ff3a5d5b9e06e3fc69f7fb7cc6754e6e",
         "dac5a8fd6d4b27f91db41f7ed015e5027f98ba08",
         "e7be9c36bb32d0774099d52df5ec652ad26dfba9",
-        "6c8d28c57063d4bcb9e47fb6a658f51c8c8ca41f",
-        "8bb2a7d623d667696f9f5eee20347867ae0e4596"
+        "6c8d28c57063d4bcb9e47fb6a658f51c8c8ca41f"
       ],
       "children": []
     },
     {
-      "id": "33e47ae8-e344-42c8-b651-31a3f705ab37",
-      "name": "スポンサー募集案内文書",
-      "description": "READMEでプロジェクトへのスポンサーを検討する企業などに連絡先を案内する。",
+      "id": "c7b35a12-8e91-4f6a-9a24-2d8d1e0a7c53",
+      "name": "スポンサー情報と協賛問い合わせ方法に関する文書",
+      "description": "協賛企業がプロジェクトの開発時間を支援したことを説明し、Joyent、pinkbike.com、Holiday Extras Ltd、newscopeを貢献時期順に紹介する文書。開発時間への協賛を希望する人に向け、メールで問い合わせる方法も記載する。",
       "files": [
         "Readme.md"
       ],
       "shas": [
         "dac5a8fd6d4b27f91db41f7ed015e5027f98ba08",
         "e7be9c36bb32d0774099d52df5ec652ad26dfba9",
-        "6c8d28c57063d4bcb9e47fb6a658f51c8c8ca41f",
-        "8bb2a7d623d667696f9f5eee20347867ae0e4596"
+        "6c8d28c57063d4bcb9e47fb6a658f51c8c8ca41f"
       ],
       "children": []
     }

@@ -1,0 +1,394 @@
+[
+  {
+    "id": "1c0eb436-38b8-49ea-8cb0-d75803de647f",
+    "name": "接続とプロトコル処理の基盤整備",
+    "description": "TCP接続と受信パケット解析の基盤を整え、ハンドシェイクの解析と認証応答の送信まで実装した。あわせて初期ベンチマークと開発環境の設定を整備した。",
+    "startIndex": 0,
+    "endIndex": 2,
+    "children": [
+      "61b94ee0ab689327e25c8febf94cbae09a9ec3ce",
+      "1741ddd48ee94898e91715d4594f9078a0ced47d",
+      "66a39cfccd03821ede537a33aacb81eb4cc5e8fa"
+    ]
+  },
+  {
+    "id": "da5ddbfa-9d34-4ad9-b6e0-8667a32b3109",
+    "name": "クエリ処理の拡充と性能評価の整備",
+    "description": "認証成功時の通知に続き、SQL送信、結果セットの解析と返却、成功・エラー通知を整備した。パケット処理や接続関連の構成を見直すとともに、大量行処理のベンチマークと継続的な統計収集を整えた。",
+    "startIndex": 3,
+    "endIndex": 15,
+    "children": [
+      "6fba3418f36c51483107b3a81d16857cf213dff0",
+      "ee2b032016d5c8824c257a7f9f5e8f04eb68977b",
+      "c507147eddbdbc37f86d1ed85c1d93c6db7e1a42",
+      "096c3d8feb34b9de8c18527a504bcaf91f371af5",
+      "ffce4248eeffa2b865ef8b15a22d2fd294f3b28e",
+      "7363abde91399de3ee523ae8e170411e54791df2",
+      "90e5a051e5e6c280a46ddde75d2f20d144df141a",
+      "d65565153160399c41f60090339424ad0ae20e89",
+      "e44d0fd452a6f38f172c5819b66871057a4f8cd5",
+      "b251b2ffe99a5baed50b917afca9b6b5f95e9a77",
+      "a1153cd5aac9f5e86ce2ff339047866c2a096b93",
+      "2c8442b8aebd507ac265ea5cf05bf1e6c50a944a",
+      "6554111a95225f96f70ff485135dae6071695997"
+    ]
+  },
+  {
+    "id": "e3e8cc6f-1497-4643-a210-f931edb316c8",
+    "name": "双方向通信とクエリ結果の逐次処理",
+    "description": "プロトコルとソケットの双方向ストリーム転送を整え、パーサーの指定や初期化方法を見直した。クエリ結果の行イベントによる逐次処理とエラー通知を追加し、関連するベンチマークやテスト用依存関係も整備した。",
+    "startIndex": 16,
+    "endIndex": 25,
+    "children": [
+      "c462fb4a0d6c709e7f43dcaec8bada97cd8e07f5",
+      "94e7712aae3788b3efeb3c1c36bc034119320925",
+      "bc6632bf8f65922d2bc7fa7e13b6ae7e77b1fc1e",
+      "4a74bd22a986ef97b35f643c42f7fdcee27d13ca",
+      "d86a80dc7ce40668c7a66a091b24f81ade310eb9",
+      "2769ef158424668e1056264b1f04efe9bd967e22",
+      "d3dde4d2a347455f4ab46e9e77f2ad6e6b3c2896",
+      "f6604673827ece3ab12efbcd3ac7424815e73ccf",
+      "ffff7bb355f69b96d16881cc0603eff2a73d7ea8",
+      "51db54081b66dc8515030acb59534ebdf5405681"
+    ]
+  },
+  {
+    "id": "7446f1fd-eed8-4a7e-b3bf-7fd60dcfa60b",
+    "name": "プロトコル処理の再構成とパーサー検証",
+    "description": "ハンドシェイクとクエリ処理をプロトコル側に再構成し、接続の内部参照を整理した。行イベントによる逐次処理とクエリエラー通知は利用できなくなった。併せてパーサーへのバッファ直接追加とそのテストを整備した。",
+    "startIndex": 26,
+    "endIndex": 32,
+    "children": [
+      "830d0bf07f00956eb5517c745108ebb985217d1d",
+      "45be6f8ac5dc5de7187d5098ef219107018777ce",
+      "1c2f5dd86fe938ffea60f67f8290e002bbdbda59",
+      "0308ce188790759ed2acb0b486bc32bee71df3a5",
+      "bd419c45c022289dfe906ace6be6b4fb038d8ca9",
+      "c18f68ce833ffa45a1df1e2a7f8b7f9f24195d77",
+      "6faa9a0fcb135e2029e5b6701e77189480918f75"
+    ]
+  },
+  {
+    "id": "2af32e48-a6cb-4ffc-b3e9-8b42e17a8774",
+    "name": "シーケンスによる接続処理の再編と検証",
+    "description": "ハンドシェイク、クエリ、接続終了を順次実行するシーケンスに再編し、パケット番号の管理・検証とクエリエラーのコールバック通知を整備した。エラーコード名の付与、テスト環境の調整、ベンチマークの更新、行処理の最適化も進めた。行イベントは利用者には転送されず、カスタムパーサーの指定も利用できなくなった。",
+    "startIndex": 33,
+    "endIndex": 42,
+    "children": [
+      "47379b4cda1103fc36cd4b66c6de17c6a3dd4427",
+      "2c99ed843fb99479055c262b58500f926a17d801",
+      "7a41670c1b1c29b09f1bcb161f211747a8178bde",
+      "6dd64aca9daeb43d56e26429456cd557138a40de",
+      "4134beef144683074b6fad41cb26b55f779e950e",
+      "5113f51235f3eb297332cd8e470a291e1b243207",
+      "123843ec5487ad76d97f3aa516cb6dd26fac24d1",
+      "e961c06a9cf1d9a8b4bd42618d3808cb5ec4472c",
+      "147036e167eb39b5c1c34d7d76c62b1a7edae1a5",
+      "9406edf81b79e6ff114a41f7369c50209eb34386"
+    ]
+  },
+  {
+    "id": "ba4cc70f-f47d-4463-914e-cb923f421912",
+    "name": "基本利用方法とエラー処理の文書整備",
+    "description": "READMEに接続、クエリ、終了の使用例と処理順序を記載し、エラーの受け取り方や致命的エラーの伝播例を整備した。エラー分類や属性の説明は文書上の記載であり、実装の変更を示すものではない。",
+    "startIndex": 43,
+    "endIndex": 50,
+    "children": [
+      "107344209981df8f7d0b596fe56e997972d44d6a",
+      "1a4365f8268339812eb46df68f487387a11ba0fe",
+      "401303f819c3219d5d651b9d438b295da395162a",
+      "945ca281b5289f6afe1c654a4158a0ec1978839d",
+      "107bab201611c5c16ed67abe89c2a8920af73bad",
+      "58e16dbe0dfe4ce4cc7e5e10a880e1511794a978",
+      "04df4ce836f0e4ff115d87c5ad2502f0bdc805ae",
+      "438b2ef8ccb820c79635c9caef1bc127a4fb9a96"
+    ]
+  },
+  {
+    "id": "5979eba6-497b-423c-a6e0-2de3ea4c6325",
+    "name": "エラー処理の改善と利用・検証の整備",
+    "description": "致命的なネットワークエラーの伝播と待機シーケンスの解放を実装し、認証失敗時にも保留中のコールバックへ致命的エラーを伝えるよう拡張した。接続拒否と認証失敗の統合テストを整備し、通常エラーやエラーコードの利用案内、FAQの予定項目を整理した。",
+    "startIndex": 51,
+    "endIndex": 68,
+    "children": [
+      "324961c7926115e7110de943385f308f818f9e40",
+      "b0b0b477c26d1f39c4745db38aee494e5ba82836",
+      "d67ac17af361e4d04ce6da8b9f9468694f1539dc",
+      "db1ca0736e7dc7c591018fb0cb2732a36b7ad487",
+      "cd777df309be837cee61c0d9485962cd5786dde0",
+      "47702d6b816dcaef39aa2806b23e441d6446d500",
+      "2488e8fd82f4c35bd013bab08a7dbffd3f95743c",
+      "e4ac782db27b1978667687f609c1c51c53638261",
+      "e450198350dbb8220c85437c48c85be34ed91fc2",
+      "0648b90723df3e53f5fbec9ca1f4835d397904c9",
+      "8f4cbccc903483aaf149a8e7fd41a3552e92700e",
+      "756f03fdd6d5c41453703a49816703c8d7078700",
+      "2d303c0c34f32dc679e23ae53cc53e453e07fb24",
+      "abe9bcde8c830c856ff7b53259001c7bfdd55c43",
+      "b6fd43935488ceaea5129903e1f022d274c9c59a",
+      "df83b3991fd46234aacc559364f3dd6ad535b8a4",
+      "29d5831b259b349ee1301456cf622b29c995af7d",
+      "0aa798d5c8d1d9cc08210af1765deae26a14ef9d"
+    ]
+  },
+  {
+    "id": "46726620-68c4-46a3-aec8-7cd6853310f1",
+    "name": "イベントによるエラー通知とプロトコル例外処理の拡充",
+    "description": "接続およびクエリのイベントを通じたエラー通知と振り分けを整備し、統合テストで検証した。パケット処理例外やエラーコードを改善するとともに、エラー委譲の理由に関する文書を補足した。",
+    "startIndex": 69,
+    "endIndex": 80,
+    "children": [
+      "22a9fceb2931837c0b9668f8c8cb74aa4de0c9b7",
+      "5c78e17a0f034f5a7a1b6afadbb88e86b9101a9b",
+      "c5838add49a0635499f2be414d26167dd9077975",
+      "e365f3b68b2c066d624fe32be576ca75ee418e78",
+      "aed7edef71d41b12f2445798bb0a93c811afd448",
+      "43793f1a3fcef60a3f906da85c7622c8ca415926",
+      "be71e38e119ad1e6c18b9bb16f70a9ede782912d",
+      "de4b74ac2a34da2ca54d3169f7971c38c9d7a216",
+      "12b83b268e177ee5dfd4fd2eba4de8de9016d8cb",
+      "39c9aef3b6907bf5709cca9a09a66e15ebcce507",
+      "71ce8e41a3cc7a1cd6a550348ab4d5a85afe1e8c",
+      "0d04bde6b546bbe5a5c4d3f339d0cdebed96c968"
+    ]
+  },
+  {
+    "id": "af92c64a-6a32-4ddf-bdb0-ac654a2e96bf",
+    "name": "クエリ値の型変換とSQL値処理の拡充",
+    "description": "接続・クエリ単位の型変換制御を導入し、数値、日付、バイナリなどの結果値の扱いを段階的に整備した。SQL値のエスケープも追加し、テスト、ベンチマーク、型対応の文書を更新した。",
+    "startIndex": 81,
+    "endIndex": 88,
+    "children": [
+      "878b434bfd795b35791fde82b6320d8473648548",
+      "41a2fd0bc95daf66edd0d2e2d4b03efbc7bbcdf3",
+      "1ff2382477b54226500e992e2625ada5d1054d3f",
+      "9a2638eedb47bde11de42d0df567d3ff849203d7",
+      "2fb4c671acad1a8376e2f0bec3f2d50c6ff2cf1d",
+      "5afe0b7b63857c4e39a9eaf15a79996cbdd9ceb7",
+      "4ac13bde586aec657d2894b9ef7fbae1b6c7e46d",
+      "7bdb72c85b0bda821701f759533c1505ce68e849"
+    ]
+  },
+  {
+    "id": "903a1188-d138-4027-8396-58b97bdc69d5",
+    "name": "型変換の利用案内と関連処理の整備",
+    "description": "型変換の対応表や精度上の注意を詳しくし、貢献者・スポンサーの案内を整備した。あわせてヌル終端文字列の解析を改善し、利用箇所が確認できないDECIMAL型変換の内部マッピングを削除した。",
+    "startIndex": 89,
+    "endIndex": 95,
+    "children": [
+      "5e50c0f726ac58341eb63c00ceabb45d28158938",
+      "10840109ff3a5d5b9e06e3fc69f7fb7cc6754e6e",
+      "dac5a8fd6d4b27f91db41f7ed015e5027f98ba08",
+      "e7be9c36bb32d0774099d52df5ec652ad26dfba9",
+      "6c8d28c57063d4bcb9e47fb6a658f51c8c8ca41f",
+      "be21435e28dd5bfc310a6dca1f5af998efcddc5c",
+      "8ab54c6220aba12a2079acd82dc9be25de4eca4a"
+    ]
+  },
+  {
+    "id": "b03ed54f-7fa1-4f53-a434-c8be97b88ac8",
+    "name": "プロトコル処理の堅牢化と診断機能の整備",
+    "description": "致命的エラー時のキュー制御やストリーム終了通知を整え、パケット種別の判定と異常時の通知を改善した。送受信パケットのデバッグ出力を追加し、コールバック内の例外に関する検証やパケット書き出しの修正も行った。",
+    "startIndex": 96,
+    "endIndex": 104,
+    "children": [
+      "8bb2a7d623d667696f9f5eee20347867ae0e4596",
+      "0afe6cffcd08a8e2cf469583ec458507a4ff31ea",
+      "d67a971c97a4c18c8de51d77370e2342984fabb7",
+      "7f0eac194eb26d0ac6bba6e6e214eba52e0cc486",
+      "cc94df8fbcc4dabccf327ab2c161ceb510bdee1f",
+      "1acf0c8db1d868b4751f8594b423f37c2db07d20",
+      "d956384b8ea22c86c71bb9063fd74f04e8d97360",
+      "8c1b09c4ecb4ec1083c100eb94c8b1263ea995ad",
+      "dfa96a2da6dc983ff880597bf0c33c44d39e7b78"
+    ]
+  },
+  {
+    "id": "8d2e411c-45b0-4f28-a41d-878471236a01",
+    "name": "接続終了・破棄の制御と利用案内の整備",
+    "description": "接続終了時のコールバック通知と即時破棄を整備し、終了・破棄後のクエリ投入を拒否する処理と統合テストを追加した。接続終了方法やエラー処理の利用案内を更新し、終了前の致命的エラーに関する説明も補足した。",
+    "startIndex": 105,
+    "endIndex": 113,
+    "children": [
+      "c2a6200709a663a1126b3b86cf559919bc9a9a24",
+      "ba1ebbdf91f8bcb1bb6d9b500675519a16f9abaf",
+      "a9d2f1c251dbcdf8572c0fdba040a99a98be8170",
+      "ba2e34fbb4937845fb83fc4874672fb1ec6fc169",
+      "567cbe6c7f9ec74284225007a5bd0c6c8ae8dd63",
+      "87f465285df15813935cb6498c24aade62c879f4",
+      "b612611619b13cb293e066ca3564ed514d2d0e6d",
+      "2b32a22979b37e4d7b2b0d6f1d740579e0f5a83b",
+      "2dd514e1cb3f121aa92d3109c375534fba4fad20"
+    ]
+  },
+  {
+    "id": "59a08f83-634e-437d-a599-c9e6f1396d88",
+    "name": "暗黙的接続の導入と接続案内の整備",
+    "description": "明示的な接続操作を省略した場合の自動接続を追加し、統合テストで検証した。接続設定の既定値や接続エラーの扱いを文書化するとともに、受信パーサーのヌル終端バッファ読み取りを修正した。",
+    "startIndex": 114,
+    "endIndex": 119,
+    "children": [
+      "4c9c7aea4c8c7235b7f9556810b4221ae8cef7b0",
+      "797517b71d0dc2cb8db03081b3a6815a4b69410c",
+      "3b5d0086d4e1d123f42cc5cc8cd5f40a8bec0003",
+      "088739f7cb1261e62fb9471bad6665f52a205782",
+      "8d86e23aba7e0783c3cba372c62afa9802186e78",
+      "beb89e4c23239e1290dfcd777ca00252d71424a7"
+    ]
+  },
+  {
+    "id": "cac5218b-e929-42b0-a237-13967be8bd2e",
+    "name": "SQL値の整形・エスケープの拡張と検証環境の整備",
+    "description": "SQL値のエスケープに関する利用案内を拡充し、プレースホルダーによるSQL整形と配列・オブジェクトのエスケープを実装、テストした。あわせてテスト用データベースの準備を整え、Travis CIの設定とビルド状態の案内を追加した。",
+    "startIndex": 120,
+    "endIndex": 127,
+    "children": [
+      "1ba0cbfdf3cd442ec658b5a018aebeb8abc69d8b",
+      "293dd0d364da4e09a1746ad5300e9d300978dc3c",
+      "16a94c4e0820c99e38c4c9b5b71229aa8f36dbb7",
+      "265174922bbdd37a53ebb0f69df96290d0662a37",
+      "0c4c29251db659186bbf101f6968113c54672cfa",
+      "aba8984b9210c039deb96e1e53bbbe8248bc2899",
+      "754c2e51be01da3b5997e75059db8723a47092da",
+      "c51d551e7081f309a349c0e2f4c65770a2f6e495"
+    ]
+  },
+  {
+    "id": "4df7fbd4-479a-4183-8bc9-8de8c6236aaf",
+    "name": "接続・SQL処理の互換性改善とCI検証の調整",
+    "description": "プラグインデータのないハンドシェイクやBufferの16進変換に対応し、接続・SQL処理の互換性を改善した。あわせてCI用接続設定、統合テストの実行対象と診断出力を調整し、npm testをテストスイートに委譲した。",
+    "startIndex": 128,
+    "endIndex": 138,
+    "children": [
+      "1c1c0c11c2eb168da8f4c49db22599b1683d6c56",
+      "940163051b33e111370fbb292666e4668c519a27",
+      "7c9bcc19a0c9d78cfab79ecc96fc7f1acaf5b7dc",
+      "c19f3cf71584fd09d80d900d47d02d17f0e9b5a1",
+      "962b55ab73c0ba1d8511cc078e4a0dfda51c73a0",
+      "82bf3e25e75459e9b4995a5a881c2b63e693ed41",
+      "d551e6c902f99f601cbbd364ac59e5c5fff68198",
+      "3b69acd9ca0611181cf4845c51804d22aeffac6e",
+      "2fa9242d7756ac8f3eb345f8711d41d59fd07b2a",
+      "51e6d007a99c1afe5a83536f15c86d528a21140c",
+      "9477e9fb5b634e22d288ae806109e31720e65e03"
+    ]
+  },
+  {
+    "id": "92921178-250d-41b9-abc5-8866fad26233",
+    "name": "クエリ操作とプロトコル解析の拡張、利用案内の整備",
+    "description": "クエリオブジェクトからのSQL参照と型変換制御を追加し、利用方法と注意点を文書化した。長さ付き数値の解析範囲と精度検査も拡張し、基本利用案内や今後の対応項目、スポンサー情報を整理した。",
+    "startIndex": 139,
+    "endIndex": 145,
+    "children": [
+      "babfd61e757931a7039bf1ac9e738470f62927b0",
+      "39e65639fe4cdfeb38e524116cdc5b470210b672",
+      "80439c567f47d0cf49d0fadfe4d6b03c005d3bfc",
+      "7f74c9de9b4210bb76ca8e515aff028de0678a58",
+      "1c9fd60082e7e9d64f9c67408583e908e54a7232",
+      "7220032183ecb233ff18bc08033f4700af648759",
+      "ac24bf5a1bfc921254eb5bade0f9fc8436c7f54a"
+    ]
+  },
+  {
+    "id": "9d222dc4-f42a-4dde-aa98-29419c73ad17",
+    "name": "クエリ結果のストリーミング制御と利用方法の整備",
+    "description": "行単位のストリーミングと並列クエリの利用方法を文書化し、接続の受信処理とパケット解析を一時停止・再開する機能を追加した。ストリーミングの注意点や制約も明確化した。",
+    "startIndex": 146,
+    "endIndex": 151,
+    "children": [
+      "0d0251e68c4ab2516c1a939a52078a2e68e7ee7e",
+      "5e51c946ae233e2acdecc19849d7ea5481c89aac",
+      "ccf4b1912a12b98135c3a65e5f5b506da36a05f8",
+      "0bb82d49c65f53aecd2c009c18a497c71712305a",
+      "e7d6bf8c048304cc09e8f8b1cf0a7ad4b26cb8e6",
+      "67fb4a068c0946209ca5f6b329846ca060a485f2"
+    ]
+  },
+  {
+    "id": "485559fc-3f70-4a5d-9686-fda9f62b09f3",
+    "name": "利用・問題報告・ライセンス情報の整備",
+    "description": "デバッグと問題報告の案内を追加し、MITライセンスの利用条件を明示した。あわせてドライバーの概要、SQL値のエスケープ、型変換やプロジェクト情報の説明を整理した。",
+    "startIndex": 152,
+    "endIndex": 159,
+    "children": [
+      "d3ce47cd718579fa04fa33bfa59b3b0b6aca7103",
+      "1e69da28322738f19780915ba48e5cd2b8f79eb8",
+      "36a3bb517bea668ce45b963b29d710d32e26e89e",
+      "d602c24cee4930956079bdd9c5eff5ee9a5c08f6",
+      "8108b8dded8f77a6efc9a4caad25f498d783fe12",
+      "6c96d9d9e109b224ea479ac3d3024d040093fdf2",
+      "9f48ae30cd6be24609cc83d5a3e22668d2d2641c",
+      "9adc7a8050daddca3952ad2f4ed01554b7144774"
+    ]
+  },
+  {
+    "id": "83a662b2-f5f3-4496-a52c-f23ab535857e",
+    "name": "接続とストリーミング処理の堅牢化",
+    "description": "ストリーミング中の接続破棄後に解析が続かないよう変更し、予期しないサーバー切断を致命的エラーとして通知するようにした。関連テストと利用案内を整備し、コミュニティへの参加方法や対応状況の文書も更新した。",
+    "startIndex": 160,
+    "endIndex": 165,
+    "children": [
+      "d6ffdb5c172f7a54cd9c339e138918ab2ca7c489",
+      "93dc7626d09f30a697c9d7b5e807889946428cf4",
+      "62e11efbe7482effe02ad10b3aba17b0376da586",
+      "c4bb53224e48c5536fbafb07ab77ba522b5b34ec",
+      "f779bd0920d1e41c586d9f8308bc39c66dee84a0",
+      "840596fd9c78681f16513dac9bea48a155ccadac"
+    ]
+  },
+  {
+    "id": "c5ba9418-7746-4f3e-aaf8-fa910abd7489",
+    "name": "複数ステートメントと結果通知の拡張",
+    "description": "複数SQL文の結果集約と文別エラー通知を実装し、ストリーミング通知をresultイベントへ変更した。複数ステートメントは接続オプションによる明示的な有効化とし、結果やエラーの扱い、ストアドプロシージャの利用方法を文書化した。",
+    "startIndex": 166,
+    "endIndex": 170,
+    "children": [
+      "0e3582549c43f1c8b4d4e74dd7960f94da059b65",
+      "cf4cc6b625a15b6adfa9d4018b7ee26f7da744f2",
+      "58f933b907a53adc96efb1f8ba07b3f492776955",
+      "0f0affc2b6f8a45f42801160e6378486e3209b37",
+      "9a3067524986be2dea9f44ba057ea7c1e88461e4"
+    ]
+  },
+  {
+    "id": "f1080034-28f6-4b72-837b-040f186216b8",
+    "name": "接続・プロトコル処理の検証基盤強化",
+    "description": "接続設定とプロトコル定数を整理し、開発依存関係と利用文書を更新した。サーバー切断時の検証を拡充するとともに、偽MySQLサーバーとパケットの読み書きを整備し、致命的エラーをcloseイベントにも伝達するようにした。",
+    "startIndex": 171,
+    "endIndex": 175,
+    "children": [
+      "59a1a705f5ac367dc3768985940b81e60ee23884",
+      "5b292134c30272fe9d8e2e024aa70a50e39b1ac8",
+      "3fc4eaed89b1aef99d404a3453548c18d0557f95",
+      "4ff127fe1e58ead23d07fd7368acd5ca2ab33c28",
+      "9b4b08ba4289b3a03bf2f071e269e8a23bab3f71"
+    ]
+  },
+  {
+    "id": "003b2538-6d32-4a0f-a566-a816ae26bb81",
+    "name": "接続・プロトコル処理の検証と終了通知の整備",
+    "description": "接続設定とプロトコル定数を整理し、開発依存関係と利用文書を更新した。偽MySQLサーバーとパケットの読み書きを整備して切断時の検証を拡充し、致命的エラーをcloseイベントに伝達するとともに、正常な接続終了時のclose通知とテストを整えた。",
+    "startIndex": 171,
+    "endIndex": 177,
+    "children": [
+      "59a1a705f5ac367dc3768985940b81e60ee23884",
+      "5b292134c30272fe9d8e2e024aa70a50e39b1ac8",
+      "3fc4eaed89b1aef99d404a3453548c18d0557f95",
+      "4ff127fe1e58ead23d07fd7368acd5ca2ab33c28",
+      "9b4b08ba4289b3a03bf2f071e269e8a23bab3f71",
+      "13f819097630fd5c788ad40c3bda75bcae2dbdf4",
+      "819270791f5a8cabe3aa678a35c461c57e3616ca"
+    ]
+  },
+  {
+    "id": "c9e1f131-7ed5-4c23-9f8e-35679c441692",
+    "name": "接続・クエリの利用案内と移行手順の整備",
+    "description": "接続終了・再接続やエラー処理を含む既存機能の利用案内を整備し、旧バージョンからの移行時に必要なAPIや動作の変更点を文書化した。",
+    "startIndex": 178,
+    "endIndex": 179,
+    "children": [
+      "4e67ae1ba7f6ef3e8ea3ab1f6b5c319f26119cce",
+      "14288e8fc578d28b4202519f49b2b5dd4b40ceb3"
+    ]
+  }
+]
