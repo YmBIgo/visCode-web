@@ -3,6 +3,7 @@ import Step from "./pages/Step"
 import Steps from "./pages/Steps"
 import { useEffect, useState } from "react"
 import { convertToGroupResult, type GroupResult } from "./types/group"
+import CommitDetail from "./pages/CommitDetail"
 
 function App() {
   const [groups, setGroups] = useState<GroupResult[]>([])
@@ -42,6 +43,9 @@ function App() {
         } />
         <Route path="/steps/:stepId" element={
           <Step groups={groups} />
+        } />
+        <Route path="/commits/:commitId" element={
+          <CommitDetail groups={groups} />
         } />
       </Routes>
     </div>
