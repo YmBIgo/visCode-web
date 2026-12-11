@@ -83,7 +83,16 @@ function Snapshot({ group, commitIndex, commitOrder, isStart }: {
           </Typography>
         </Stack>
         {tree && (
-          <Stack direction="row" role="group" aria-label={`コミット #${commitIndex} の青いノード`} sx={{ alignItems: "center", flexWrap: "wrap", gap: 0.75, px: 2.5, py: 1, borderBottom: "1px solid #dce3ed" }}>
+          <Stack direction="row" role="group" aria-label={`コミット #${commitIndex} の青いノード`} sx={{
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: 0.75,
+            px: 2.5,
+            py: 1,
+            borderBottom: "1px solid #dce3ed",
+            overflow: "scroll",
+            height: "100px"
+          }}>
             <Typography variant="body2" sx={{ color: "#455a75" }}>
               対応するノード（{blueNodes.length}）
             </Typography>
