@@ -1,9 +1,12 @@
 import { Alert, Box, Button, CircularProgress, Stack, Typography } from "@mui/material";
-import { useEffect, useState } from "react";
+import type { ReactFlowInstance } from "@xyflow/react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router";
 import { convertToTree, type Tree } from "../types/tree";
 import TreeFlow from "../components/TreeFlow";
+import RelatedNodes from "../components/RelatedNodes";
 import type { GroupResult } from "../types/group";
+import type { TreeNode } from "../utils/treeToFlow";
 
 type Props = {
   groups: GroupResult[];
@@ -24,11 +27,18 @@ function CommitSnapshot({ groups, commitId }: Props & { commitId: number | null 
   const [commitDetail, setCommitDetail] = useState<Tree | null>(null);
   const [failed, setFailed] = useState(false);
   const [selected, setSelected] = useState<Omit<Tree, "children"> | null>(null);
+  const [flow, setFlow] = useState<ReactFlowInstance<TreeNode> | null>(null);
   const [commitOrder, setCommitOrder] = useState<string[]>([]);
   const groupIndex = groups.findIndex(({ startIndex, endIndex }) =>
     commitIndex !== null && startIndex <= commitIndex && commitIndex <= endIndex
   );
   const currentCommit = commitIndex !== null ? commitOrder[commitIndex] : undefined;
+  const shas = useMemo(() => currentCommit ? [currentCommit] : emptyShas, [currentCommit]);
+  const relatedShas = commitId !== null
+    ?
+    [commitOrder[commitId]]
+    :
+    emptyShas
   const group = groups[commitIndex !== null ? groupIndex : -1];
 
   const relatedCommits = [...new Set(group?.children)]
@@ -101,19 +111,23 @@ function CommitSnapshot({ groups, commitId }: Props & { commitId: number | null 
           <Box component="section" aria-labelledby="commit-tree-heading" sx={panel}>
             <Stack direction="row" sx={{ flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 1, px: 2.5, py: 1.75, borderBottom: "1px solid #dce3ed" }}>
               <Typography component="h3" id="commit-tree-heading" sx={{ fontWeight: 700 }}>機能状態木</Typography>
-              {group && (
+              {currentCommit && (
                 <Typography variant="body2" sx={{ color: "#455a75" }}>
                   <Box component="span" aria-hidden="true" sx={{ color: "#2563eb", mr: 0.75 }}>●</Box>
-                  区間内で変更された機能
+                  このコミットで変更された機能
                 </Typography>
               )}
             </Stack>
+            {commitDetail && currentCommit && (
+              <RelatedNodes tree={commitDetail} shas={relatedShas} selectedNodeId={selected?.id} flow={flow} />
+            )}
             {commitDetail ? (
               <Box sx={{ bgcolor: "#f8faff", "& > div": { minHeight: 320, maxHeight: { xs: "55vh", md: "65vh" } } }}>
                 <TreeFlow
                   tree={commitDetail}
-                  shas={currentCommit ? [currentCommit?.toString()] : emptyShas}
+                  shas={shas}
                   selectedNodeId={selected?.id}
+                  onInit={setFlow}
                   onClickNode={setSelected}
                 />
               </Box>

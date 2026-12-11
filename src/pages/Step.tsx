@@ -1,11 +1,12 @@
-import { Alert, Box, Button, Chip, CircularProgress, Stack, Typography } from "@mui/material";
+import { Alert, Box, Button, CircularProgress, Stack, Typography } from "@mui/material";
 import type { ReactFlowInstance } from "@xyflow/react";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router";
+import RelatedNodes from "../components/RelatedNodes";
 import TreeFlow from "../components/TreeFlow";
 import type { GroupResult } from "../types/group";
 import { convertToTree, type Tree } from "../types/tree";
-import { isChangedNode, type TreeNode } from "../utils/treeToFlow";
+import type { TreeNode } from "../utils/treeToFlow";
 
 type Props = {
   groups: GroupResult[];
@@ -30,18 +31,6 @@ function Snapshot({ group, commitIndex, commitOrder, isStart }: {
   const [selected, setSelected] = useState<Omit<Tree, "children"> | null>(null);
   const [flow, setFlow] = useState<ReactFlowInstance<TreeNode> | null>(null);
   const shas = useMemo(() => isStart ? group.children.slice(0, 1) : group.children, [group.children, isStart]);
-  const changedNodes = useMemo(() => {
-    const nodes: Tree[] = [];
-
-    function visit(node: Tree) {
-      if (isChangedNode(node, shas)) nodes.push(node);
-      node.children.forEach(visit);
-    }
-
-    if (tree) visit(tree);
-    return nodes;
-  }, [tree, shas]);
-  const blueNodes = changedNodes.filter((node) => node.id !== selected?.id);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -82,34 +71,7 @@ function Snapshot({ group, commitIndex, commitOrder, isStart }: {
             区間内で変更された機能
           </Typography>
         </Stack>
-        {tree && (
-          <Stack direction="row" role="group" aria-label={`コミット #${commitIndex} の青いノード`} sx={{
-            alignItems: "center",
-            flexWrap: "wrap",
-            gap: 0.75,
-            px: 2.5,
-            py: 1,
-            borderBottom: "1px solid #dce3ed",
-            overflow: "scroll",
-            height: "100px"
-          }}>
-            <Typography variant="body2" sx={{ color: "#455a75" }}>
-              対応するノード（{blueNodes.length}）
-            </Typography>
-            {blueNodes.map((node) => (
-              <Chip
-                key={node.id}
-                label={node.name}
-                size="small"
-                disabled={!flow}
-                onClick={() => {
-                  void flow?.fitView({ nodes: [{ id: node.id }], maxZoom: 1.2, duration: 300 });
-                }}
-                sx={{ maxWidth: "100%", bgcolor: "#e0f2fe", color: "#1d4ed8" }}
-              />
-            ))}
-          </Stack>
-        )}
+        {tree && <RelatedNodes tree={tree} shas={shas} selectedNodeId={selected?.id} flow={flow} />}
         <Box sx={{
           bgcolor: "#f8faff",
           "& > div:first-of-type": { minHeight: 320, maxHeight: { xs: "55vh", md: "65vh" } },
