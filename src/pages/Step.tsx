@@ -20,6 +20,15 @@ const panel = {
   overflow: "hidden",
 };
 
+function findNodePath(tree: Tree, nodeId: string): Tree[] | undefined {
+  if (tree.id === nodeId) return [tree];
+
+  for (const child of tree.children) {
+    const path = findNodePath(child, nodeId);
+    if (path) return [tree, ...path];
+  }
+}
+
 function Snapshot({ group, commitIndex, commitOrder, isStart }: {
   group: GroupResult;
   commitIndex: number;
@@ -31,6 +40,7 @@ function Snapshot({ group, commitIndex, commitOrder, isStart }: {
   const [selected, setSelected] = useState<Omit<Tree, "children"> | null>(null);
   const [flow, setFlow] = useState<ReactFlowInstance<TreeNode> | null>(null);
   const shas = useMemo(() => isStart ? group.children.slice(0, 1) : group.children, [group.children, isStart]);
+  const selectedPath = tree && selected ? findNodePath(tree, selected.id) : undefined;
 
   useEffect(() => {
     const controller = new AbortController();
@@ -106,6 +116,38 @@ function Snapshot({ group, commitIndex, commitOrder, isStart }: {
         {selected ? (
           <Stack spacing={2} sx={{ overflowWrap: "anywhere" }}>
             <Typography component="h4" sx={{ fontWeight: 700 }}>{selected.name}</Typography>
+            {selectedPath && (
+              <Box component="section" aria-labelledby="node-path-heading">
+                <Typography component="h5" variant="body2" id="node-path-heading" sx={{ fontWeight: 700, mb: 1 }}>
+                  ルートからの経路
+                </Typography>
+                <Box component="ol" sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                  gap: 0.75,
+                  listStyle: "none",
+                  p: 0,
+                  m: 0,
+                }}>
+                  {selectedPath.map((node, index) => (
+                    <Box component="li" key={node.id} sx={{ display: "flex", alignItems: "center", gap: 0.75, minWidth: 0 }}>
+                      {index > 0 && <Box component="span" aria-hidden="true" sx={{ color: "#64748b" }}>→</Box>}
+                      <Typography component="span" variant="body2" aria-current={node.id === selected.id ? "true" : undefined} sx={{
+                        bgcolor: node.id === selected.id ? "#fee2e2" : "#eef2f7",
+                        color: node.id === selected.id ? "#991b1b" : "#455a75",
+                        borderRadius: 1,
+                        px: 0.75,
+                        py: 0.25,
+                        minWidth: 0,
+                      }}>
+                        {node.name}
+                      </Typography>
+                    </Box>
+                  ))}
+                </Box>
+              </Box>
+            )}
             <Typography variant="body2" sx={{ color: "#455a75", lineHeight: 1.8 }}>{selected.description}</Typography>
             <Box sx={{ borderTop: "1px solid #dce3ed", pt: 2 }}>
               <Typography component="h5" variant="body2" sx={{ fontWeight: 700, mb: 1 }}>
