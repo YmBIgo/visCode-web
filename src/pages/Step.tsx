@@ -1,9 +1,11 @@
-import { Alert, Box, Button, CircularProgress, Stack, Typography } from "@mui/material";
-import { useEffect, useState } from "react";
+import { Alert, Box, Button, Chip, CircularProgress, Stack, Typography } from "@mui/material";
+import type { ReactFlowInstance } from "@xyflow/react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router";
 import TreeFlow from "../components/TreeFlow";
 import type { GroupResult } from "../types/group";
 import { convertToTree, type Tree } from "../types/tree";
+import { isChangedNode, type TreeNode } from "../utils/treeToFlow";
 
 type Props = {
   groups: GroupResult[];
@@ -26,6 +28,20 @@ function Snapshot({ group, commitIndex, commitOrder, isStart }: {
   const [tree, setTree] = useState<Tree | null>(null);
   const [failed, setFailed] = useState(false);
   const [selected, setSelected] = useState<Omit<Tree, "children"> | null>(null);
+  const [flow, setFlow] = useState<ReactFlowInstance<TreeNode> | null>(null);
+  const shas = useMemo(() => isStart ? group.children.slice(0, 1) : group.children, [group.children, isStart]);
+  const changedNodes = useMemo(() => {
+    const nodes: Tree[] = [];
+
+    function visit(node: Tree) {
+      if (isChangedNode(node, shas)) nodes.push(node);
+      node.children.forEach(visit);
+    }
+
+    if (tree) visit(tree);
+    return nodes;
+  }, [tree, shas]);
+  const blueNodes = changedNodes.filter((node) => node.id !== selected?.id);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -59,13 +75,32 @@ function Snapshot({ group, commitIndex, commitOrder, isStart }: {
       <Box component="section" aria-labelledby="tree-heading" sx={panel}>
         <Stack direction="row" sx={{ flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 1, px: 2.5, py: 1.75, borderBottom: "1px solid #dce3ed" }}>
           <Typography component="h3" id="tree-heading" sx={{ fontWeight: 700 }}>
-            機能状態木
+            機能状態木 · コミット #{commitIndex}
           </Typography>
           <Typography variant="body2" sx={{ color: "#455a75" }}>
             <Box component="span" sx={{ color: "#2563eb", mr: 0.75 }} aria-hidden="true">●</Box>
             区間内で変更された機能
           </Typography>
         </Stack>
+        {tree && (
+          <Stack direction="row" role="group" aria-label={`コミット #${commitIndex} の青いノード`} sx={{ alignItems: "center", flexWrap: "wrap", gap: 0.75, px: 2.5, py: 1, borderBottom: "1px solid #dce3ed" }}>
+            <Typography variant="body2" sx={{ color: "#455a75" }}>
+              対応するノード（{blueNodes.length}）
+            </Typography>
+            {blueNodes.map((node) => (
+              <Chip
+                key={node.id}
+                label={node.name}
+                size="small"
+                disabled={!flow}
+                onClick={() => {
+                  void flow?.fitView({ nodes: [{ id: node.id }], maxZoom: 1.2, duration: 300 });
+                }}
+                sx={{ maxWidth: "100%", bgcolor: "#e0f2fe", color: "#1d4ed8" }}
+              />
+            ))}
+          </Stack>
+        )}
         <Box sx={{
           bgcolor: "#f8faff",
           "& > div:first-of-type": { minHeight: 320, maxHeight: { xs: "55vh", md: "65vh" } },
@@ -73,8 +108,9 @@ function Snapshot({ group, commitIndex, commitOrder, isStart }: {
           {tree ? (
             <TreeFlow
               tree={tree}
-              shas={isStart ? group.children.slice(0, 1) : group.children}
+              shas={shas}
               selectedNodeId={selected?.id}
+              onInit={setFlow}
               onClickNode={setSelected}
             />
           ) : (

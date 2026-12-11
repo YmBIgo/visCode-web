@@ -14,6 +14,10 @@ export type TreeNode = Node<
 const NODE_WIDTH = 240;
 const NODE_HEIGHT = 120;
 
+export function isChangedNode(node: Pick<Tree, "shas">, shas: readonly string[]) {
+  return shas.some((sha) => node.shas.includes(sha));
+}
+
 export function treeToFlow(
   tree: Tree,
   direction: "TB" | "LR" = "TB",
@@ -41,7 +45,7 @@ export function treeToFlow(
     nodes.push({
       id: tree.id,
       type: "tree",
-      data: { ...data, changedInSection: shas.some((sha) => data.shas.includes(sha)) },
+      data: { ...data, changedInSection: isChangedNode(data, shas) },
       position: { x: 0, y: 0 },
     });
 

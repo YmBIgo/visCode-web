@@ -6,12 +6,13 @@ import {
   Background,
   Controls,
   MiniMap,
+  type ReactFlowInstance,
 } from "@xyflow/react";
 
 import "@xyflow/react/dist/style.css";
 
 import type { Tree } from "../types/tree";
-import { treeToFlow } from "../utils/treeToFlow";
+import { treeToFlow, type TreeNode } from "../utils/treeToFlow";
 import CustomTreeNode from "./CustomTreeNode";
 
 const nodeTypes = {
@@ -22,10 +23,11 @@ type Props = {
   tree: Tree;
   shas: string[];
   selectedNodeId?: string;
+  onInit?: (instance: ReactFlowInstance<TreeNode>) => void;
   onClickNode: (data: Omit<Tree, "children">) => void;
 };
 
-export default function TreeFlow({ tree, shas, selectedNodeId, onClickNode }: Props) {
+export default function TreeFlow({ tree, shas, selectedNodeId, onInit, onClickNode }: Props) {
   const { nodes, edges } = useMemo(
     () => treeToFlow(tree, "LR", shas),
     [tree, shas]
@@ -37,13 +39,14 @@ export default function TreeFlow({ tree, shas, selectedNodeId, onClickNode }: Pr
 
   return (
     <div style={{ width: "100%", height: "80vh" }}>
-      <ReactFlow
+      <ReactFlow<TreeNode>
         nodes={displayNodes}
         edges={edges}
         nodeTypes={nodeTypes}
         nodesDraggable={false}
         nodesConnectable={false}
         fitView
+        onInit={onInit}
         onNodeClick={(_, node) => onClickNode(node.data)}
       >
         <Background />
