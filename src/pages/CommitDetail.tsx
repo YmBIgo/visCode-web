@@ -100,6 +100,15 @@ function CommitSnapshot({ groups, commitId }: Props & { commitId: number | null 
             <Typography variant="body2" sx={{ color: "#bfdbfe", fontFamily: "monospace" }}>mysqljs/mysql</Typography>
             <Typography component="h2" sx={{ color: "inherit", fontWeight: 750, fontSize: { xs: "1.35rem", md: "1.75rem" } }}>
               {commitIndex === null ? "コミット詳細" : `コミット #${commitIndex}`}
+              {"　"}
+              <a
+                href={`https://github.com/mysqljs/mysql/commit/${currentCommit ?? ""}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: "white" }}
+              >
+                {currentCommit?.slice(0, 7) ?? ""}
+              </a>
             </Typography>
             {group && (
               <Typography variant="body2" sx={{ color: "#d8e5f4" }}>{group.name}</Typography>

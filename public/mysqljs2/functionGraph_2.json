@@ -1,0 +1,172 @@
+{
+  "id": "d750262f-7243-4dda-8d6a-c94a8666dcd5",
+  "name": "mysqlの機能状態木",
+  "description": "mysqlの機能状態木",
+  "files": [],
+  "shas": [
+    "61b94ee0ab689327e25c8febf94cbae09a9ec3ce",
+    "1741ddd48ee94898e91715d4594f9078a0ced47d",
+    "66a39cfccd03821ede537a33aacb81eb4cc5e8fa"
+  ],
+  "children": [
+    {
+      "id": "9f6a3b26-6b4a-4b75-9a3b-2e7d2e9c1a01",
+      "name": "MySQL接続管理",
+      "description": "MySQLサーバーへの接続に関する機能を管理する。",
+      "files": [],
+      "shas": [
+        "61b94ee0ab689327e25c8febf94cbae09a9ec3ce",
+        "66a39cfccd03821ede537a33aacb81eb4cc5e8fa"
+      ],
+      "children": [
+        {
+          "id": "9f6a3b26-6b4a-4b75-9a3b-2e7d2e9c1a02",
+          "name": "MySQL接続設定の既定値適用",
+          "description": "接続設定のhost、user、password、port、databaseを保持する。未指定または空値の場合はhostにlocalhost、portに3306を設定し、userとpasswordの既定値はundefinedとなる。また、最大パケットサイズ、UTF-8の照合順序番号、クライアント機能フラグを固定値で設定する。",
+          "files": [
+            "lib/MysqlConfig.js",
+            "lib/MysqlConnection.js"
+          ],
+          "shas": [
+            "61b94ee0ab689327e25c8febf94cbae09a9ec3ce",
+            "66a39cfccd03821ede537a33aacb81eb4cc5e8fa"
+          ],
+          "children": []
+        },
+        {
+          "id": "9f6a3b26-6b4a-4b75-9a3b-2e7d2e9c1a03",
+          "name": "TCP接続の確立と受信データのプロトコル処理への転送",
+          "description": "接続設定に基づいてMySQLサーバーへのTCP接続を作成し、既存のソケットが指定されている場合はそれを利用する。ソケットから受信したデータをプロトコル層へ渡し、プロトコル層からの送信データをソケットへ書き込む。また、接続時にハンドシェイクを開始する。",
+          "files": [
+            "index.js",
+            "lib/MysqlConnection.js"
+          ],
+          "shas": [
+            "61b94ee0ab689327e25c8febf94cbae09a9ec3ce",
+            "66a39cfccd03821ede537a33aacb81eb4cc5e8fa"
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "9f6a3b26-6b4a-4b75-9a3b-2e7d2e9c1a04",
+      "name": "MySQLプロトコル処理",
+      "description": "MySQLプロトコルの受信パケット解析と、その処理性能の計測に関する機能を管理する。",
+      "files": [],
+      "shas": [
+        "61b94ee0ab689327e25c8febf94cbae09a9ec3ce",
+        "66a39cfccd03821ede537a33aacb81eb4cc5e8fa"
+      ],
+      "children": [
+        {
+          "id": "9f6a3b26-6b4a-4b75-9a3b-2e7d2e9c1a05",
+          "name": "受信パケットのフレーミングと構造解析",
+          "description": "分割して到着する受信データを蓄積し、4バイトのパケットヘッダーを読み取る。パケット全体がそろうと登録されたコールバックへ処理を渡し、指定されたパケット型に解析を委譲する。長さ付き数値・文字列、バッファ、フィラー、終端付きデータを読み取る手段を提供する。",
+          "files": [
+            "lib/protocol/PacketHeader.js",
+            "lib/protocol/Parser.js"
+          ],
+          "shas": [
+            "61b94ee0ab689327e25c8febf94cbae09a9ec3ce",
+            "66a39cfccd03821ede537a33aacb81eb4cc5e8fa"
+          ],
+          "children": []
+        },
+        {
+          "id": "9f6a3b26-6b4a-4b75-9a3b-2e7d2e9c1a06",
+          "name": "合成行パケット生成とパーサー処理性能の計測",
+          "description": "指定行数・バッファサイズに合わせて、長さ付きカラム値とパケットヘッダーを含む合成データを生成する。生成したバッファをパーサーに繰り返し入力し、行数、処理時間、行あたりの処理頻度、データスループットを計測する。",
+          "files": [
+            "benchmark/row-parsing/BufferCreator.js",
+            "benchmark/row-parsing/run.js"
+          ],
+          "shas": [
+            "61b94ee0ab689327e25c8febf94cbae09a9ec3ce"
+          ],
+          "children": []
+        },
+        {
+          "id": "e96db5c7-56c9-4d2a-8c31-7f48c9e58001",
+          "name": "MySQLプロトコル定数の参照",
+          "description": "接続フラグ、コマンド、照合順序、およびサーバーエラー番号を名前付き定数として参照できる。",
+          "files": [
+            "lib/Constants.js"
+          ],
+          "shas": [
+            "66a39cfccd03821ede537a33aacb81eb4cc5e8fa"
+          ],
+          "children": []
+        },
+        {
+          "id": "e96db5c7-56c9-4d2a-8c31-7f48c9e58002",
+          "name": "MySQLパスワード認証用トークンと旧式スクランブル値の生成",
+          "description": "SHA-1を用いて接続認証用トークンを生成するほか、旧式パスワードのハッシュ化とスクランブル値生成を提供する。新しい接続処理ではSHA-1トークンが認証応答に使用される。",
+          "files": [
+            "lib/protocol/Auth.js"
+          ],
+          "shas": [
+            "66a39cfccd03821ede537a33aacb81eb4cc5e8fa"
+          ],
+          "children": []
+        },
+        {
+          "id": "e96db5c7-56c9-4d2a-8c31-7f48c9e58003",
+          "name": "MySQLハンドシェイクとクライアント認証応答の送信",
+          "description": "受信した初期ハンドシェイクパケットを解析し、ユーザー名、認証トークン、データベース名などを含むクライアント認証パケットを生成して送信する。2つ目以降のパケット受信時にはパーサーをコンソールへ出力し、認証結果の処理や接続コールバックの呼び出しは行わない。",
+          "files": [
+            "lib/MysqlConnection.js",
+            "lib/protocol/Protocol.js",
+            "lib/protocol/packets/ClientAuthenticationPacket.js",
+            "lib/protocol/packets/HandshakeInitializationPacket.js",
+            "lib/protocol/packets/index.js",
+            "lib/protocol/sequences/Handshake.js",
+            "lib/protocol/sequences/index.js"
+          ],
+          "shas": [
+            "66a39cfccd03821ede537a33aacb81eb4cc5e8fa"
+          ],
+          "children": []
+        },
+        {
+          "id": "e96db5c7-56c9-4d2a-8c31-7f48c9e58004",
+          "name": "MySQLパケットのシリアライズ",
+          "description": "パケットヘッダーとシーケンス番号を含むバッファを作成し、数値、フィラー、終端付き文字列、長さ付きバッファを書き込む。長さ付き数値はnullおよび250以下の値を処理するが、250を超える値では実装上エラーになる。",
+          "files": [
+            "lib/protocol/PacketWriter.js"
+          ],
+          "shas": [
+            "66a39cfccd03821ede537a33aacb81eb4cc5e8fa"
+          ],
+          "children": []
+        },
+        {
+          "id": "e96db5c7-56c9-4d2a-8c31-7f48c9e58005",
+          "name": "パケット型とシーケンス型の自動読み込み",
+          "description": "require-allを利用し、パケット型とシーケンス型をそれぞれのディレクトリから読み込む。",
+          "files": [
+            "lib/protocol/packets/index.js",
+            "lib/protocol/sequences/index.js",
+            "package.json"
+          ],
+          "shas": [
+            "66a39cfccd03821ede537a33aacb81eb4cc5e8fa"
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "f50d97c8-7edb-4da8-9d4e-c7165d188c4b",
+      "name": "Git管理対象の除外設定",
+      "description": "Gitの追跡対象から、`*.un~`に一致するファイルとリポジトリ直下の`node_modules`を除外する。",
+      "files": [
+        ".gitignore"
+      ],
+      "shas": [
+        "1741ddd48ee94898e91715d4594f9078a0ced47d"
+      ],
+      "children": []
+    }
+  ]
+}

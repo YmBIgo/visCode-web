@@ -1,78 +1,57 @@
 {
-  "id": "d750262f-7243-4dda-8d6a-c94a8666dcd5",
+  "id": "729ec108-ca6e-477e-a82b-c2d567857dcc",
   "name": "mysqlの機能状態木",
   "description": "mysqlの機能状態木",
   "files": [],
-  "shas": [
-    "61b94ee0ab689327e25c8febf94cbae09a9ec3ce"
-  ],
+  "shas": [],
   "children": [
     {
-      "id": "9f6a3b26-6b4a-4b75-9a3b-2e7d2e9c1a01",
-      "name": "MySQL接続管理",
-      "description": "MySQLサーバーへの接続に関する機能を管理する。",
-      "files": [],
+      "id": "5cb3b039-012d-4a02-8f03-2772fb5806b4",
+      "name": "設定を指定したMySQL接続の生成",
+      "description": "公開APIのcreateConnection(config)から接続オブジェクトを生成できる。設定ではhostの既定値をlocalhost、portの既定値を3306とし、userとpasswordは未指定の場合undefinedになる。生成された接続は、既存のsocketがなければTCP接続を作成し、受信データをプロトコルパーサーへ渡す。接続時の認証やSQL実行は実装されておらず、connectに渡したコールバックも呼び出されない。",
+      "files": [
+        "index.js",
+        "lib/MysqlConnection.js",
+        "lib/MysqlConfig.js"
+      ],
       "shas": [
         "61b94ee0ab689327e25c8febf94cbae09a9ec3ce"
       ],
-      "children": [
-        {
-          "id": "9f6a3b26-6b4a-4b75-9a3b-2e7d2e9c1a02",
-          "name": "MySQL接続設定の既定値適用",
-          "description": "接続設定のhost、user、password、portを保持し、未指定または空値の場合はhostにlocalhost、portに3306を設定する。userとpasswordの既定値はundefinedとなる。",
-          "files": [
-            "lib/MysqlConfig.js",
-            "lib/MysqlConnection.js"
-          ],
-          "shas": [
-            "61b94ee0ab689327e25c8febf94cbae09a9ec3ce"
-          ],
-          "children": []
-        },
-        {
-          "id": "9f6a3b26-6b4a-4b75-9a3b-2e7d2e9c1a03",
-          "name": "TCP接続の確立と受信データのプロトコルパーサーへの転送",
-          "description": "接続設定に基づいてMySQLサーバーへのTCP接続を作成し、ソケットから受信したデータをパーサーに渡す。既存のソケットが指定されている場合はそれを利用する。",
-          "files": [
-            "index.js",
-            "lib/MysqlConnection.js"
-          ],
-          "shas": [
-            "61b94ee0ab689327e25c8febf94cbae09a9ec3ce"
-          ],
-          "children": []
-        }
-      ]
+      "children": []
     },
     {
-      "id": "9f6a3b26-6b4a-4b75-9a3b-2e7d2e9c1a04",
-      "name": "MySQLプロトコル処理",
-      "description": "MySQLプロトコルの受信パケット解析と、その処理性能の計測に関する機能を管理する。",
-      "files": [],
+      "id": "04d4db6c-88de-42ab-95b5-68704b590dca",
+      "name": "クライアント生成APIの公開（実装未完了）",
+      "description": "index.jsでcreateClient(config)が公開されているが、lib/MysqlClient.jsではコンストラクターの定義とエクスポートがコメントアウトされている。そのため、呼び出すとクライアントを生成できず、実用可能な機能にはなっていない。",
+      "files": [
+        "index.js",
+        "lib/MysqlClient.js"
+      ],
+      "shas": [
+        "61b94ee0ab689327e25c8febf94cbae09a9ec3ce"
+      ],
+      "children": []
+    },
+    {
+      "id": "e821ba88-7f3c-4f1b-9c5b-44571be9dba6",
+      "name": "MySQLパケットヘッダーと限定的な長さ付き文字列の解析",
+      "description": "受信バッファを蓄積し、4バイトのパケットヘッダー（3バイトの長さと1バイトの番号）を読み取る。データが分割して到着した場合は、ヘッダーまたはペイロードが揃うまで待ち、ペイロードから最大2つの長さ付き文字列を読み取る。長さ表現は1バイトおよび0xfcで始まる2バイト長に限られ、読み取った値は外部へ返却・通知されず、その他の長さ表現も未対応である。MySQLフィールド型の定数も定義されているが、型に応じた行デコードは行わない。",
+      "files": [
+        "lib/protocol/Parser.js",
+        "lib/protocol/PacketHeader.js"
+      ],
       "shas": [
         "61b94ee0ab689327e25c8febf94cbae09a9ec3ce"
       ],
       "children": [
         {
-          "id": "9f6a3b26-6b4a-4b75-9a3b-2e7d2e9c1a05",
-          "name": "受信パケットのフレーミングと長さ付き文字列の読み取り",
-          "description": "分割して到着する受信データを蓄積し、4バイトのパケットヘッダーからペイロード長とパケット番号を読み取る。ペイロードから長さ付き文字列を2つ読み取る処理を備える。また、MySQLのフィールド型を示す定数を公開する。",
-          "files": [
-            "lib/protocol/PacketHeader.js",
-            "lib/protocol/Parser.js"
-          ],
-          "shas": [
-            "61b94ee0ab689327e25c8febf94cbae09a9ec3ce"
-          ],
-          "children": []
-        },
-        {
-          "id": "9f6a3b26-6b4a-4b75-9a3b-2e7d2e9c1a06",
-          "name": "合成行パケット生成とパーサー処理性能の計測",
-          "description": "指定行数・バッファサイズに合わせて、長さ付きカラム値とパケットヘッダーを含む合成データを生成する。生成したバッファをパーサーに繰り返し入力し、行数、処理時間、行あたりの処理頻度、データスループットを計測する。",
+          "id": "78bb383a-ece2-4e53-9c20-70418582c312",
+          "name": "行データ生成とパーサー性能のベンチマーク",
+          "description": "指定した行データから、長さ付きカラム値とパケットヘッダーを含むバッファ列を生成する開発用機能。ベンチマークでは10万行分のバッファを生成し、同じデータを10回パーサーへ入力して、処理時間、行あたりの速度、データ量あたりのスループットを表示する。ベンチマーク用であり、利用者向けのSQL処理機能ではない。",
           "files": [
             "benchmark/row-parsing/BufferCreator.js",
-            "benchmark/row-parsing/run.js"
+            "benchmark/row-parsing/run.js",
+            "lib/protocol/Parser.js"
           ],
           "shas": [
             "61b94ee0ab689327e25c8febf94cbae09a9ec3ce"

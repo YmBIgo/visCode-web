@@ -1,0 +1,85 @@
+{
+  "id": "d750262f-7243-4dda-8d6a-c94a8666dcd5",
+  "name": "mysqlの機能状態木",
+  "description": "mysqlの機能状態木",
+  "files": [],
+  "shas": [
+    "61b94ee0ab689327e25c8febf94cbae09a9ec3ce"
+  ],
+  "children": [
+    {
+      "id": "9f6a3b26-6b4a-4b75-9a3b-2e7d2e9c1a01",
+      "name": "MySQL接続管理",
+      "description": "MySQLサーバーへの接続に関する機能を管理する。",
+      "files": [],
+      "shas": [
+        "61b94ee0ab689327e25c8febf94cbae09a9ec3ce"
+      ],
+      "children": [
+        {
+          "id": "9f6a3b26-6b4a-4b75-9a3b-2e7d2e9c1a02",
+          "name": "MySQL接続設定の既定値適用",
+          "description": "接続設定のhost、user、password、portを保持し、未指定または空値の場合はhostにlocalhost、portに3306を設定する。userとpasswordの既定値はundefinedとなる。",
+          "files": [
+            "lib/MysqlConfig.js",
+            "lib/MysqlConnection.js"
+          ],
+          "shas": [
+            "61b94ee0ab689327e25c8febf94cbae09a9ec3ce"
+          ],
+          "children": []
+        },
+        {
+          "id": "9f6a3b26-6b4a-4b75-9a3b-2e7d2e9c1a03",
+          "name": "TCP接続の確立と受信データのプロトコルパーサーへの転送",
+          "description": "接続設定に基づいてMySQLサーバーへのTCP接続を作成し、ソケットから受信したデータをパーサーに渡す。既存のソケットが指定されている場合はそれを利用する。",
+          "files": [
+            "index.js",
+            "lib/MysqlConnection.js"
+          ],
+          "shas": [
+            "61b94ee0ab689327e25c8febf94cbae09a9ec3ce"
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "9f6a3b26-6b4a-4b75-9a3b-2e7d2e9c1a04",
+      "name": "MySQLプロトコル処理",
+      "description": "MySQLプロトコルの受信パケット解析と、その処理性能の計測に関する機能を管理する。",
+      "files": [],
+      "shas": [
+        "61b94ee0ab689327e25c8febf94cbae09a9ec3ce"
+      ],
+      "children": [
+        {
+          "id": "9f6a3b26-6b4a-4b75-9a3b-2e7d2e9c1a05",
+          "name": "受信パケットのフレーミングと長さ付き文字列の読み取り",
+          "description": "分割して到着する受信データを蓄積し、4バイトのパケットヘッダーからペイロード長とパケット番号を読み取る。ペイロードから長さ付き文字列を2つ読み取る処理を備える。また、MySQLのフィールド型を示す定数を公開する。",
+          "files": [
+            "lib/protocol/PacketHeader.js",
+            "lib/protocol/Parser.js"
+          ],
+          "shas": [
+            "61b94ee0ab689327e25c8febf94cbae09a9ec3ce"
+          ],
+          "children": []
+        },
+        {
+          "id": "9f6a3b26-6b4a-4b75-9a3b-2e7d2e9c1a06",
+          "name": "合成行パケット生成とパーサー処理性能の計測",
+          "description": "指定行数・バッファサイズに合わせて、長さ付きカラム値とパケットヘッダーを含む合成データを生成する。生成したバッファをパーサーに繰り返し入力し、行数、処理時間、行あたりの処理頻度、データスループットを計測する。",
+          "files": [
+            "benchmark/row-parsing/BufferCreator.js",
+            "benchmark/row-parsing/run.js"
+          ],
+          "shas": [
+            "61b94ee0ab689327e25c8febf94cbae09a9ec3ce"
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}

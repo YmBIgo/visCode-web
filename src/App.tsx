@@ -10,7 +10,7 @@ function App() {
   useEffect(() => {
     async function fetchData() {
       // Your async code here
-      const res = await fetch("/mysqljs/groups_280.json");
+      const res = await fetch("/mysqljs/groups_256.json");
       const data = await res.json();
       if (!Array.isArray(data)) {
         console.error("Invalid data format");
