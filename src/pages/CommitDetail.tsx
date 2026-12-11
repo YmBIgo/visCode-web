@@ -19,19 +19,23 @@ const panel = {
 
 const emptyShas: string[] = [];
 
-function CommitSnapshot({ groups, commitIndex }: Props & { commitIndex: number | null }) {
+function CommitSnapshot({ groups, commitId }: Props & { commitId: number | null }) {
+  const commitIndex = commitId;
   const [commitDetail, setCommitDetail] = useState<Tree | null>(null);
   const [failed, setFailed] = useState(false);
   const [selected, setSelected] = useState<Omit<Tree, "children"> | null>(null);
-  const [commitOrder, setCommitOrder] = useState<ReadonlyMap<string, number>>(() => new Map());
+  const [commitOrder, setCommitOrder] = useState<string[]>([]);
   const groupIndex = groups.findIndex(({ startIndex, endIndex }) =>
     commitIndex !== null && startIndex <= commitIndex && commitIndex <= endIndex
   );
-  const group = groups[groupIndex];
+  const currentCommit = commitIndex !== null ? commitOrder[commitIndex] : undefined;
+  const group = groups[commitIndex !== null ? groupIndex : -1];
 
   const relatedCommits = [...new Set(group?.children)]
-    .filter((sha) => selected?.shas.includes(sha))
-    .map((sha) => ({ sha, index: commitOrder.get(sha) }))
+    .filter((sha) => {
+      return selected?.shas.includes(sha);
+    })
+    .map((sha) => ({ sha, index: commitOrder.findIndex((s) => s === sha) }))
     .sort((a, b) => (a.index ?? Number.MAX_SAFE_INTEGER) - (b.index ?? Number.MAX_SAFE_INTEGER));
 
   useEffect(() => {
@@ -63,7 +67,7 @@ function CommitSnapshot({ groups, commitIndex }: Props & { commitIndex: number |
         const data: unknown = await response.json();
         if (!Array.isArray(data) || !data.every((sha): sha is string => typeof sha === "string")) return;
         if (!controller.signal.aborted) {
-          setCommitOrder(new Map(data.map((sha, index) => [sha, index])));
+          setCommitOrder(data.map((sha) => sha));
         }
       } catch {
         // The commit links remain available in group order.
@@ -108,7 +112,7 @@ function CommitSnapshot({ groups, commitIndex }: Props & { commitIndex: number |
               <Box sx={{ bgcolor: "#f8faff", "& > div": { minHeight: 320, maxHeight: { xs: "55vh", md: "65vh" } } }}>
                 <TreeFlow
                   tree={commitDetail}
-                  shas={group?.children ?? emptyShas}
+                  shas={currentCommit ? [currentCommit?.toString()] : emptyShas}
                   selectedNodeId={selected?.id}
                   onClickNode={setSelected}
                 />
@@ -193,5 +197,5 @@ export default function CommitDetail({ groups }: Props) {
   const { commitId } = useParams<{ commitId: string }>();
   const index = commitId && /^\d+$/.test(commitId) ? Number(commitId) : NaN;
   const commitIndex = Number.isSafeInteger(index) ? index : null;
-  return <CommitSnapshot key={commitId} groups={groups} commitIndex={commitIndex} />;
+  return <CommitSnapshot key={commitId} groups={groups} commitId={commitIndex} />;
 }
